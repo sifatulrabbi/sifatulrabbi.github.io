@@ -147,7 +147,7 @@ Posts in his own voice. Possible first topics: setting up self-hosted CI in an e
 
 ## Skills (short; the resume has the full list)
 
-- Languages: TypeScript, Python, SQL, JavaScript
+- Languages: TypeScript, Python, Go, SQL, JavaScript
 - AI & agents: agent harnesses, context engineering, RAG, evals (LLM-as-a-judge, rubric-based), prompt engineering, LangChain, LangGraph
 - Backend & data: Node.js, Bun, FastAPI, PostgreSQL, Redis, Elasticsearch, GraphQL, WebSocket
 - Frontend: React, Next.js, Vue, Tailwind CSS
