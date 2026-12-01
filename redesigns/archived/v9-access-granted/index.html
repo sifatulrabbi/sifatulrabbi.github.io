@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-mode="static">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sifatul Rabbi, Software Engineer (Full-stack &amp; AI)</title>
+  <meta name="description" content="Sifatul Rabbi builds customer-facing AI agents and the SaaS products around them, end to end. Open to senior full-stack and AI-agent roles, remote.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%222%22 width=%2220%22 height=%2228%22 rx=%223%22 fill=%22%232443D6%22/%3E%3Crect x=%2212%22 y=%225%22 width=%228%22 height=%222%22 rx=%221%22 fill=%22%23D3D9D2%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="bar">
+    <a class="bar-name" href="#top">Sifatul Rabbi</a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="#register">Work</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#systems">Skills</a>
+      <a href="#references">References</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="bar-mail" href="mailto:sifatulrabbii@gmail.com">sifatulrabbii@gmail.com</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="badge-canvas" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1 class="hero-name"><span>Sifatul</span> <span>Rabbi</span></h1>
+        <p class="hero-title">Software Engineer (Full-stack &amp; AI)</p>
+        <p class="hero-pitch">I build customer-facing AI agents and the SaaS products around them, end to end, from the backend to the UI. Five years shipping full-stack and agentic products for startups, and building agents since GPT-3, before native tool calling existed.</p>
+        <p class="hero-status"><span class="lamp" aria-hidden="true"></span><span>Open to senior full-stack and AI-agent roles. Remote from Dhaka, with 4+ hours of overlap with EU and US teams.</span></p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="mailto:sifatulrabbii@gmail.com">Email sifatulrabbii@gmail.com</a>
+          <a class="button" href="https://github.com/sifatulrabbi">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/sifatulrabbi/">LinkedIn</a>
+        </div>
+        <figure class="hero-quote">
+          <blockquote>“I would bring him a product need, often loosely defined, and he would come back with a clear technical plan and then build it.”</blockquote>
+          <figcaption>Evrard t'Serstevens, Co-Founder &amp; CTO, SEQUESTO BV</figcaption>
+        </figure>
+      </div>
+      <div class="badge-static" id="badge-static" role="img" aria-label="Sifatul Rabbi's ID badge, front and back"></div>
+      <div class="hero-hint" id="badge-hint">
+        <span class="hint-text">Grab the badge and swing it. Click it to flip.</span>
+        <button class="hint-button" type="button" id="flip-button" aria-pressed="false">Flip badge</button>
+      </div>
+    </section>
+
+    <section class="work" id="register" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Six engagements, one keycard each</h2>
+        <p class="section-lede"><span class="only-3d">Hover a card to lift it off the desk. Click it to read its clearance: role, dates, place, and what got built.</span><span class="only-static">Select a card to read its clearance: role, dates, place, and what got built.</span> The access register below lists the same history at a glance.</p>
+        <ul class="legend" aria-label="Card band colors">
+          <li><span class="swatch swatch-lead"></span>Lead: owned the product or led the team</li>
+          <li><span class="swatch swatch-contract"></span>Contract: engineer on a defined scope</li>
+          <li><span class="swatch swatch-freelance"></span>Freelance: alongside main roles</li>
+        </ul>
+      </div>
+
+      <div class="desk" id="desk">
+        <canvas class="desk-canvas" id="deck-canvas" aria-hidden="true"></canvas>
+        <div class="deck-static" id="deck-static"></div>
+
+        <aside class="clearance" id="clearance" aria-live="polite" hidden>
+          <div class="clearance-controls">
+            <button type="button" class="clearance-nav" data-step="-1">Previous card</button>
+            <button type="button" class="clearance-nav" data-step="1">Next card</button>
+            <button type="button" class="clearance-close" id="clearance-close">Back to the desk</button>
+          </div>
+
+          <article class="sheet" data-role="sequesto" hidden>
+            <p class="sheet-kind kind-lead">Lead</p>
+            <h3>Sequesto</h3>
+            <p class="sheet-role">AI Lead &amp; Full-Stack Engineer</p>
+            <p class="sheet-meta">Oct 2024 to Nov 2026. Melsele, Belgium. Remote, contract.</p>
+            <p class="sheet-product">B2B AI-powered RFX response and agentic productivity SaaS.</p>
+            <p class="sheet-figure"><strong>~600</strong> <span>weekly active users across 50+ companies on the agent he led</span></p>
+            <ul class="sheet-list">
+              <li>Led the AI agent at the core of the product, used by every customer. It played an important part in the company's funding round.</li>
+              <li>Designed agent capabilities end to end: document generation and editing, long-term memory, collaborative file editing with the user, web scraping, RAG, auto-compaction for long-running work, and an early version of skills.</li>
+              <li>Shipped agentic DOCX generation in 3 weeks and PPTX in under 5 weeks to meet key customer requirements.</li>
+              <li>Set up automated evaluation of agent output against quality standards defined with the CTO, using Claude Code as the evaluator.</li>
+              <li>Ported every agent capability to a Go rewrite within 2 weeks, preserving agent performance.</li>
+              <li>Built Slack and Microsoft Teams integrations, the agent's chat interface, kanbans, timelines, and third-party OAuth sign-ins.</li>
+            </ul>
+          </article>
+
+          <article class="sheet" data-role="dhara" hidden>
+            <p class="sheet-kind kind-contract">Contract</p>
+            <h3>Dhara News</h3>
+            <p class="sheet-role">Senior Software Engineer</p>
+            <p class="sheet-meta">May 2026 to Jun 2026. Dhaka. Remote, part-time contract.</p>
+            <p class="sheet-product">News portal and media startup.</p>
+            <ul class="sheet-list">
+              <li>Oversaw and contributed to the architecture of the news portal.</li>
+              <li>Improved caching across the backend.</li>
+              <li>Reviewed PRs across backend, frontend, and AI agent services.</li>
+            </ul>
+          </article>
+
+          <article class="sheet" data-role="tambi" hidden>
+            <p class="sheet-kind kind-contract">Contract</p>
+            <h3>Tambi.ai</h3>
+            <p class="sheet-role">Full-Stack &amp; AI Developer</p>
+            <p class="sheet-meta">Aug 2024 to Oct 2024. New York, USA. Remote, contract.</p>
+            <p class="sheet-product">Customer-support automation combining LLM agents with live human handover.</p>
+            <ul class="sheet-list">
+              <li>Rewrote the agent's prompts to be shorter and cache-friendly, improving cache hits.</li>
+              <li>Designed and shipped an LLM-powered conversation-insights pipeline with tenant isolation, running in the background.</li>
+              <li>Built an embeddable chat widget from scratch with origin-scoped keys.</li>
+              <li>Made the Python/FastAPI database layer fully async to raise request concurrency.</li>
+            </ul>
+          </article>
+
+          <article class="sheet" data-role="helloscribe" hidden>
+            <p class="sheet-kind kind-lead">Lead</p>
+            <h3>HelloScribe</h3>
+            <p class="sheet-role">Co-Founder &amp; Lead Full-Stack Developer</p>
+            <p class="sheet-meta">Nov 2022 to Jun 2024. Florida, USA. Remote, co-founder from Feb 2024.</p>
+            <p class="sheet-product">AI writing and research SaaS, a thinking partner for writers and researchers.</p>
+            <p class="sheet-figure"><strong>5,000+</strong> <span>concurrent users held in load tests without breaking</span></p>
+            <ul class="sheet-list">
+              <li>Built an agentic system with multi-step planning, sub-agents, and agent-rendered UI on GPT-3/3.5, before native tool calling existed, using chain-of-thought prompting and strict JSON tool schemas.</li>
+              <li>Scaled the agent backend with Redis pub/sub and async Python.</li>
+              <li>Led the v2 rebuild with a five-developer team: architecture, code review, product alignment.</li>
+              <li>Built collaborative user-and-agent document editing from scratch with Tiptap.</li>
+              <li>Cut frontend memory use on data-heavy screens from 2 GB to about 300 MB.</li>
+              <li>Migrated 2,000+ users' data through three schema reshapes without losing or corrupting any of it.</li>
+              <li>Rebuilt authentication on Auth0 with MFA; built usage-based billing with Stripe and Togai. Learned Vue in about a week to take on the frontend.</li>
+            </ul>
+          </article>
+
+          <article class="sheet" data-role="xbooker" hidden>
+            <p class="sheet-kind kind-lead">Lead</p>
+            <h3>X-Booker</h3>
+            <p class="sheet-role">Full-Stack Developer &amp; Project Lead</p>
+            <p class="sheet-meta">Apr 2022 to Feb 2024. UK. Remote, contract.</p>
+            <p class="sheet-product">Lead management, booking, and property project-management SaaS.</p>
+            <p class="sheet-figure"><strong>~90%</strong> <span>of the product designed and built single-handedly, working directly with the founder</span></p>
+            <ul class="sheet-list">
+              <li>Built a lead-automation pipeline turning incoming leads into calendar entries, kanban items, and map pins.</li>
+              <li>Built an AI assistant that could list tasks and calendar events, draft and send email, update lead status, and report.</li>
+              <li>Built in-app calling with automatic call recording.</li>
+              <li>Deployed on Kubernetes (GKE) with container CI.</li>
+              <li>Onboarded and mentored a junior developer.</li>
+            </ul>
+          </article>
+
+          <article class="sheet" data-role="freelance" hidden>
+            <p class="sheet-kind kind-freelance">Freelance</p>
+            <h3>Freelance</h3>
+            <p class="sheet-role">Software Engineer</p>
+            <p class="sheet-meta">Nov 2021 to present, alongside main roles. Remote.</p>
+            <ul class="sheet-list">
+              <li>Weather-data ingestion backend on Apache Cassandra for high write throughput, with API-key access and architecture docs.</li>
+              <li>Courier-service platform: parcel tracking, dashboard, auth, email and SMS notifications.</li>
+              <li>Deployed client APIs on AWS EC2 and DigitalOcean (NGINX, SSL, Docker, PM2).</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+
+      <div class="register">
+        <h3 class="register-title">Access register</h3>
+        <table class="log">
+          <thead>
+            <tr><th scope="col">Card</th><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Signed in</th><th scope="col">Signed out</th><th scope="col">Location</th><th scope="col"><span class="sr-only">Details</span></th></tr>
+          </thead>
+          <tbody>
+            <tr data-role="sequesto"><td><span class="swatch swatch-lead"></span><span class="sr-only">Lead</span></td><th scope="row">Sequesto</th><td>AI Lead &amp; Full-Stack Engineer</td><td>Oct 2024</td><td>Nov 2026</td><td>Melsele, Belgium (remote)</td><td><button type="button" class="log-open" data-role="sequesto">Read clearance</button></td></tr>
+            <tr data-role="dhara"><td><span class="swatch swatch-contract"></span><span class="sr-only">Contract</span></td><th scope="row">Dhara News</th><td>Senior Software Engineer</td><td>May 2026</td><td>Jun 2026</td><td>Dhaka (remote, part-time)</td><td><button type="button" class="log-open" data-role="dhara">Read clearance</button></td></tr>
+            <tr data-role="tambi"><td><span class="swatch swatch-contract"></span><span class="sr-only">Contract</span></td><th scope="row">Tambi.ai</th><td>Full-Stack &amp; AI Developer</td><td>Aug 2024</td><td>Oct 2024</td><td>New York, USA (remote)</td><td><button type="button" class="log-open" data-role="tambi">Read clearance</button></td></tr>
+            <tr data-role="helloscribe"><td><span class="swatch swatch-lead"></span><span class="sr-only">Lead</span></td><th scope="row">HelloScribe</th><td>Co-Founder &amp; Lead Full-Stack Developer</td><td>Nov 2022</td><td>Jun 2024</td><td>Florida, USA (remote)</td><td><button type="button" class="log-open" data-role="helloscribe">Read clearance</button></td></tr>
+            <tr data-role="xbooker"><td><span class="swatch swatch-lead"></span><span class="sr-only">Lead</span></td><th scope="row">X-Booker</th><td>Full-Stack Developer &amp; Project Lead</td><td>Apr 2022</td><td>Feb 2024</td><td>UK (remote)</td><td><button type="button" class="log-open" data-role="xbooker">Read clearance</button></td></tr>
+            <tr data-role="freelance"><td><span class="swatch swatch-freelance"></span><span class="sr-only">Freelance</span></td><th scope="row">Freelance</th><td>Software Engineer</td><td>Nov 2021</td><td>Present</td><td>Remote, alongside main roles</td><td><button type="button" class="log-open" data-role="freelance">Read clearance</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="section-head">
+        <h2 id="numbers-title">Numbers on file</h2>
+      </div>
+      <ul class="stubs">
+        <li><strong>~600</strong><span>weekly active users across 50+ companies on the agent he led</span><em>Sequesto</em></li>
+        <li><strong>3 wk</strong><span>to ship agentic DOCX generation, PPTX in under 5</span><em>Sequesto</em></li>
+        <li><strong>2 wk</strong><span>to port the full agent to a Go rewrite, performance preserved</span><em>Sequesto</em></li>
+        <li><strong>5,000+</strong><span>concurrent users held in load tests</span><em>HelloScribe</em></li>
+        <li><strong class="stub-long">2 GB<i>to</i>~300 MB</strong><span>frontend memory on data-heavy screens</span><em>HelloScribe</em></li>
+        <li><strong>2,000+</strong><span>users migrated through 3 schema reshapes, zero data loss</span><em>HelloScribe</em></li>
+        <li><strong>~90%</strong><span>of a SaaS product built single-handedly</span><em>X-Booker</em></li>
+        <li><strong>GPT-3</strong><span>building agents since, before native tool calling</span><em>HelloScribe</em></li>
+        <li><strong>5 yr</strong><span>building full-stack and AI products for startups</span><em>All engagements</em></li>
+      </ul>
+    </section>
+
+    <section class="systems" id="systems" aria-labelledby="systems-title">
+      <div class="directory">
+        <h2 class="directory-title" id="systems-title">Authorized systems</h2>
+        <dl class="directory-rows">
+          <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Go, SQL, C#</dd></div>
+          <div><dt>AI &amp; agents</dt><dd>Custom agent harnesses, LangChain, LangGraph, RAG, pgvector, Elasticsearch, ChromaDB, prompt optimization, LLM-as-a-judge and rubric-based evaluation. OpenAI, Anthropic, Google, Azure OpenAI, Perplexity</dd></div>
+          <div><dt>Backend &amp; data</dt><dd>Node.js, Bun, Fastify, Express, FastAPI, Flask, GraphQL, REST, Socket.IO, Hocuspocus (Yjs), PostgreSQL, Redis, MongoDB, Cassandra, Auth0</dd></div>
+          <div><dt>Frontend &amp; mobile</dt><dd>React, Next.js, Vue, React Native, Vite, Tailwind CSS, Zustand, Redux, Tiptap</dd></div>
+          <div><dt>Infrastructure</dt><dd>AWS (Lambda, SQS, ECS/Fargate, S3, EC2), GCP (GKE, Kubernetes), Azure, Docker, GitHub Actions, NGINX, Cloudflare</dd></div>
+          <div><dt>Integrations</dt><dd>Stripe, Togai, Twilio, Slack, Microsoft Teams</dd></div>
+          <div><dt>Practices</dt><dd>Integration and E2E testing, TDD, OpenAPI docs, architecture docs and runbooks, code review, Shape Up</dd></div>
+        </dl>
+        <p class="directory-foot">Learns what the feature needs: Vue in a week, C#, Go, AWS, Kubernetes.</p>
+      </div>
+    </section>
+
+    <section class="references" id="references" aria-labelledby="references-title">
+      <div class="section-head">
+        <h2 id="references-title">References on file</h2>
+        <p class="section-lede">Excerpts from two recommendation letters.</p>
+      </div>
+      <div class="slips">
+        <figure class="slip">
+          <figcaption><strong>Evrard t'Serstevens</strong><span>Co-Founder &amp; CTO, SEQUESTO BV, Belgium. November 2026.</span></figcaption>
+          <blockquote>“He designed and built our AI agent, the core of our product, and it played an important part in our funding round.”</blockquote>
+          <blockquote>“Sifatul was one of the most dependable people on our team. He worked Belgian business hours from Bangladesh, communicated clearly, and saw every problem through from start to finish.”</blockquote>
+        </figure>
+        <figure class="slip">
+          <figcaption><strong>Paul Thompson</strong><span>CEO &amp; Founder, HelloScribe, USA. August 2024.</span></figcaption>
+          <blockquote>“His ability to oversee both front-end and back-end deliverables made him an indispensable asset to the team.”</blockquote>
+          <blockquote>“He was a proactive problem-solver and brought numerous insightful suggestions to the table…”</blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-main">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-lede">Hiring for a senior full-stack or AI-agent role? Email is the fastest way in.</p>
+        <a class="contact-mail" href="mailto:sifatulrabbii@gmail.com">sifatulrabbii@gmail.com</a>
+        <ul class="contact-links">
+          <li><a href="https://github.com/sifatulrabbi">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/sifatulrabbi/">LinkedIn</a></li>
+          <li><a href="https://x.com/temujin_h">X</a></li>
+        </ul>
+      </div>
+      <dl class="badge-back">
+        <div><dt>Availability</dt><dd>Open to senior full-stack and AI-agent roles. Remote.</dd></div>
+        <div><dt>Timezone overlap</dt><dd>4+ hours with EU and US teams. Two years on Belgian business hours from Bangladesh.</dd></div>
+        <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
+        <div><dt>Languages</dt><dd>English (fluent), Bengali (native), Hindi (conversational)</dd></div>
+        <div><dt>Education</dt><dd>BS in Psychology, Dhaka College, 2019 to 2023. Self-taught as an engineer.</dd></div>
+        <div><dt>Side projects</dt><dd>A Go blog that uses a GitHub repository as its CMS and blob store. A Go CLI that watches a directory and runs a command on change. This site, self-hosted on his own Mac behind a Cloudflare Tunnel.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Sifatul Rabbi</span>
+    <span>sifatulrabbi.com</span>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
