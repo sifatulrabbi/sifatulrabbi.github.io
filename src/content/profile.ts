@@ -25,16 +25,16 @@ export function yearsOfExperience({
 
 export function aboutMe(today: Date): string {
   const years = yearsOfExperience({ since: careerStart, today });
-  return `I build software products end to end, from the backend to the UI, and for the last ${years} years most of that work has been customer-facing AI agents and the SaaS products around them. I mostly write TypeScript, Python, and Go, terminal-first in Neovim. I like getting useful work into production quickly without major compromises, and I enjoy seeing people use what I've built.`;
+  return `I build AI agents and the products around them, end to end, for startups people actually use. I've worked remotely with US and European SaaS startups for the last ${years} years, mostly building AI agents used by hundreds to thousands of people, along with the full-stack features around them. Most recently I designed, built and owned the AI agent at the heart of a B2B SaaS, used across 50+ customer companies. I'm most motivated when my work is used by many people, so I think in terms of product and business needs.`;
 }
 
 export const profile = {
   hero: {
-    title: "Software Engineer (Full-stack & AI)",
-    focus: "AI Agents and SaaS",
+    title: "Software Engineer (AI & Full-stack)",
+    focus: "AI agents and the products around them",
   },
   availability:
-    "Open to senior full-stack and AI-agent roles. Remote, available UTC+0 hours or adjusted for a good overlap with your team.",
+    "Open to new teams and great engineers to build with and learn from. Remote from Dhaka, working US or European business hours.",
   contact: {
     email: "sifatulrabbii@gmail.com",
     socials: [

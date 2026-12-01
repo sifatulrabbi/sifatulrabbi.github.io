@@ -14,9 +14,19 @@ function run<T extends { exec(): unknown; output: string }>(cmd: T): string {
   return cmd.output;
 }
 
+function visibleText(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
 describe("experiences come from one source", () => {
-  const printed = run(new PrintExperiences(""));
-  const listedAll = run(new ListExp("list_exp all", ""));
+  const printed = visibleText(run(new PrintExperiences("")));
+  const listedAll = visibleText(run(new ListExp("list_exp all", "")));
   const files = [...rootDirectory.cd("experiences").children.values()].map(
     (f) => f.fileContent ?? "",
   );

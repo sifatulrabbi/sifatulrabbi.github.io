@@ -1,17 +1,26 @@
 export const projectsData = [
   {
     id: "1",
-    title: "Blogging site using Github repository as the CMS and Blob store",
-    text: `**Blogging site using Github repository as the CMS and Blob store**  
-- Converted my Github into a blob store and used it as a CMS for my blogging site
-- Implemented an in-memory caching solution with regular cleanups using Go routines
+    title: "iOS app with an integrated terminal and web browser",
+    text: `**iOS app with an integrated terminal and web browser**  
+- A recent build with AI coding tools
 
 `,
   },
   {
     id: "2",
-    title: "Static file server & file watcher CLI tool in Go",
-    text: `**Static file server & file watcher CLI tool in Go**  
-- Built a CLI tool to watch a directory and run any specified command. Otherwise, serve the files of the targeted directory over HTTP`,
+    title: "Self-hosted CI",
+    text: `**Self-hosted CI**  
+- My home server also runs my GitHub Actions, set up in one evening
+
+`,
+  },
+  {
+    id: "3",
+    title: "This site",
+    text: `**This site**  
+- Self-hosted on my own Mac behind a Cloudflare Tunnel
+
+`,
   },
 ];
