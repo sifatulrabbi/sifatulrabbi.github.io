@@ -68,7 +68,7 @@ Verbatim quotes only. You may excerpt with an ellipsis, never alter wording. Att
 - "What I valued most was his ability to turn an open-ended idea into working software while taking full responsibility for the quality of the result."
 - "I would gladly work with him again, and I recommend him strongly and without reservation for AI engineering, full-stack, or backend roles. He would be an asset to any team building serious AI products."
 
-### Paul Thompson, CEO & Founder, HelloScribe (USA), August 2024
+### Paul Thompson, CEO & Founder, HelloScribe AI (USA), August 2024
 
 - "Sifatul Rabbi was a key member of our engineering team and made significant contributions to our project."
 - "His diligence, reliability, and commitment to excellence were commendable."
