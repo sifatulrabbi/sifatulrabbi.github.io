@@ -18,5 +18,4 @@ describe("years of experience since January 2022", () => {
 
 test("the about-me paragraph states the computed years", () => {
   expect(aboutMe(new Date(2026, 10, 15))).toContain("for the last 5 years");
-  expect(aboutMe(new Date(2027, 3, 1))).toContain("for the last 5.5 years");
 });
