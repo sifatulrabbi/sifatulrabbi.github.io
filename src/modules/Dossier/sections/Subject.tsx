@@ -2,8 +2,9 @@ import React from "react";
 import { featuredReference } from "@/content/dossier";
 import { shortNotes } from "@/content/notes";
 import { profile } from "@/content/profile";
-import { attribution, references } from "@/content/references";
+import { attribution } from "@/content/references";
 import portrait from "@/assets/dossier/me.jpg";
+import { LetterLink } from "../LetterDialog";
 import { Quoted } from "../parts";
 import {
   coverLabel,
@@ -123,7 +124,10 @@ const Subject: React.FC = () => {
               <p className="pen pen-note">{shortNotes.studiedPeople}</p>
             </aside>
 
-            <a className="ref-slip" href="#references">
+            <LetterLink
+              reference={featuredReference.reference}
+              className="ref-slip"
+            >
               <span className="pin" aria-hidden="true"></span>
               <span className="slip-head">
                 Reference on file, {featuredReference.reference.date}
@@ -138,13 +142,12 @@ const Subject: React.FC = () => {
                 {typographic(attribution(featuredReference.reference))}
               </span>
               <span className="slip-more">
-                Read {references.length === 2 ? "both" : "all"} reference
-                letters
+                Read the full letter <span aria-hidden="true">→</span>
               </span>
               <span className="stamp stamp-violet stamp-rec" aria-hidden="true">
                 Recommended
               </span>
-            </a>
+            </LetterLink>
           </div>
         </div>
       </div>

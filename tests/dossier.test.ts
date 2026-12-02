@@ -158,7 +158,26 @@ describe("record", () => {
       role: "Full-Stack & AI Developer. Melsele, Belgium, remote contract.",
       line: "Designed, built and owned James, the AI agent at the core of an agentic platform for bid and tender work.",
       cases: [stories[0], stories[1]],
+      quote: dossier.recordQuotes[0],
     });
+  });
+
+  test("a quote sits only on the record of the company its author led", () => {
+    const quoted = record.filter((r) => r.quote);
+    expect(quoted.map((r) => r.org)).toEqual(["SEQUESTO BV", "HelloScribe AI"]);
+    for (const entry of quoted) {
+      expect(entry.quote?.reference.company).toBe(entry.org);
+    }
+  });
+
+  test("record quotes are not reused from the cases or the hero", () => {
+    const elsewhere = [
+      dossier.featuredReference.text,
+      ...stories.map((s) => s.pullQuote?.text),
+    ];
+    for (const quote of dossier.recordQuotes) {
+      expect(elsewhere).not.toContain(quote.text);
+    }
   });
 });
 

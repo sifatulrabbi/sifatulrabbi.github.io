@@ -1,5 +1,5 @@
 import { experiences, periodRange, type Experience } from "./experiences";
-import { evrard, quoteOnFile } from "./references";
+import { evrard, paul, quoteOnFile, type QuoteOnFile } from "./references";
 import { stories, type Story } from "./stories";
 
 export type SectionId =
@@ -26,6 +26,7 @@ export type RecordEntry = {
   role: string;
   line: string;
   cases?: Story[];
+  quote?: QuoteOnFile;
   note?: string;
 };
 
@@ -105,6 +106,11 @@ export const featuredReference = quoteOnFile(
   "he soon became one of the people I relied on.",
 );
 
+export const recordQuotes: QuoteOnFile[] = [
+  quoteOnFile(evrard, "I would bring him a product need"),
+  quoteOnFile(paul, "He was a proactive problem-solver"),
+];
+
 function upperFirst(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -118,12 +124,14 @@ function toRecordEntry(exp: Experience): RecordEntry {
     .filter(Boolean)
     .join(", ");
   const cases = stories.filter((s) => s.experience === exp);
+  const quote = recordQuotes.find((q) => q.reference.company === exp.company);
   return {
     org: exp.company,
     dates: periodRange(exp),
     role: `${exp.title}. ${upperFirst(where)}.`,
     line: exp.recordLine ?? exp.summary,
     ...(cases.length > 0 && { cases }),
+    ...(quote && { quote }),
     ...(exp.recordNote && { note: exp.recordNote }),
   };
 }

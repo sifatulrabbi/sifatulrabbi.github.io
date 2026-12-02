@@ -1,6 +1,7 @@
 import React from "react";
 import { record } from "@/content/dossier";
 import type { Story } from "@/content/stories";
+import { LetterQuote } from "../LetterDialog";
 import { BandHead, type SectionProps } from "../parts";
 import { typographic } from "../text";
 import { panelId, tabId, type CaseTabs } from "../useCaseTabs";
@@ -19,11 +20,9 @@ const CaseLink: React.FC<{ story: Story; tabs: CaseTabs }> = ({
     onClick={(e) => {
       e.preventDefault();
       tabs.select(story.id, { preventScroll: true });
-      document
-        .querySelector("#cases .band-head")
-        ?.scrollIntoView({
-          behavior: prefersReducedMotion() ? "auto" : "smooth",
-        });
+      document.querySelector("#cases .band-head")?.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
       history.replaceState(history.state, "", `#${panelId(story.id)}`);
     }}
   >
@@ -56,6 +55,9 @@ const Record: React.FC<SectionProps & { tabs: CaseTabs }> = ({
                     <CaseLink key={story.id} story={story} tabs={tabs} />
                   ))}
                 </p>
+              )}
+              {entry.quote && (
+                <LetterQuote quote={entry.quote} className="rg-quote" />
               )}
               {entry.note && <p className="pen rg-note">{entry.note}</p>}
             </div>

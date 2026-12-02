@@ -52,8 +52,6 @@ const revealed = [
   ".ref-slip",
   ".band-head",
   ".statement",
-  ".letter",
-  ".sticky-note",
   ".ledger-hint",
   ".ledger",
   ".case-stack",
