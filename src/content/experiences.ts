@@ -1,3 +1,5 @@
+import { shortNotes } from "./notes";
+
 export type Experience = {
   id: string;
   title: string;
@@ -6,7 +8,9 @@ export type Experience = {
   location?: string;
   terms: string;
   period: string;
-  summary?: string;
+  summary: string;
+  recordLine?: string;
+  recordNote?: string;
   highlights: string[];
   techStack: string[];
 };
@@ -18,9 +22,11 @@ export const experiences: Experience[] = [
     company: "SEQUESTO BV",
     companyUrl: "https://sequesto.com",
     location: "Melsele, Belgium",
-    terms: "Remote, contract",
+    terms: "Remote contract",
     period: "Oct 2024 – Nov 2026",
     summary: "An agentic platform for bid and tender work.",
+    recordLine:
+      "Designed, built and owned James, the AI agent at the core of an agentic platform for bid and tender work.",
     highlights: [
       "Designed, built and owned James, the customer-facing AI agent at the core of the product, used across 50+ customer companies, from planning and architecture to code review.",
       "Gave the agent long-term memory and automatic context compaction, so it keeps each company's context across bids and works through long tender packs.",
@@ -41,25 +47,27 @@ export const experiences: Experience[] = [
   },
   {
     id: "2",
-    title: "Senior Software Engineer (part-time)",
+    title: "Senior Software Engineer, part-time",
     company: "Inkphase",
-    terms: "Remote, contract",
+    terms: "Remote contract",
     period: "May 2026 – Jun 2026",
-    highlights: [
+    summary:
       "Brought in to get a news portal ready for launch: fixed backend caching gaps, set up Docker, and helped shape its architecture, AI agent and releases.",
-    ],
+    highlights: [],
     techStack: ["Docker"],
   },
   {
     id: "3",
     title: "Full-Stack & AI Developer",
-    company: "Tambi.ai",
+    company: "Tambi",
     companyUrl: "https://www.linkedin.com/company/tambiai/",
     location: "New York, USA",
-    terms: "Remote, contract",
+    terms: "Remote contract",
     period: "Aug 2024 – Oct 2024",
     summary:
       "Customer-support automation with LLM agents and live human handover.",
+    recordLine:
+      "Customer-support automation with LLM agents and live human handover: cut the agent's prompt tokens by half, built a chat-insights pipeline and an embeddable chat widget.",
     highlights: [
       "Cut the agent's prompt tokens by half.",
       "Built a chat-insights pipeline that classifies customer conversations with an LLM and shows the results as dashboard graphs.",
@@ -83,7 +91,8 @@ export const experiences: Experience[] = [
     terms: "Remote, co-founder from Feb 2024",
     period: "Nov 2022 – Jun 2024",
     summary:
-      "An AI writing and research product, a thinking partner for writers and researchers.",
+      "AI writing and research product, a thinking partner for writers and researchers.",
+    recordNote: shortNotes.learnedVue,
     highlights: [
       "Built a multi-step reasoning agent on GPT-4 and Gemini, writing my own tool calling for GPT-3.5 before native tool calling existed.",
       "Added deep research, sub-agents and research-based planning, and a document editor where the user and the agent edit the same document.",
@@ -108,7 +117,7 @@ export const experiences: Experience[] = [
     company: "X-Booker",
     companyUrl: "https://x-booker.co.uk",
     location: "UK",
-    terms: "Remote, contract",
+    terms: "Remote contract",
     period: "Apr 2022 – Feb 2024",
     summary:
       "A lead, booking and project-management SaaS for real-estate brokers and project teams.",
@@ -132,13 +141,13 @@ export const experiences: Experience[] = [
   },
   {
     id: "6",
-    title: "Freelance Full-Stack Developer",
-    company: "Self-employed",
-    terms: "Freelance",
+    title: "Full-Stack Developer",
+    company: "Freelance",
+    terms: "Self-employed",
     period: "Apr 2021 – May 2023",
-    highlights: [
-      "Built platforms for a courier startup, weather data, medical professionals and a boutique hotel.",
-    ],
+    summary:
+      "Platforms for a courier startup, weather data, medical professionals and a boutique hotel.",
+    highlights: [],
     techStack: [
       "TypeScript",
       "Python",
@@ -151,6 +160,14 @@ export const experiences: Experience[] = [
   },
 ];
 
+export function periodRange(exp: Experience): string {
+  return exp.period.replace(" – ", " to ");
+}
+
+export function periodYears(exp: Experience): string {
+  return periodRange(exp).replace(/[A-Z][a-z]{2} /g, "");
+}
+
 export function experienceFileName(exp: Experience): string {
   return `${exp.title} @ ${exp.company}`;
 }
@@ -162,9 +179,7 @@ export function experienceToMarkdown(exp: Experience): string {
     `${place} -- ${exp.terms} -- ${exp.period}`,
     "",
   ];
-  if (exp.summary) {
-    lines.push(`*${exp.summary}*`, "");
-  }
+  lines.push(`*${exp.summary}*`, "");
   lines.push(...exp.highlights.map((h) => `- ${h}`), "", "");
   return lines.join("\n");
 }

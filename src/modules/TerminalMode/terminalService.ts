@@ -365,10 +365,14 @@ export class PrintExperiences implements TerminalHistory {
                     <div class="text-terminal-secondary text-sm mb-2">
                         ${exp.period} • ${exp.terms}
                     </div>
-                    ${exp.summary ? `<p class="text-terminal-primary italic mb-3">${exp.summary}</p>` : ""}
-                    <ul class="list-disc list-inside space-y-1 text-terminal-primary mb-3">
+                    <p class="text-terminal-primary italic mb-3">${exp.summary}</p>
+                    ${
+                      exp.highlights.length > 0
+                        ? `<ul class="list-disc list-inside space-y-1 text-terminal-primary mb-3">
                         ${exp.highlights.map((h) => `<li>${h}</li>`).join("")}
-                    </ul>
+                    </ul>`
+                        : ""
+                    }
                     <div class="flex flex-wrap gap-2 mt-3">
                         ${exp.techStack.map((tech) => `<span class="px-2 py-1 bg-terminal-border text-terminal-accent text-xs rounded">${tech}</span>`).join("")}
                     </div>
@@ -436,7 +440,6 @@ export class PrintSkills implements TerminalHistory {
   constructor(public readonly pwd: string) {}
 
   exec(): TerminalExitCode {
-
     let html = `
             <div class="terminal-section">
                 <h2 class="text-terminal-accent text-xl font-bold mb-6 border-b border-terminal-border pb-2">
@@ -491,7 +494,9 @@ export class PrintContact implements TerminalHistory {
                         <div class="flex flex-col gap-2">
                             ${socials
                               .map(
-                                (s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">
+                                (
+                                  s,
+                                ) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">
                                 🔗 ${s.label}: ${s.handle}
                             </a>`,
                               )
