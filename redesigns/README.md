@@ -2,13 +2,15 @@
 
 Standalone static concepts for the portfolio rebuild. `content.md` is the only content source for all of them.
 
-## finalists/ — the final round
+## Decision: dossier v2 is final
 
-Only these three move forward.
+`finalists/v2-dossier-v2` with the Blueprint palette is the chosen design, now built into the app at `/`. See [docs/adr/0001-dossier-v2-is-the-final-redesign.md](../docs/adr/0001-dossier-v2-is-the-final-redesign.md).
 
-- `v2-dossier` — a case file: candidate file with references, casework, exhibits.
-- `v7-exploded-assembly` — stacked system layers: a three.js exploded view of UI, API, agent core, data, and infrastructure.
-- `v8-expedition` — a 3D hill trek: career as terrain, each role a peak.
+## finalists/ — reference only
+
+- `v2-dossier-v2` — the chosen design: story-led case file with references, cases, record, exhibits.
+- `v2-dossier`, `v2-dossier-palettes`, `v2-dossier-responsive` — earlier iterations of the dossier.
+- `v7-exploded-assembly`, `v8-expedition` — not picked.
 
 ## archived/ — not picked
 
