@@ -1,5 +1,5 @@
 export const skills: Record<string, readonly string[]> = {
-  Languages: ["TypeScript", "Python", "SQL", "JavaScript"],
+  Languages: ["TypeScript", "Python", "Go", "SQL", "JavaScript"],
   "AI & agents": [
     "Agent harnesses",
     "Context engineering",

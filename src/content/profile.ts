@@ -29,6 +29,32 @@ export function aboutMe(today: Date): string {
 }
 
 export const profile = {
+  name: "Sifatul Rabbi",
+  updated: "December 2026",
+  oneLiner:
+    "Builds AI agents and the products around them, end to end, for startups people actually use.",
+  summary:
+    "Five years building full-stack and agentic AI products, remotely, for US and European startups. Most recently designed, built and owned the AI agent at the heart of a B2B SaaS, used across 50+ customer companies. Turns needs passed on by founders and leadership into scoped, shipped features.",
+  location: "Dhaka, Bangladesh",
+  hours: "US or European business hours",
+  lookingFor:
+    "New teams and great engineers to build with and learn from. Remote.",
+  education: {
+    degree: "BS in Psychology, Dhaka College, 2019–2023",
+    coding: "Self-taught engineer",
+  },
+  spokenLanguages: [
+    { name: "English", level: "fluent" },
+    { name: "Bengali", level: "native" },
+  ],
+  photo: { alt: "Portrait of Sifatul Rabbi", caption: "Sifatul, Dhaka" },
+  about: {
+    source: "From his LinkedIn",
+    paragraphs: [
+      "I used to describe myself as a code monkey who enjoyed writing code to move bytes of data around or make boxes move on a screen. Then Opus 4.5 came out, and building whatever I want suddenly felt possible. In one evening I set up my self-hosted server to also run my GitHub Actions, and the other week I built an iOS app with an integrated terminal and web browser. Building became more fun.",
+      "I've spent five years working remotely with US and European SaaS startups, mostly building AI agents used by hundreds to thousands of people, along with the full-stack features around them. I'm most motivated when my work is used by many people, so I think in terms of product and business needs.",
+    ],
+  },
   hero: {
     title: "Software Engineer (AI & Full-stack)",
     focus: "AI agents and the products around them",
