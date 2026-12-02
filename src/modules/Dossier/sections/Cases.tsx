@@ -1,6 +1,6 @@
 import React from "react";
-import { attribution } from "@/content/references";
 import { stories, storyHeader, type Story } from "@/content/stories";
+import { LetterQuote } from "../LetterDialog";
 import { BandHead, Emphasized, type SectionProps } from "../parts";
 import { typographic } from "../text";
 import { caseStep, panelId, tabId, type CaseTabs } from "../useCaseTabs";
@@ -39,15 +39,7 @@ const CasePanel: React.FC<{
         <Emphasized text={story.whyItMattered} emphasis={story.emphasis} />
       </p>
       {story.pullQuote && (
-        <figure className="quote-slip">
-          <span className="pin" aria-hidden="true"></span>
-          <blockquote>
-            <p>{`“${typographic(story.pullQuote.text)}”`}</p>
-          </blockquote>
-          <figcaption>
-            {typographic(attribution(story.pullQuote.reference))}
-          </figcaption>
-        </figure>
+        <LetterQuote quote={story.pullQuote} className="quote-slip" pinned />
       )}
       {story.note && <p className="pen case-note">{story.note}</p>}
       <div className="stamp stamp-red stamp-case" aria-hidden="true">

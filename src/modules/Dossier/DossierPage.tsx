@@ -12,6 +12,7 @@ import RecordSection from "./sections/Record";
 import References from "./sections/References";
 import Skills from "./sections/Skills";
 import Subject from "./sections/Subject";
+import { LetterDialog } from "./LetterDialog";
 import { pageMeta } from "./text";
 import { useCaseTabs, type CaseTabs } from "./useCaseTabs";
 import {
@@ -64,7 +65,7 @@ const DossierPage: React.FC = () => {
   useStripFollows(strip, active);
 
   return (
-    <>
+    <LetterDialog>
       <nav className="dividers" aria-label="Sections of the file" ref={strip}>
         {dividers.map((d, i) => (
           <a
@@ -83,7 +84,7 @@ const DossierPage: React.FC = () => {
           return <Section key={section.id} section={section} tabs={tabs} />;
         })}
       </main>
-    </>
+    </LetterDialog>
   );
 };
 
