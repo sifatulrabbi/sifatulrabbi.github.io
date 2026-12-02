@@ -52,11 +52,6 @@ h6 {
   text-overflow: ellipsis;
 }
 
-.truncate-3 {
-  @extend .truncate;
-  -webkit-line-clamp: 3;
-}
-
 .display-content {
   @apply prose max-w-full prose-slate;
 
