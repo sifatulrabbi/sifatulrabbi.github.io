@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sifatul Rabbi, Software Engineer</title>
+<meta name="description" content="Sifatul Rabbi builds customer-facing AI agents and the SaaS around them, end to end, from the backend to the UI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e6e8e4' stroke='%2324206b' stroke-width='2.5'/%3E%3Ctext x='16' y='21.5' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='%2324206b'%3ESR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="zones" aria-hidden="true">
+  <div class="zones-top"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="zones-left"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+</div>
+
+<section class="assembly-track" id="assembly">
+  <div class="assembly-stage">
+    <header class="title-block">
+      <div class="tb-cell tb-name">
+        <span class="tb-key">Drawn and built by</span>
+        <h1>Sifatul<br>Rabbi</h1>
+      </div>
+      <div class="tb-cell tb-title">
+        <span class="tb-key">Title</span>
+        <p>Software Engineer (Full-stack &amp; AI)</p>
+      </div>
+      <div class="tb-cell tb-desc">
+        <span class="tb-key">Description</span>
+        <p>Builds customer-facing AI agents and the SaaS products around them, end to end, from the backend to the UI. Five years with startups.</p>
+      </div>
+      <div class="tb-row">
+        <div class="tb-cell">
+          <span class="tb-key">Status</span>
+          <p class="stamp">Open to full-stack &amp; AI roles</p>
+        </div>
+        <div class="tb-cell">
+          <span class="tb-key">Location</span>
+          <p>Remote from Dhaka. Works EU or US business hours</p>
+        </div>
+      </div>
+      <div class="tb-row tb-figs">
+        <div class="tb-cell"><b>~600</b><span>weekly active users on the agent he built</span></div>
+        <div class="tb-cell"><b>5,000+</b><span>concurrent users in load tests</span></div>
+        <div class="tb-cell"><b>2 wk</b><span>to port the agent to Go</span></div>
+      </div>
+      <div class="tb-cell tb-contact">
+        <a class="btn-primary" href="mailto:sifatulrabbii@gmail.com">Email Sifatul</a>
+        <div class="tb-links">
+          <a href="https://github.com/sifatulrabbi">GitHub</a>
+          <a href="https://www.linkedin.com/in/sifatulrabbi/">LinkedIn</a>
+          <a href="https://x.com/temujin_h">X</a>
+        </div>
+      </div>
+      <figure class="tb-cell tb-quote">
+        <blockquote>“He designed and built our AI agent, the core of our product, and it played an important part in our funding round.”</blockquote>
+        <figcaption>Evrard t'Serstevens, Co-Founder &amp; CTO, Sequesto BV</figcaption>
+      </figure>
+      <div class="tb-row tb-meta">
+        <div class="tb-cell"><span class="tb-key">Sheet</span><p>1 of 4</p></div>
+        <div class="tb-cell"><span class="tb-key">Drawing</span><p>General assembly</p></div>
+        <div class="tb-cell"><span class="tb-key">Rev</span><p>F</p></div>
+      </div>
+    </header>
+
+    <div class="viewport" id="viewport">
+      <canvas id="scene" aria-label="Exploded 3D assembly of the five layers Sifatul builds. Use the parts list to explore the same information."></canvas>
+      <svg class="callouts" id="callouts" aria-hidden="true"></svg>
+      <div class="fallback-drawing" id="fallback" hidden></div>
+      <div class="viewport-foot">
+        <label class="explode-scale" for="explode">
+          <span class="scale-label">Explode</span>
+          <input type="range" id="explode" min="0" max="100" value="0" aria-label="Explode the assembly">
+          <span class="scale-ends"><span>Closed</span><span>Exploded</span></span>
+        </label>
+        <p class="hint" id="hint">Scroll or drag the scale to explode. Drag to rotate. Click a part.</p>
+      </div>
+    </div>
+
+    <aside class="spec" id="spec" aria-live="polite">
+      <div class="spec-list" id="spec-list">
+        <h2 class="spec-heading">Parts list</h2>
+        <p class="spec-sub">Five layers, one owner. Select a part to see where he built it and what it did.</p>
+        <ol class="parts" id="parts"></ol>
+      </div>
+      <article class="spec-sheet" id="spec-sheet" hidden></article>
+    </aside>
+  </div>
+</section>
+
+<main class="sheets">
+  <section class="sheet" id="revisions" aria-labelledby="rev-h">
+    <header class="sheet-head">
+      <h2 id="rev-h">Revision history</h2>
+      <p>Every role, newest first. Open a row for the full change notes. The layer column shows which parts of the assembly each role touched.</p>
+      <span class="sheet-no">Sheet 2 of 4</span>
+    </header>
+    <table class="rev-table">
+      <colgroup><col class="c-rev"><col class="c-co"><col class="c-role"><col class="c-date"><col class="c-lead"><col class="c-layers"></colgroup>
+      <thead><tr><th scope="col">Rev</th><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Period</th><th scope="col">Headline change</th><th scope="col">Layers</th></tr></thead>
+      <tbody id="rev-body"></tbody>
+    </table>
+  </section>
+
+  <section class="sheet sheet-split" id="notes" aria-labelledby="notes-h">
+    <header class="sheet-head">
+      <h2 id="notes-h">General notes</h2>
+      <p>Measured results. Read these before the drawing.</p>
+      <span class="sheet-no">Sheet 3 of 4</span>
+    </header>
+    <ol class="notes">
+      <li><b>~600</b><span>weekly active users across 50+ companies on the agent he designed and built at Sequesto.</span></li>
+      <li><b>3 wk / 5 wk</b><span>agentic DOCX generation, then PPTX, delivered for early customer needs.</span></li>
+      <li><b>2 wk</b><span>to port every agent capability to a Go rewrite, preserving agent performance.</span></li>
+      <li><b>5,000+</b><span>concurrent users held in load tests by the HelloScribe agent backend.</span></li>
+      <li><b class="dim"><i>2 GB</i><i>~300 MB</i></b><span>frontend memory on data-heavy screens at HelloScribe.</span></li>
+      <li><b>2,000+</b><span>users migrated through three schema reshapes, zero data loss.</span></li>
+      <li><b>~90%</b><span>of the X-Booker SaaS designed and built single-handedly.</span></li>
+      <li><b>GPT-3</b><span>is where his agents start: built before native tool calling existed.</span></li>
+      <li><b>5 yr</b><span>building full-stack and AI products for startups.</span></li>
+    </ol>
+    <div class="materials">
+      <h3>Materials and finishes</h3>
+      <table class="mat-table" id="materials">
+        <tbody>
+          <tr><th scope="row">Languages</th><td>TypeScript, JavaScript, Python, Go, SQL, C#</td><td class="mat-part"></td></tr>
+          <tr><th scope="row">AI and agents</th><td>Custom agent harnesses, RAG, pgvector, ChromaDB, prompt engineering, context engineering, evals (LLM-as-a-judge, rubric-based)</td><td class="mat-part" data-part="3"></td></tr>
+          <tr><th scope="row">Backend and data</th><td>Node.js, Bun, Fastify, Express, FastAPI, Flask, GraphQL, REST, Socket.IO, Hocuspocus (Yjs), PostgreSQL, Redis, MongoDB, Cassandra, Elasticsearch, Auth0</td><td class="mat-part" data-part="2,4"></td></tr>
+          <tr><th scope="row">Frontend and mobile</th><td>React, Next.js, Vue, React Native, Vite, Tailwind CSS, Zustand, Redux, Tiptap</td><td class="mat-part" data-part="1"></td></tr>
+          <tr><th scope="row">Infrastructure</th><td>AWS (Lambda, SQS, ECS/Fargate, S3, EC2), GCP (GKE, Kubernetes), Azure (AI Foundry, Entra ID), Docker, Render, GitHub Actions, NGINX, Cloudflare</td><td class="mat-part" data-part="5"></td></tr>
+          <tr><th scope="row">Integrations</th><td>Stripe, Togai, Twilio, Slack, Microsoft Teams</td><td class="mat-part" data-part="2"></td></tr>
+          <tr><th scope="row">Practices</th><td>Integration and E2E testing, TDD, OpenAPI docs, architecture docs and runbooks, code review, Shape Up</td><td class="mat-part"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sheet sheet-final" id="approvals" aria-labelledby="appr-h">
+    <header class="sheet-head">
+      <h2 id="appr-h">Approvals</h2>
+      <p>From the founders he built for. Excerpts from their recommendation letters.</p>
+      <span class="sheet-no">Sheet 4 of 4</span>
+    </header>
+    <div class="approvals">
+      <figure class="approval">
+        <span class="appr-key">Checked</span>
+        <blockquote>“I would bring him a product need, often loosely defined, and he would come back with a clear technical plan and then build it.”</blockquote>
+        <figcaption><b>Evrard t'Serstevens</b>Co-Founder &amp; CTO, Sequesto BV, Belgium</figcaption>
+      </figure>
+      <figure class="approval">
+        <span class="appr-key">Checked</span>
+        <blockquote>“His ability to oversee both front-end and back-end deliverables made him an indispensable asset to the team.”</blockquote>
+        <figcaption><b>Paul Thompson</b>CEO &amp; Founder, HelloScribe AI, USA</figcaption>
+      </figure>
+      <figure class="approval">
+        <span class="appr-key">Approved</span>
+        <blockquote>“I would gladly work with him again, and I recommend him strongly and without reservation for AI engineering, full-stack, or backend roles.”</blockquote>
+        <figcaption><b>Evrard t'Serstevens</b>Co-Founder &amp; CTO, Sequesto BV, Belgium</figcaption>
+      </figure>
+    </div>
+
+    <div class="drafter">
+      <figure class="drafter-photo">
+        <img src="assets/sifatul.jpg" alt="Sifatul Rabbi sitting in an office chair with his arms crossed" width="673" height="900" loading="lazy">
+      </figure>
+      <div class="drafter-text">
+        <h3>About the drafter</h3>
+        <p>I build software products end to end, from the backend to the UI, and for the last few years most of that work has been customer-facing AI agents and the SaaS products around them. I mostly write TypeScript, Python, and Go, terminal-first in Neovim. I like getting useful work into production quickly without major compromises, and I enjoy seeing people use what I've built.</p>
+        <p class="aside">Self-taught as an engineer: his degree is a BS in Psychology, Dhaka College, 2019–2023. Speaks English (fluent), Bengali (native) and Hindi (conversational).</p>
+        <p class="aside">Side builds: a blog that uses a GitHub repository as its CMS and blob store, with an in-memory cache cleaned up by goroutines; a Go CLI that watches a directory and runs a command on change, or serves it over HTTP; and this site, self-hosted on his own Mac behind a Cloudflare Tunnel.</p>
+      </div>
+      <div class="release">
+        <h3>Release for hire</h3>
+        <p>Open to full-stack and AI roles. Remote, works EU or US business hours; he worked Belgian business hours from Bangladesh for two years.</p>
+        <a class="btn-primary btn-large" href="mailto:sifatulrabbii@gmail.com">Email sifatulrabbii@gmail.com</a>
+        <ul class="release-links">
+          <li><a href="https://github.com/sifatulrabbi">github.com/sifatulrabbi</a></li>
+          <li><a href="https://www.linkedin.com/in/sifatulrabbi/">linkedin.com/in/sifatulrabbi</a></li>
+          <li><a href="https://x.com/temujin_h">x.com/temujin_h</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

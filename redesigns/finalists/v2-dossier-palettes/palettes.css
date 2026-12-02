@@ -1,0 +1,589 @@
+/* Palette comparison layer for v2 Dossier.
+   Each palette only overrides custom properties defined in style.css :root.
+   With no data-palette attribute the page renders exactly as style.css alone.
+   Pick one with ?palette=<name>, or the floating switcher (palettes.js). */
+
+/* Original: Field green desk, manila folder: the current look. */
+:root[data-palette="original"] {
+  /* Same as the default, plus two small contrast fixes (folder tab number, [...] mark). */
+  --folder-ink: #41475a;
+  --elide: #6b6b62;
+}
+
+/* Midnight: Navy desk at night, crisp cool paper, crimson and steel-blue stamps. */
+:root[data-palette="midnight"] {
+  --folder-ink: #3c4459;
+  --elide: #696d77;
+  --desk: #1b2436;
+  --desk-deep: #0f1624;
+  --desk-glow: #29344d;
+  --desk-shadow: 5, 10, 25;
+  --manila: #d9b97a;
+  --manila-edge: #c29e58;
+  --manila-shade: #a8843f;
+  --paper: #f7f8fa;
+  --paper-warm: #fafaf7;
+  --card: #fdfdfc;
+  --ink: #141a2b;
+  --ink-soft: #465066;
+  --margin-rule: #de8b93;
+  --margin-rule-soft: rgba(222, 139, 147, .55);
+  --card-line: rgba(125, 155, 210, .45);
+  --stamp-red: #b01e3a;
+  --stamp-violet: #2b4c8c;
+  --stamp-red-deep: #8a1530;
+  --hl: rgba(255, 199, 64, 0.62);
+  --pen: #1c3ea8;
+  --on-desk: #e9eef8;
+  --on-desk-note: #ffd36e;
+  --focus: #ffd36e;
+  --tab-2: #e8b4b0;
+  --tab-3: #b5c8e8;
+  --tab-4: #bcd5c8;
+  --tab-5: #ead68a;
+  --tab-6: #cfd4de;
+  --dymo: #0a0e18;
+  --dymo-ink: #f3f4f7;
+  --sticky: #ffe27a;
+  --ledger: #eceff5;
+  --ledger-hover: #f5f7fa;
+  --ledger-line: rgba(40, 60, 110, .2);
+  --stack-1: #e6e8ee;
+  --stack-2: #eff0f4;
+  --label-edge: #c3c7d1;
+  --label-edge-strong: #b0b5c2;
+  --dash: #a3a8b4;
+  --inv-line: #c9cedb;
+  --route-line: #c4c8d2;
+  --pin-hi: #f08aa0;
+  --pin: #b01e3a;
+  --pin-lo: #62101f;
+}
+
+/* Daylight: Pale linen desk by a window, bright manila, pink highlighter. */
+:root[data-palette="daylight"] {
+  --elide: #6c6a60;
+  --desk: #e6e2d8;
+  --desk-deep: #d4cfc2;
+  --desk-glow: #f5f3ed;
+  --desk-shadow: 70, 60, 40;
+  --manila: #e8c887;
+  --manila-edge: #d2ad63;
+  --manila-shade: #c09a52;
+  --paper: #fdfdfb;
+  --paper-warm: #fffdf5;
+  --card: #ffffff;
+  --ink: #1b2130;
+  --ink-soft: #475064;
+  --stamp-red: #b42318;
+  --stamp-violet: #3a3d9c;
+  --stamp-red-deep: #8f1d14;
+  --hl: rgba(255, 128, 186, 0.42);
+  --pen: #1e4fbf;
+  --on-desk: #1b2130;
+  --on-desk-note: #1e4fbf;
+  --focus: #1e4fbf;
+  --folder-ink: #4a4130;
+  --tab-2: #f2b8b0;
+  --tab-3: #bcd4ec;
+  --tab-4: #cfe0b0;
+  --tab-5: #f3e08a;
+  --tab-6: #ddd7ca;
+  --dymo: #1b2130;
+  --dymo-ink: #f5f5f0;
+  --sticky: #ffe873;
+  --ledger: #f1f2ea;
+  --ledger-hover: #f8f9f3;
+  --stack-1: #ecebe4;
+  --stack-2: #f4f3ee;
+  --tag: #d6b884;
+  --tag-ring: #f0e4c8;
+  --envelope: #c9a06a;
+  --envelope-flap: #ba9059;
+  --margin-rule-soft: rgba(217, 134, 138, .5);
+}
+
+/* Walnut: Walnut desk, oxblood folder, cream paper, bottle-green stamp. */
+:root[data-palette="walnut"] {
+  --elide: #74675b;
+  --desk: #3a2519;
+  --desk-deep: #22150d;
+  --desk-glow: #503222;
+  --desk-shadow: 30, 14, 4;
+  --manila: #6e2530;
+  --manila-edge: #8c3742;
+  --manila-shade: #4b1620;
+  --folder-ink: #f4dcd3;
+  --tab-1: #d9a8a4;
+  --paper: #faf6ea;
+  --paper-warm: #fcf5e3;
+  --card: #fffcf2;
+  --ink: #2a1c16;
+  --ink-soft: #5a463c;
+  --margin-rule: #d08a7c;
+  --margin-rule-soft: rgba(208, 138, 124, .55);
+  --card-line: rgba(150, 160, 190, .42);
+  --stamp-red: #9e1b2c;
+  --stamp-violet: #2e5240;
+  --stamp-red-deep: #7a1420;
+  --hl: rgba(255, 196, 80, 0.6);
+  --pen: #233f7a;
+  --on-desk: #f6ebdd;
+  --on-desk-note: #f2c879;
+  --focus: #f2c879;
+  --tab-2: #e8c39a;
+  --tab-3: #bccbb4;
+  --tab-4: #e3d2a6;
+  --tab-5: #f0d98e;
+  --tab-6: #dccfbf;
+  --dymo: #1a0f0b;
+  --dymo-ink: #f2e8dc;
+  --sticky: #f7dd7a;
+  --ledger: #f3ecdc;
+  --ledger-hover: #f9f4e8;
+  --ledger-line: rgba(110, 60, 30, .2);
+  --stack-1: #ebe4d4;
+  --stack-2: #f2ecdf;
+  --label-edge: #cdbfa6;
+  --label-edge-strong: #bba98b;
+  --dash: #ad9f88;
+  --inv-line: #d2c6b4;
+  --route-line: #cbbfae;
+  --tag: #cfa874;
+  --envelope: #b98a58;
+  --envelope-flap: #a87a49;
+  --pin-hi: #e98a8a;
+  --pin: #9e1b2c;
+  --pin-lo: #5a0f18;
+  --coffee: 70, 35, 10;
+}
+
+/* Graphite: Charcoal and gray pressboard with one signal-orange accent. */
+:root[data-palette="graphite"] {
+  --desk: #25272b;
+  --desk-deep: #16171a;
+  --desk-glow: #34373c;
+  --desk-shadow: 0, 0, 0;
+  --manila: #a3a7ad;
+  --manila-edge: #b8bcc1;
+  --manila-shade: #7d8188;
+  --folder-ink: #202328;
+  --tab-1: #b4b8be;
+  --paper: #f5f5f3;
+  --paper-warm: #f8f8f6;
+  --card: #fcfcfb;
+  --ink: #17181b;
+  --ink-soft: #4a4d54;
+  --margin-rule: #ec8a62;
+  --margin-rule-soft: rgba(236, 138, 98, .5);
+  --card-line: rgba(150, 155, 165, .42);
+  --stamp-red: #a6330a;
+  --stamp-violet: #2b2d32;
+  --stamp-red-deep: #9a3412;
+  --hl: rgba(255, 150, 90, 0.42);
+  --pen: #2d3036;
+  --on-desk: #eceef1;
+  --on-desk-note: #ff9a62;
+  --focus: #ff9a62;
+  --tab-2: #cbced3;
+  --tab-3: #bfc3c9;
+  --tab-4: #d6d9dd;
+  --tab-5: #e2e4e7;
+  --tab-6: #c8cbd0;
+  --dymo: #0c0d0f;
+  --dymo-ink: #f2f2f2;
+  --sticky: #ffd5bb;
+  --ledger: #ebeceb;
+  --ledger-hover: #f3f3f3;
+  --ledger-line: rgba(0, 0, 0, .12);
+  --stack-1: #e5e5e3;
+  --stack-2: #eeeeec;
+  --label-edge: #c4c5c8;
+  --label-edge-strong: #aeb0b4;
+  --dash: #a2a4a8;
+  --inv-line: #cbccd0;
+  --route-line: #c6c7ca;
+  --tag: #c3c6ca;
+  --tag-ring: #e6e7e9;
+  --tag-ink: #151619;
+  --tag-ink-mid: #24262a;
+  --tag-ink-soft: #40434a;
+  --envelope: #8e9197;
+  --envelope-flap: #7f8288;
+  --pin-hi: #ffab7f;
+  --pin: #d9480f;
+  --pin-lo: #7a2606;
+  --coffee: 60, 45, 35;
+  --photo: #fafafa;
+  --redact-text: #f2f2f2;
+  --elide: #6b6c70;
+}
+
+/* Blueprint: Drafting-table blue with a faint grid, steel folder, cyan marker. */
+:root[data-palette="blueprint"] {
+  --folder-ink: #34485e;
+  --elide: #65707b;
+  --desk: #1d3a5a;
+  --desk-deep: #122841;
+  --desk-glow: #2a4f78;
+  --desk-shadow: 5, 18, 38;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(190, 220, 255, .07) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(190, 220, 255, .07) 0 1px, transparent 1px 28px);
+  --manila: #b9c5d1;
+  --manila-edge: #cfd8e1;
+  --manila-shade: #8797a8;
+  --paper: #f6f8f9;
+  --paper-warm: #f9faf7;
+  --card: #fcfdfd;
+  --ink: #10233a;
+  --ink-soft: #42556b;
+  --card-line: rgba(110, 165, 220, .45);
+  --stamp-red: #b42318;
+  --stamp-violet: #1b58a0;
+  --stamp-red-deep: #8f1c13;
+  --hl: rgba(100, 222, 240, 0.55);
+  --pen: #0e4ea6;
+  --on-desk: #e8f1fb;
+  --on-desk-note: #a8e2ff;
+  --focus: #ffe27a;
+  --tab-2: #f0bcb2;
+  --tab-3: #aed2ee;
+  --tab-4: #c5dec2;
+  --tab-5: #efe196;
+  --tab-6: #d9dfe5;
+  --dymo: #0a1626;
+  --dymo-ink: #eef4fa;
+  --sticky: #fff09a;
+  --ledger: #e9eff3;
+  --ledger-hover: #f3f7f9;
+  --ledger-line: rgba(40, 90, 140, .2);
+  --stack-1: #e4e9ed;
+  --stack-2: #eef2f5;
+  --label-edge: #c0cad3;
+  --label-edge-strong: #a9b5c1;
+  --dash: #9fa9b3;
+  --inv-line: #c6d0da;
+  --route-line: #c3ccd4;
+  --envelope: #b08a5c;
+  --envelope-flap: #a07c4f;
+}
+
+/* Cyanotype: Deep Prussian-blue sun print, white grid, ice-blue paper and marker. */
+:root[data-palette="cyanotype"] {
+  --folder-ink: #2c425d;
+  --elide: #5f6d7d;
+  --desk: #0d2b4f;
+  --desk-deep: #061a33;
+  --desk-glow: #174073;
+  --desk-shadow: 2, 12, 30;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(235, 245, 255, .09) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(235, 245, 255, .09) 0 1px, transparent 1px 24px);
+  --manila: #a9bdd3;
+  --manila-edge: #c3d3e5;
+  --manila-shade: #6f89a6;
+  --paper: #f1f5f9;
+  --paper-warm: #f4f7fa;
+  --card: #f8fafc;
+  --ink: #0a2142;
+  --ink-soft: #3a5274;
+  --margin-rule: #d98a96;
+  --margin-rule-soft: rgba(217, 138, 150, .5);
+  --card-line: rgba(90, 150, 220, .45);
+  --stamp-red: #a91f26;
+  --stamp-violet: #123f7a;
+  --stamp-red-deep: #861820;
+  --hl: rgba(140, 200, 255, 0.6);
+  --pen: #0a3d8f;
+  --on-desk: #eef5ff;
+  --on-desk-note: #d4ecff;
+  --focus: #ffe27a;
+  --tab-2: #eab8b6;
+  --tab-3: #a6c8ee;
+  --tab-4: #bcd8d2;
+  --tab-5: #e8dc9c;
+  --tab-6: #d2dce8;
+  --dymo: #051226;
+  --dymo-ink: #eef4fb;
+  --sticky: #d8ecff;
+  --ledger: #e5edf4;
+  --ledger-hover: #eff4f8;
+  --ledger-line: rgba(30, 80, 150, .22);
+  --stack-1: #dfe7ef;
+  --stack-2: #e9eff5;
+  --label-edge: #b9c8d8;
+  --label-edge-strong: #a1b3c7;
+  --dash: #98a8ba;
+  --inv-line: #c1cfdd;
+  --route-line: #bfcbd8;
+  --envelope: #b08a5c;
+  --envelope-flap: #a07c4f;
+  --pin-hi: #ef8f96;
+  --pin: #a91f26;
+  --pin-lo: #5c0f14;
+}
+
+/* Whiteprint: Pale diazo desk with a blue grid, navy pressboard folder, violet-blue line work. */
+:root[data-palette="whiteprint"] {
+  --elide: #5f6b7c;
+  --desk: #cbd7e3;
+  --desk-deep: #b6c5d5;
+  --desk-glow: #e4ecf3;
+  --desk-shadow: 40, 60, 95;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(40, 80, 150, .12) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(40, 80, 150, .12) 0 1px, transparent 1px 28px);
+  --manila: #3f5d84;
+  --manila-edge: #56749b;
+  --manila-shade: #2c4466;
+  --folder-ink: #eef3fa;
+  --tab-1: #b7c9de;
+  --paper: #fbfcfd;
+  --paper-warm: #fcfcfa;
+  --card: #ffffff;
+  --ink: #152a5c;
+  --ink-soft: #455478;
+  --margin-rule: #d98a9c;
+  --margin-rule-soft: rgba(217, 138, 156, .5);
+  --card-line: rgba(110, 120, 220, .38);
+  --stamp-red: #b42318;
+  --stamp-violet: #3b3f9e;
+  --stamp-red-deep: #8f1c13;
+  --hl: rgba(176, 164, 255, 0.45);
+  --pen: #2b3fa3;
+  --on-desk: #13264d;
+  --on-desk-note: #203f96;
+  --focus: #203f96;
+  --tab-2: #f2bfb6;
+  --tab-3: #c3d3f2;
+  --tab-4: #cfe2c8;
+  --tab-5: #f2e5a0;
+  --tab-6: #dde2ec;
+  --dymo: #13264d;
+  --dymo-ink: #f3f6fb;
+  --sticky: #fff09a;
+  --ledger: #eef1f7;
+  --ledger-hover: #f6f8fb;
+  --ledger-line: rgba(50, 70, 160, .2);
+  --stack-1: #e7ebf1;
+  --stack-2: #f0f3f7;
+  --label-edge: #c5cdda;
+  --label-edge-strong: #aeb8c9;
+  --dash: #a2abbb;
+  --inv-line: #cbd2df;
+  --route-line: #c7ceda;
+  --envelope: #c3a06e;
+  --envelope-flap: #b28f5f;
+}
+
+/* Blueprint Amber: Cobalt drafting table with safety-orange stamps and an amber marker. */
+:root[data-palette="amber"] {
+  --folder-ink: #34475c;
+  --elide: #66707a;
+  --desk: #173a66;
+  --desk-deep: #0d2647;
+  --desk-glow: #22528c;
+  --desk-shadow: 4, 16, 36;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(200, 225, 255, .07) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(200, 225, 255, .07) 0 1px, transparent 1px 28px);
+  --manila: #bcc6cf;
+  --manila-edge: #d2d9e0;
+  --manila-shade: #8a96a3;
+  --paper: #f6f7f8;
+  --paper-warm: #faf8f3;
+  --card: #fcfcfb;
+  --ink: #12223a;
+  --ink-soft: #45536a;
+  --margin-rule: #e9925f;
+  --margin-rule-soft: rgba(233, 146, 95, .5);
+  --card-line: rgba(110, 160, 215, .42);
+  --stamp-red: #9c3208;
+  --stamp-violet: #1d4f8f;
+  --stamp-red-deep: #82290a;
+  --hl: rgba(255, 176, 50, 0.55);
+  --pen: #0f4a9a;
+  --on-desk: #eef3fa;
+  --on-desk-note: #ffc163;
+  --focus: #ffc163;
+  --tab-1: #f3c27a;
+  --tab-2: #f2b896;
+  --tab-3: #b2cfe9;
+  --tab-4: #cddbc6;
+  --tab-5: #f5d68a;
+  --tab-6: #dadfe4;
+  --dymo: #0b1a2d;
+  --dymo-ink: #fff3df;
+  --sticky: #ffd9a3;
+  --ledger: #ebeef1;
+  --ledger-hover: #f4f6f7;
+  --ledger-line: rgba(40, 80, 130, .2);
+  --stack-1: #e5e8eb;
+  --stack-2: #eef0f2;
+  --label-edge: #c3cad1;
+  --label-edge-strong: #acb5bf;
+  --dash: #a2a9b1;
+  --inv-line: #c8ced6;
+  --route-line: #c5cbd1;
+  --envelope: #b08a5c;
+  --envelope-flap: #a07c4f;
+  --pin-hi: #ffb070;
+  --pin: #d9580f;
+  --pin-lo: #7a3006;
+}
+
+/* Drafting Teal: Blue-green engineering sheet, sea-glass folder, mint marker. */
+:root[data-palette="teal"] {
+  --folder-ink: #2f4a49;
+  --elide: #5f6f6e;
+  --desk: #123f44;
+  --desk-deep: #08292d;
+  --desk-glow: #1c5a5f;
+  --desk-shadow: 2, 22, 24;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(190, 255, 245, .07) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(190, 255, 245, .07) 0 1px, transparent 1px 28px);
+  --manila: #a8c1bc;
+  --manila-edge: #c2d6d2;
+  --manila-shade: #759590;
+  --paper: #f3f7f6;
+  --paper-warm: #f7f9f5;
+  --card: #fbfcfb;
+  --ink: #0e2a2c;
+  --ink-soft: #3d5858;
+  --margin-rule: #d98a86;
+  --margin-rule-soft: rgba(217, 138, 134, .5);
+  --card-line: rgba(80, 170, 160, .42);
+  --stamp-red: #ad2a1c;
+  --stamp-violet: #13606e;
+  --stamp-red-deep: #8a2015;
+  --hl: rgba(110, 235, 190, 0.55);
+  --pen: #0b5266;
+  --on-desk: #e6f6f3;
+  --on-desk-note: #9ff0dc;
+  --focus: #ffe27a;
+  --tab-2: #eebdae;
+  --tab-3: #a7d5d6;
+  --tab-4: #c8e0b8;
+  --tab-5: #eedf98;
+  --tab-6: #d4e0de;
+  --dymo: #062024;
+  --dymo-ink: #ecf7f5;
+  --sticky: #fff09a;
+  --ledger: #e5efed;
+  --ledger-hover: #eff5f4;
+  --ledger-line: rgba(30, 110, 100, .2);
+  --stack-1: #e1e9e7;
+  --stack-2: #ebf1ef;
+  --label-edge: #bdcdca;
+  --label-edge-strong: #a5b9b5;
+  --dash: #9caeab;
+  --inv-line: #c2d2cf;
+  --route-line: #c0ceca;
+  --envelope: #b08a5c;
+  --envelope-flap: #a07c4f;
+  --pin-hi: #f09a8c;
+  --pin: #ad2a1c;
+  --pin-lo: #5e140c;
+}
+
+/* Night Shift: Blueprint after hours: near-black navy, dimmed paper, bright cyan notes. */
+:root[data-palette="nightshift"] {
+  --folder-ink: #152233;
+  --elide: #5a6676;
+  --desk: #0b1526;
+  --desk-deep: #040a15;
+  --desk-glow: #152844;
+  --desk-shadow: 0, 3, 10;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(110, 215, 255, .07) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(110, 215, 255, .07) 0 1px, transparent 1px 28px);
+  --manila: #8d9db0;
+  --manila-edge: #a2b0c0;
+  --manila-shade: #63728a;
+  --paper: #e4e9ee;
+  --paper-warm: #e7eaec;
+  --card: #ebeff2;
+  --ink: #0a1729;
+  --ink-soft: #36465b;
+  --margin-rule: #cf7f8a;
+  --margin-rule-soft: rgba(207, 127, 138, .5);
+  --card-line: rgba(80, 150, 210, .42);
+  --stamp-red: #a11c1c;
+  --stamp-violet: #134a8c;
+  --stamp-red-deep: #7f1616;
+  --hl: rgba(60, 215, 255, 0.5);
+  --pen: #0b4596;
+  --on-desk: #dbe9f7;
+  --on-desk-note: #5ee0ff;
+  --focus: #5ee0ff;
+  --tab-1: #a8b6c6;
+  --tab-2: #d8a79e;
+  --tab-3: #93bbdb;
+  --tab-4: #adcaa9;
+  --tab-5: #d8ca86;
+  --tab-6: #bfc8d1;
+  --dymo: #02060d;
+  --dymo-ink: #c9f4ff;
+  --sticky: #e6da8c;
+  --ledger: #dbe2e8;
+  --ledger-hover: #e3e8ed;
+  --ledger-line: rgba(30, 70, 120, .22);
+  --stack-1: #d1d8df;
+  --stack-2: #dae0e6;
+  --label-edge: #a9b4c0;
+  --label-edge-strong: #93a0ae;
+  --dash: #8b97a4;
+  --inv-line: #b4bfcb;
+  --route-line: #b1bbc6;
+  --tag: #b8986c;
+  --tag-ring: #d8c8a8;
+  --tag-ink-soft: #3a2c17;
+  --photo: #eef1f3;
+  --redact-text: #e3ecf5;
+  --envelope: #9c7c55;
+  --envelope-flap: #8c6e49;
+  --pin-hi: #6fe3ff;
+  --pin: #0e8fb8;
+  --pin-lo: #064a60;
+  --clip: #7d8794;
+  --clip-light: #95a0ac;
+}
+
+/* ---- Floating palette switcher (comparison tool, not part of the design) ---- */
+.pal-switch {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  font: 500 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #f4f4f5;
+  background: rgba(17, 17, 20, .9);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.pal-switch label { display: flex; align-items: center; gap: 8px; padding: 0 4px 0 8px; cursor: pointer; }
+.pal-switch .pal-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+.pal-switch select {
+  min-height: 44px;
+  padding: 0 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #f4f4f5;
+  background: #2a2a30;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pal-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 18px;
+  color: #f4f4f5;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pal-switch button:hover, .pal-switch select:hover { background: #3a3a42; }
+.pal-switch :focus-visible { outline: 3px solid #7cc4ff; outline-offset: 1px; }
+.pal-switch .pal-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 399px) { .pal-switch .pal-text { display: none; } }
+@media print { .pal-switch { display: none; } }
