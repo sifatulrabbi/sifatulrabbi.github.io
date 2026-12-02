@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { useBlogs } from "@/modules/Blogs/blogsContext";
 import { v4 } from "uuid";
 import { marked } from "marked";

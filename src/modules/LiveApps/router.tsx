@@ -1,4 +1,4 @@
-import { type RouteObject } from "react-router-dom";
+import { type RouteObject } from "react-router";
 import LiveAppsMain from "./index";
 import HTMLViewer from "./HTMLViewer";
 import HTMLToMarkdown from "./HTMLToMarkdown";

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useBlogs } from "@/modules/Blogs/blogsContext";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { FaTimes, FaBars, FaChevronDown, FaGithub } from "react-icons/fa";
 
 const BlogsSidebar: React.FC = () => {
