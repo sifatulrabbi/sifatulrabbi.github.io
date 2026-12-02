@@ -1,0 +1,111 @@
+import { expect, test, type Page } from "@playwright/test";
+import { sections } from "../src/content/dossier";
+
+const tab = (page: Page, id: string) => page.locator(`#tab-${id}`);
+const panel = (page: Page, id: string) => page.locator(`#case-${id}`);
+
+async function expectOpenCase(page: Page, id: string) {
+  await expect(tab(page, id)).toHaveAttribute("aria-selected", "true");
+  await expect(panel(page, id)).toBeVisible();
+  await expect(page.locator('#cases [role="tabpanel"]:visible')).toHaveCount(1);
+}
+
+test("renders every section in the prototype's order", async ({ page }) => {
+  await page.goto("/");
+  const ids = await page
+    .locator("main > section")
+    .evaluateAll((els) => els.map((el) => el.id));
+  expect(ids).toEqual(sections.map((s) => s.id));
+  for (const section of sections) {
+    await expect(page.locator(`#${section.id}`)).not.toBeEmpty();
+  }
+  await expect(page.locator(".dividers .divider")).toHaveText([
+    "Subject",
+    "References",
+    "Cases",
+    "Record",
+    "Exhibits",
+    "Now",
+    "Contact",
+  ]);
+});
+
+test("sets the prototype's title and description", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Sifatul Rabbi, personal file");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /^Sifatul Rabbi, Software Engineer \(AI & Full-stack\)\. Builds AI agents/,
+  );
+});
+
+test("case tabs switch by click", async ({ page }) => {
+  await page.goto("/");
+  await expectOpenCase(page, "a");
+  await tab(page, "c").click();
+  await expectOpenCase(page, "c");
+  await tab(page, "b").click();
+  await expectOpenCase(page, "b");
+});
+
+test("case tabs switch by arrow, Home and End keys", async ({ page }) => {
+  await page.goto("/");
+  await tab(page, "a").focus();
+  await page.keyboard.press("ArrowDown");
+  await expectOpenCase(page, "b");
+  await expect(tab(page, "b")).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expectOpenCase(page, "c");
+  await page.keyboard.press("End");
+  await expectOpenCase(page, "d");
+  await page.keyboard.press("ArrowDown");
+  await expectOpenCase(page, "a");
+  await page.keyboard.press("ArrowUp");
+  await expectOpenCase(page, "d");
+  await page.keyboard.press("Home");
+  await expectOpenCase(page, "a");
+  await expect(tab(page, "a")).toBeFocused();
+});
+
+test("a hash deep link opens its case", async ({ page }) => {
+  await page.goto("/#case-c");
+  await expectOpenCase(page, "c");
+  await expect(panel(page, "c")).toBeInViewport();
+});
+
+test("a record entry opens its case", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Read case D" }).click();
+  await expectOpenCase(page, "d");
+  await expect(page).toHaveURL(/#case-d$/);
+});
+
+test("loads without console errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(msg.text());
+  });
+  page.on("pageerror", (err) => errors.push(err.message));
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.mouse.wheel(0, 20000);
+  await tab(page, "b").click();
+  expect(errors).toEqual([]);
+});
+
+test("links to the terminal", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /open the terminal/i }).click();
+  await expect(page).toHaveURL(/\/terminal$/);
+  await expect(page.locator("#terminal-command-input")).toBeVisible();
+});
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("shows everything without reveal animations", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).not.toHaveClass(/reveal/);
+    await expect(page.locator(".envelope")).toHaveCSS("opacity", "1");
+  });
+});
