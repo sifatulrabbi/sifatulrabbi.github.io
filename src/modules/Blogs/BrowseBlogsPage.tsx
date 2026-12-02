@@ -1,6 +1,6 @@
 import React from "react";
 import { useBlogs } from "@/modules/Blogs/blogsContext";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { FaReadme } from "react-icons/fa6";
 import dayjs from "dayjs";
 
