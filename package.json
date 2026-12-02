@@ -12,6 +12,7 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "bunx jest",
+    "e2e": "playwright test",
     "format-code": "prettier --write ./*"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@babel/preset-env": "^7.24.5",
     "@babel/preset-typescript": "^7.24.1",
     "@jest/globals": "^29.7.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.10",
     "@types/dompurify": "^3.2.0",
     "@types/jest": "^29.5.12",

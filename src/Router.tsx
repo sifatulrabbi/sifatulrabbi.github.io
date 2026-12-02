@@ -5,6 +5,7 @@ import BorwseBlogsPage from "@/modules/Blogs/BrowseBlogsPage";
 import ReadBlogPage from "./modules/Blogs/ReadBlogsPage";
 import liveAppsRoutes from "./modules/LiveApps/router";
 import TerminalRoute from "./modules/TerminalMode/route";
+import DossierPage from "./modules/Dossier/DossierPage";
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ const router = createBrowserRouter([
     children: [
       {
         path: "",
+        element: <DossierPage />,
+      },
+      {
+        path: "/terminal",
         element: <TerminalRoute />,
       },
       {
