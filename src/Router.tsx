@@ -1,11 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import App from "./App";
-import BlogsLayout from "@/layouts/BlogsLayout";
-import BorwseBlogsPage from "@/modules/Blogs/BrowseBlogsPage";
-import ReadBlogPage from "./modules/Blogs/ReadBlogsPage";
-import liveAppsRoutes from "./modules/LiveApps/router";
-import TerminalRoute from "./modules/TerminalMode/route";
-import DossierPage from "./modules/Dossier/DossierPage";
+import { lazyRoute } from "./lazyRoute";
+import DossierPage from "@/modules/Dossier/DossierPage";
+import liveAppsRoutes from "@/modules/LiveApps/router";
 
 const router = createBrowserRouter([
   {
@@ -18,19 +15,19 @@ const router = createBrowserRouter([
       },
       {
         path: "/terminal",
-        element: <TerminalRoute />,
+        lazy: lazyRoute(() => import("@/modules/TerminalMode/route")),
       },
       {
         path: "/blogs",
-        element: <BlogsLayout />,
+        lazy: lazyRoute(() => import("@/layouts/BlogsLayout")),
         children: [
           {
             path: "",
-            element: <BorwseBlogsPage />,
+            lazy: lazyRoute(() => import("@/modules/Blogs/BrowseBlogsPage")),
           },
           {
             path: "/blogs/read/:articleid",
-            element: <ReadBlogPage />,
+            lazy: lazyRoute(() => import("@/modules/Blogs/ReadBlogsPage")),
           },
         ],
       },

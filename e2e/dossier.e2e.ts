@@ -93,11 +93,25 @@ test("loads without console errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("links to the terminal", async ({ page }) => {
+test("loads terminal JavaScript on navigation from the dossier", async ({
+  page,
+  baseURL,
+}) => {
+  const scripts = new Set<string>();
+  page.on("request", (request) => {
+    if (
+      request.resourceType() === "script" &&
+      request.url().startsWith(baseURL + "/")
+    ) {
+      scripts.add(request.url());
+    }
+  });
   await page.goto("/");
+  const initialScripts = scripts.size;
   await page.getByRole("link", { name: /open the terminal/i }).click();
   await expect(page).toHaveURL(/\/terminal$/);
   await expect(page.locator("#terminal-command-input")).toBeVisible();
+  expect(scripts.size).toBeGreaterThan(initialScripts);
 });
 
 test.describe("reduced motion", () => {
