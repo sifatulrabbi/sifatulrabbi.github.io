@@ -1,0 +1,376 @@
+.terminal {
+  --screen: #12182b;
+  --panel: #1b2239;
+  --line: #35405a;
+  --text: #e0e4f4;
+  --muted: #a9b3ce;
+  --sun: #ffca91;
+  --violet: #c3b3ff;
+  --aqua: #8bdece;
+  --gutter: clamp(18px, 4vw, 52px);
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 4vh 4vw;
+  background: #0b1020;
+  color: var(--text);
+  font:
+    15px/1.65 "JetBrains Mono",
+    monospace;
+  isolation: isolate;
+}
+
+.terminal ::selection {
+  color: var(--screen);
+  background: var(--sun);
+}
+
+.shell {
+  width: min(100%, 1120px);
+  height: min(100%, 940px);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  container-type: size;
+  border: 1px solid var(--line);
+  background: var(--screen);
+  box-shadow: 0 22px 72px #04071385;
+}
+
+.shell-bar,
+.shell-bar > *,
+.shell-input,
+.shell-shortcuts button {
+  display: flex;
+  align-items: center;
+}
+
+.shell-bar {
+  background: var(--panel);
+  padding: 0 22px;
+  gap: 24px;
+  font-size: 13px;
+  min-height: 50px;
+}
+
+.shell-bar > * {
+  gap: 9px;
+}
+.shell-host {
+  margin-right: auto;
+  color: var(--text);
+  font-weight: 600;
+}
+.shell-host svg {
+  font-size: 20px;
+  color: var(--sun);
+}
+.shell-clock {
+  color: var(--muted);
+}
+.shell-clock time {
+  color: var(--text);
+}
+.shell-bar a {
+  color: var(--violet);
+  min-height: 44px;
+}
+.shell-bar a:hover {
+  color: var(--sun);
+}
+.shell :is(button, a, .shell-log):focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: -2px;
+}
+
+.shell-log {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #525f83 var(--screen);
+  overflow-wrap: anywhere;
+}
+
+.shell-welcome h1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: var(--gutter);
+  aspect-ratio: 4;
+  background: url("./dhaka.svg") center bottom / 100% 100% no-repeat;
+}
+
+.shell-welcome h1 span {
+  white-space: pre;
+  font-size: 1.22cqw;
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--sun);
+  text-shadow: 0 2px #8b555c;
+}
+
+.shell-intro,
+.shell-entry {
+  padding: 12px var(--gutter) 28px;
+  max-width: calc(88ch + var(--gutter) * 2);
+}
+
+.shell-intro p + p {
+  margin-top: 1.1em;
+}
+.shell-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+}
+.shell-role strong {
+  color: var(--aqua);
+  font-size: 1.08em;
+}
+.shell-role span {
+  color: var(--violet);
+}
+.shell-availability {
+  color: var(--muted);
+}
+
+.shell-entry {
+  padding-top: 24px;
+}
+.shell-entry + .shell-entry {
+  border-top: 1px dashed var(--line);
+}
+.shell-command {
+  margin-bottom: 12px;
+  color: white;
+  white-space: pre-wrap;
+}
+.shell-path {
+  color: var(--violet);
+  white-space: nowrap;
+}
+.shell-path b {
+  color: var(--sun);
+}
+.shell-error {
+  color: #ff9d9d;
+}
+.shell-output :is(.text-terminal-accent, strong, h2) {
+  color: var(--sun);
+}
+.shell-output :is(.text-terminal-prompt, .text-terminal-success, h3) {
+  color: var(--aqua);
+}
+.shell-output :is(.text-terminal-warning, .text-terminal-string, a) {
+  color: var(--violet);
+}
+.shell-output :is(.text-terminal-primary, .text-terminal-secondary) {
+  color: var(--text);
+}
+.shell-output :is(.border-terminal-border, .border-terminal-border-dim) {
+  border-color: var(--line);
+}
+.shell-output :is(.bg-terminal-border, .bg-terminal-surface) {
+  background-color: var(--panel);
+  border-radius: 0;
+}
+.shell-output :is(h2, h3) {
+  line-height: 1.4;
+  font-weight: 600;
+}
+.shell-output a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.shell-output a:hover {
+  color: var(--sun);
+}
+.shell-output ul {
+  margin-block: 12px;
+  padding-left: 2ch;
+  list-style: square outside;
+}
+.shell-output li::marker {
+  color: var(--muted);
+}
+.shell-output li + li {
+  margin-top: 4px;
+}
+
+.shell-input {
+  padding: 5px 20px 5px var(--gutter);
+  gap: 12px;
+  background: #171e34;
+  border-block: 1px solid var(--line);
+}
+
+.shell-input:focus-within {
+  border-top-color: var(--violet);
+}
+.shell-input input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  background: transparent;
+  color: white;
+  caret-color: var(--sun);
+  font-size: 16px;
+  outline: none;
+}
+
+.shell-input input::placeholder {
+  color: var(--muted);
+  font-size: 14px;
+}
+.shell-input button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--aqua);
+  font-size: 19px;
+}
+.shell-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding: 6px 10px;
+  background: var(--panel);
+}
+.shell-shortcuts button {
+  justify-content: center;
+  gap: 9px;
+  font-size: 13px;
+  min-height: 44px;
+}
+.shell-shortcuts svg {
+  color: var(--sun);
+  font-size: 16px;
+}
+.shell-shortcuts button:last-child svg {
+  color: var(--muted);
+}
+.shell-shortcuts button:hover,
+.shell-input button:hover {
+  background: var(--line);
+  color: white;
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  .terminal {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--panel);
+  }
+  .shell {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+@container (max-width: 810px) {
+  .shell-shortcuts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .shell-intro,
+  .shell-entry {
+    font-size: 14px;
+  }
+  .shell-bar {
+    padding-inline: 16px;
+    gap: 16px;
+  }
+}
+
+@container (max-width: 580px) {
+  .shell-bar {
+    gap: 12px;
+    font-size: 12px;
+    padding-inline: 12px;
+    min-height: 44px;
+  }
+  .shell-bar > * {
+    gap: 5px;
+  }
+  .shell-clock {
+    font-size: 0;
+    gap: 0;
+  }
+  .shell-clock time {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .shell-welcome h1 {
+    aspect-ratio: 2.35;
+    background-size: auto 100%;
+    background-position: 68% bottom;
+  }
+  .shell-welcome h1 span {
+    font-size: 1.62cqw;
+    text-shadow: 0 1px 2px #12182b;
+  }
+  .shell-role {
+    text-wrap: balance;
+    display: grid;
+  }
+  .shell-role span {
+    font-size: 13px;
+  }
+  .shell-shortcuts {
+    padding: 2px 4px;
+  }
+  .shell-shortcuts button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .shell-input {
+    padding: 3px 6px 3px var(--gutter);
+    gap: 8px;
+  }
+  .shell-input input::placeholder {
+    font-size: 12px;
+  }
+  .shell-input .shell-path {
+    font-size: 13px;
+  }
+}
+
+@container (max-width: 380px) {
+  .shell-role strong {
+    font-size: 13px;
+  }
+  .shell-role span {
+    font-size: 12px;
+  }
+  .shell-shortcuts svg {
+    display: none;
+  }
+}
+
+@container (max-height: 440px) {
+  .shell-bar {
+    min-height: 0;
+  }
+  .shell-shortcuts {
+    grid-template-columns: repeat(6, 1fr);
+    padding: 0;
+  }
+  .shell-shortcuts button {
+    font-size: 0;
+    gap: 0;
+  }
+  .shell-shortcuts svg {
+    display: block;
+    font-size: 18px;
+  }
+  .shell-input {
+    padding-block: 0;
+  }
+}

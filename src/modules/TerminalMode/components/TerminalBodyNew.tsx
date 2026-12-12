@@ -1,204 +1,159 @@
-import React, { useState, useRef, useEffect } from "react";
-import { useTerminalMode } from "../context/terminalModeContext";
-import { v4 } from "uuid";
-import { CommandButton } from "@/components";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
-import { ASCII_ART, AVAILABLE_COMMANDS } from "../data/aboutMe";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FiCornerDownLeft } from "react-icons/fi";
+import DOMPurify from "dompurify";
 import { aboutMe, profile } from "@/content/profile";
+import type { TerminalHistory } from "@/types";
+import { useTerminalMode } from "../context/terminalModeContext";
+import { ASCII_ART, AVAILABLE_COMMANDS } from "../data/aboutMe";
 
-const TerminalContainer: React.FC = () => {
-  const { runCommand, executing, history, currentDir } = useTerminalMode();
-
-  const inputRef = useRef<HTMLInputElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const prevHistoryLength = useRef(history.length);
-
-  const [command, setCommand] = useState("");
-  const [executedCommands, setExecutedCommands] = useState<Set<string>>(
-    new Set(),
-  );
-  const [isQuickActionsExpanded, setIsQuickActionsExpanded] = useState(true);
-
-  async function run(e: React.SyntheticEvent<HTMLFormElement>) {
-    e.preventDefault();
-
-    const cmdText = command?.trim()?.toLowerCase();
-    if (!cmdText) return;
-
-    setIsQuickActionsExpanded(false);
-    await runCommand(command);
-
-    if (cmdText !== "clear") {
-      setExecutedCommands((prev) => new Set([...prev, cmdText]));
-    }
-
-    setCommand("");
-    await new Promise((r) => setTimeout(r, 100));
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-    inputRef.current?.focus();
-  }
-
-  async function handleCommandButtonClick(cmd: string) {
-    inputRef.current?.blur();
-    setIsQuickActionsExpanded(false);
-    await runCommand(cmd);
-    setExecutedCommands((prev) => new Set([...prev, cmd.toLowerCase()]));
-    await new Promise((r) => setTimeout(r, 100));
-    inputRef.current?.blur();
-  }
-
-  // Filter out already executed commands
-  const availableButtons = AVAILABLE_COMMANDS.filter(
-    (btn) => !executedCommands.has(btn.command.toLowerCase()),
-  );
-
-  // Reset executed commands when screen is cleared
-  useEffect(() => {
-    // If history length decreased significantly, screen was cleared
-    if (history.length < prevHistoryLength.current && history.length <= 1) {
-      setExecutedCommands(new Set());
-    }
-    prevHistoryLength.current = history.length;
-  }, [history]);
-
+function Prompt({ pwd }: { pwd: string }) {
   return (
-    <div className="w-full h-full flex flex-col font-mono text-sm md:text-base cursor-text">
-      {/* Header - Always visible */}
-      <div className="mb-8">
-        <div className="text-primary-400 leading-tight overflow-y-hidden overflow-x-auto">
-          <pre className="mb-8 whitespace-pre origin-left text-[7px] md:text-base">
-            {ASCII_ART}
-          </pre>
-          <p className="text-terminal-prompt">
-            <strong>{profile.hero.title}</strong>
-            {" · "}
-            {profile.hero.focus}
-          </p>
-        </div>
-        <div className="mt-4 text-terminal-primary leading-relaxed">
-          {aboutMe(new Date())}
-        </div>
-        <div className="mt-4 text-terminal-secondary leading-relaxed">
-          {profile.availability}
-        </div>
-        <hr className="mt-4 opacity-20" />
-        <div className="mt-4 text-terminal-secondary">
-          <p>
-            Type <span className="text-terminal-accent">help</span> to see
-            available commands, or use the buttons below to navigate.
-          </p>
-        </div>
+    <span className="shell-path">
+      {pwd.slice(pwd.indexOf("~"))} <b>$</b>
+    </span>
+  );
+}
+
+function Welcome() {
+  return (
+    <div className="shell-welcome">
+      <h1 aria-label={profile.name}>
+        <span aria-hidden="true">{ASCII_ART}</span>
+      </h1>
+      <div className="shell-intro">
+        <p className="shell-role">
+          <strong>{profile.hero.title}</strong>
+          <span>{profile.hero.focus}</span>
+        </p>
+        <p>{aboutMe(new Date())}</p>
+        <p className="shell-availability">{profile.availability}</p>
       </div>
-
-      {/* Command history */}
-      {history.length > 0 && (
-        <div className="w-full flex flex-col gap-4 mb-4">
-          {history.map((h) => (
-            <div key={h.cmd + v4()} className="w-full flex flex-col gap-1">
-              {/* Don't show the intro message in history */}
-              {h.cmd !== "Hi there, welcome to my portfolio." && (
-                <>
-                  {/* Command prompt */}
-                  <div className="flex flex-col">
-                    <span className="text-terminal-secondary text-xs sm:text-sm">
-                      {h.pwd}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-terminal-prompt">$</span>
-                      <span className="text-terminal-primary">{h.cmd}</span>
-                    </div>
-                  </div>
-
-                  {/* Command output */}
-                  {h.output && (
-                    <div
-                      className={`pl-0 sm:pl-4 text-terminal-primary ${
-                        h.exitCode === 1 ? "text-terminal-error" : ""
-                      }`}
-                    >
-                      <div
-                        className="prose prose-invert prose-sm md:prose-base max-w-full prose-p:text-terminal-primary prose-strong:text-terminal-accent prose-ul:text-terminal-primary prose-li:text-terminal-primary prose-a:text-terminal-info prose-a:no-underline hover:prose-a:underline"
-                        dangerouslySetInnerHTML={{
-                          __html: h.output,
-                        }}
-                      ></div>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Command Buttons - Show available ones */}
-      {availableButtons.length > 0 && (
-        <div className={isQuickActionsExpanded ? "mb-6" : ""}>
-          <button
-            onClick={() => setIsQuickActionsExpanded(!isQuickActionsExpanded)}
-            className={`text-terminal-secondary text-xs mb-3 flex justify-between items-center gap-2 px-3 py-2 rounded border border-terminal-border hover:border-terminal-accent/50 hover:bg-terminal-surface/50 hover:text-terminal-accent transition-all cursor-pointer ${isQuickActionsExpanded ? "w-full " : "w-auto"}`}
-          >
-            <span className="text-terminal-comment"># Quick commands:</span>
-            {isQuickActionsExpanded ? (
-              <FiChevronUp className="text-terminal-accent" />
-            ) : (
-              <FiChevronDown className="text-terminal-accent" />
-            )}
-          </button>
-          {isQuickActionsExpanded && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {availableButtons.map((btn) => (
-                <CommandButton
-                  key={btn.id}
-                  command={btn.command}
-                  onClick={() => handleCommandButtonClick(btn.command)}
-                  variant="secondary"
-                  icon={btn.icon}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Current command input */}
-      <div className="w-full flex flex-col pb-4 gap-2">
-        <label
-          htmlFor="terminal-command-input"
-          className="text-terminal-secondary text-xs sm:text-sm"
-        >
-          {currentDir.pwd}
-        </label>
-        <form
-          onSubmit={run}
-          className="relative flex items-center gap-2 w-full"
-        >
-          <span className="text-terminal-prompt">$</span>
-          <input
-            ref={inputRef}
-            name="terminal-command-input"
-            id="terminal-command-input"
-            type="text"
-            value={command}
-            onChange={(e) =>
-              executing ? null : setCommand(e.currentTarget.value)
-            }
-            disabled={executing}
-            maxLength={200}
-            className="flex-1 bg-transparent border-none outline-none text-terminal-primary placeholder-terminal-secondary/70"
-            autoComplete="off"
-            placeholder={executing ? "executing..." : "Enter your command..."}
-          />
-          {executing && (
-            <span className="text-terminal-warning animate-pulse">...</span>
-          )}
-        </form>
-      </div>
-
-      {/* Scroll anchor */}
-      <div ref={bottomRef} className="h-4" />
     </div>
   );
-};
+}
 
-export default TerminalContainer;
+const Result = memo(function Result({ entry }: { entry: TerminalHistory }) {
+  return (
+    <article className="shell-entry">
+      <p className="shell-command">
+        <Prompt pwd={entry.pwd} /> {entry.cmd}
+      </p>
+      <div
+        className={entry.exitCode ? "shell-error" : "shell-output"}
+        dangerouslySetInnerHTML={{
+          __html: DOMPurify.sanitize(entry.output, { ADD_ATTR: ["target"] }),
+        }}
+      />
+    </article>
+  );
+});
+
+export default function TerminalBody() {
+  const { runCommand, history, currentDir } = useTerminalMode();
+  const input = useRef<HTMLInputElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const [draft, setDraft] = useState("");
+  const [recall, setRecall] = useState(0);
+  const command = history[history.length - recall]?.cmd ?? draft;
+
+  useEffect(() => {
+    if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();
+  }, []);
+
+  useLayoutEffect(() => {
+    const pane = log.current;
+    if (!pane) return;
+    const latest = pane.lastElementChild;
+    if (!(latest instanceof HTMLElement)) return;
+    pane.scrollTop = latest.offsetTop;
+    if (!history.length) return;
+
+    let previousHeight = pane.clientHeight;
+    const observer = new ResizeObserver(() => {
+      const wasAtBottom =
+        pane.scrollTop + previousHeight >= pane.scrollHeight - 1;
+      if (wasAtBottom) pane.scrollTop = latest.offsetTop;
+      previousHeight = pane.clientHeight;
+    });
+    observer.observe(pane);
+    return () => observer.disconnect();
+  }, [history]);
+
+  function run(text: string, fromPrompt = false) {
+    if (!text.trim()) return;
+    if (fromPrompt) {
+      setDraft("");
+      input.current?.focus();
+    }
+    setRecall(0);
+    runCommand(text.trim());
+  }
+
+  return (
+    <>
+      <div
+        className="shell-log"
+        ref={log}
+        role="log"
+        aria-label="Terminal history"
+        tabIndex={0}
+      >
+        <Welcome />
+        {history.map((entry, i) => (
+          <Result key={i} entry={entry} />
+        ))}
+      </div>
+      <form
+        className="shell-input"
+        onSubmit={(event) => {
+          event.preventDefault();
+          run(command, true);
+        }}
+      >
+        <Prompt pwd={currentDir.pwd} />
+        <input
+          ref={input}
+          id="terminal-command-input"
+          aria-label="Terminal command"
+          value={command}
+          onChange={(event) => {
+            setRecall(0);
+            setDraft(event.currentTarget.value);
+          }}
+          onKeyDown={(event) => {
+            if (event.nativeEvent.isComposing) return;
+            if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+            event.preventDefault();
+            const step = event.key === "ArrowUp" ? 1 : -1;
+            setRecall(Math.max(0, Math.min(history.length, recall + step)));
+          }}
+          maxLength={200}
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="send"
+          placeholder={
+            currentDir.parent ? "Try ls or cat" : "Type a command or try help"
+          }
+        />
+        <button type="submit" aria-label="Run command">
+          <FiCornerDownLeft aria-hidden="true" />
+        </button>
+      </form>
+      <nav className="shell-shortcuts" aria-label="Quick commands">
+        {AVAILABLE_COMMANDS.map(({ id, label, command, icon, description }) => (
+          <button
+            key={id}
+            type="button"
+            title={`${description} ($ ${command})`}
+            onClick={() => run(command)}
+          >
+            {icon}
+            {label}
+          </button>
+        ))}
+      </nav>
+    </>
+  );
+}

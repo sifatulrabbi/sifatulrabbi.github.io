@@ -15,8 +15,8 @@ const TerminalRoute: React.FC = () => {
   }, []);
 
   return (
-    <TerminalModeProvider exitTerminalMode={() => navigate(-1)}>
-      <TerminalModePage closeTerminal={() => navigate(-1)} />
+    <TerminalModeProvider exitTerminalMode={() => navigate("/")}>
+      <TerminalModePage />
     </TerminalModeProvider>
   );
 };

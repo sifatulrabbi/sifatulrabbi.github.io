@@ -1,4 +1,11 @@
-import { FiFolder, FiFileText, FiMail, FiCode } from "react-icons/fi";
+import {
+  FiFolder,
+  FiFileText,
+  FiMail,
+  FiCode,
+  FiHelpCircle,
+  FiTrash2,
+} from "react-icons/fi";
 
 export const ASCII_ART = `
 ███████╗ ██╗ ███████╗ █████╗ ████████╗██╗   ██╗ ██╗
@@ -15,7 +22,6 @@ export const ASCII_ART = `
 ██║  ██║ ██║  ██║ ██████╔╝ ██████╔╝ ██║
 ╚═╝  ╚═╝ ╚═╝  ╚═╝ ╚═════╝  ╚═════╝  ╚═╝
 `.trim();
-
 
 export type CommandButtonInfo = {
   id: string;
@@ -53,5 +59,19 @@ export const AVAILABLE_COMMANDS: CommandButtonInfo[] = [
     label: "Contact",
     icon: <FiMail />,
     description: "Get in touch",
+  },
+  {
+    id: "help",
+    command: "help",
+    label: "Help",
+    icon: <FiHelpCircle />,
+    description: "Show all commands",
+  },
+  {
+    id: "clear",
+    command: "clear",
+    label: "Clear",
+    icon: <FiTrash2 />,
+    description: "Clear the terminal",
   },
 ];

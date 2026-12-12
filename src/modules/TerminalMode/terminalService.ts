@@ -345,7 +345,7 @@ export class PrintExperiences implements TerminalHistory {
     let html = `
             <div class="terminal-section">
                 <h2 class="text-terminal-accent text-xl font-bold mb-6 border-b border-terminal-border pb-2">
-                    💼 Work Experience
+                    Work Experience
                 </h2>
         `;
 
@@ -401,7 +401,7 @@ export class PrintProjects implements TerminalHistory {
     let html = `
             <div class="terminal-section">
                 <h2 class="text-terminal-accent text-xl font-bold mb-6 border-b border-terminal-border pb-2">
-                    🚀 Projects
+                    Projects
                 </h2>
         `;
 
@@ -411,8 +411,8 @@ export class PrintProjects implements TerminalHistory {
                     <h3 class="text-terminal-prompt text-lg font-bold mb-2">${project.title}</h3>
                     <p class="text-terminal-primary mb-3">${project.summary}</p>
                     <div class="flex gap-4 mb-3 text-sm">
-                        ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">🔗 GitHub</a>` : ""}
-                        ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">🌐 Live Demo</a>` : ""}
+                        ${project.githubLink ? `<a href="${project.githubLink}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">GitHub</a>` : ""}
+                        ${project.liveLink ? `<a href="${project.liveLink}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">Live Demo</a>` : ""}
                         <span class="text-terminal-warning">${project.projectType}</span>
                     </div>
                     <div class="flex flex-wrap gap-2 mt-3">
@@ -443,7 +443,7 @@ export class PrintSkills implements TerminalHistory {
     let html = `
             <div class="terminal-section">
                 <h2 class="text-terminal-accent text-xl font-bold mb-6 border-b border-terminal-border pb-2">
-                    ⚡ Technical Skills
+                    Technical Skills
                 </h2>
         `;
 
@@ -480,7 +480,7 @@ export class PrintContact implements TerminalHistory {
     const html = `
             <div class="terminal-section">
                 <h2 class="text-terminal-accent text-xl font-bold mb-6 border-b border-terminal-border pb-2">
-                    📬 Get In Touch
+                    Get In Touch
                 </h2>
                 <div class="space-y-4">
                     <div>
@@ -497,7 +497,7 @@ export class PrintContact implements TerminalHistory {
                                 (
                                   s,
                                 ) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-terminal-info hover:text-terminal-accent transition-colors">
-                                🔗 ${s.label}: ${s.handle}
+                                ${s.label}: ${s.handle}
                             </a>`,
                               )
                               .join("")}
@@ -509,7 +509,7 @@ export class PrintContact implements TerminalHistory {
                     </div>
                     <div class="mt-6 p-4 bg-terminal-surface border border-terminal-border rounded">
                         <p class="text-terminal-primary">
-                            💡 ${closingLine}
+                            ${closingLine}
                         </p>
                     </div>
                 </div>
@@ -536,6 +536,7 @@ const helpText = marked(`Available commands:
 - <span class="text-terminal-accent">cd [dir name]</span> -> Move between directories
 - <span class="text-terminal-accent">cat [file name]</span> -> Print the contents of a file
 - <span class="text-terminal-accent">clear</span> -> Clear the terminal screen
+- <span class="text-terminal-accent">exit</span> -> Return to the dossier
 - <span class="text-terminal-accent">time</span> -> Display current time
 - <span class="text-terminal-accent">echo [text]</span> -> Echo text back
 
@@ -551,13 +552,3 @@ export class Help implements TerminalHistory {
     return 0;
   }
 }
-
-export const introHistory: TerminalHistory = {
-  cmd: "Hi there, welcome to my portfolio.",
-  output: helpText,
-  exitCode: 0,
-  pwd: "",
-  exec() {
-    return 0;
-  },
-};

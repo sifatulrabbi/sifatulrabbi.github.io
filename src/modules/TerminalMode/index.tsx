@@ -1,42 +1,68 @@
-import React from "react";
-import TerminalBodyNew from "./components/TerminalBodyNew";
-import { useTerminalMode } from "./context/terminalModeContext";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router";
+import { FiArrowUpLeft, FiClock, FiTerminal } from "react-icons/fi";
+import TerminalBody from "./components/TerminalBodyNew";
+import "./terminal.css";
 
-type Props = {
-  closeTerminal?: () => void;
-};
+const dhakaTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Dhaka",
+  timeStyle: "medium",
+});
 
-const TerminalModePage: React.FC<Props> = () => {
-  const { currentDir } = useTerminalMode();
+function DhakaClock() {
+  const [time, setTime] = useState(() => dhakaTime.format());
+  useEffect(() => {
+    const interval = setInterval(() => setTime(dhakaTime.format()), 1000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="w-full min-h-screen bg-terminal-background flex items-center justify-center p-4">
-      {/* Terminal Window Container */}
-      <div className="w-full max-w-6xl h-[95vh] md:h-[90vh] bg-terminal-surface border-2 border-terminal-border rounded-lg overflow-hidden shadow-2xl flex flex-col">
-        {/* Terminal Header */}
-        <div className="bg-terminal-border px-4 py-2 flex items-center justify-between border-b border-terminal-border-dim">
-          {/* Left: Window controls */}
-          <div className="hidden invisible md:visible md:flex gap-2">
-            <div className="w-3 h-3 rounded-full bg-terminal-error" />
-            <div className="w-3 h-3 rounded-full bg-terminal-warning" />
-            <div className="w-3 h-3 rounded-full bg-terminal-success" />
-          </div>
-
-          {/* Center: Terminal title */}
-          <div className="flex-1 md:ml-8">
-            <span className="text-terminal-secondary text-xs sm:text-sm font-mono">
-              {currentDir.pwd || "~/portfolio"}
-            </span>
-          </div>
-        </div>
-
-        {/* Terminal Content Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 terminal-scrollbar">
-          <TerminalBodyNew />
-        </div>
-      </div>
-    </div>
+    <span className="shell-clock">
+      <FiClock aria-hidden="true" />
+      Dhaka <time>{time}</time>
+    </span>
   );
-};
+}
 
-export default TerminalModePage;
+export default function TerminalModePage() {
+  const terminal = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const viewport = window.visualViewport;
+    const el = terminal.current;
+    if (!viewport || !el) return;
+
+    const fitViewport = () => {
+      if (viewport.scale !== 1) return;
+      el.style.height = `${viewport.height}px`;
+      el.style.top = `${viewport.offsetTop}px`;
+    };
+
+    fitViewport();
+    viewport.addEventListener("resize", fitViewport);
+    viewport.addEventListener("scroll", fitViewport);
+    return () => {
+      viewport.removeEventListener("resize", fitViewport);
+      viewport.removeEventListener("scroll", fitViewport);
+    };
+  }, []);
+
+  return (
+    <main className="terminal" ref={terminal}>
+      <div className="shell">
+        <header className="shell-bar">
+          <span className="shell-host">
+            <FiTerminal aria-hidden="true" />
+            sifatul@dhaka
+          </span>
+          <DhakaClock />
+          <Link to="/">
+            <FiArrowUpLeft aria-hidden="true" />
+            Dossier
+          </Link>
+        </header>
+        <TerminalBody />
+      </div>
+    </main>
+  );
+}

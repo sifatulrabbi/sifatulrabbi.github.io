@@ -15,9 +15,8 @@ export interface StaticTerminalHistory {
 
 export type TerminalModeContext = {
   history: TerminalHistory[];
-  executing: boolean;
   currentDir: FileEntry;
-  runCommand: (cmd: string) => Promise<void>;
+  runCommand: (cmd: string) => void;
 };
 
 export type FileEntry = {

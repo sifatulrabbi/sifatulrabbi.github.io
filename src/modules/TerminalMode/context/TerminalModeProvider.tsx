@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { terminalModeContext } from "./terminalModeContext";
 import { FileEntry, TerminalHistory } from "@/types";
 import { rootDirectory } from "../directories";
@@ -13,7 +13,6 @@ import {
   ls,
   cd,
   cat,
-  introHistory,
   Exit,
   Empty,
   PrintExperiences,
@@ -28,21 +27,15 @@ type Props = {
 };
 
 const TerminalModePage: React.FC<Props> = ({ children, exitTerminalMode }) => {
-  const [history, setHistory] = useState<TerminalHistory[]>([introHistory]);
-  const [executing, setExecuting] = useState(false);
+  const [history, setHistory] = useState<TerminalHistory[]>([]);
   const [currentDir, setCurrentDir] = useState<FileEntry>(rootDirectory);
 
-  async function runCommand(cmdStr: string) {
-    setExecuting(true);
-    await new Promise((r) => setTimeout(r, 100));
+  function runCommand(cmdStr: string) {
     const cmd = identifyCmd(cmdStr);
-    if (cmd.exec()) {
-      console.error(cmd.output);
-    }
+    cmd.exec();
     if (cmd.cmd) {
       setHistory((p) => [...p, cmd]);
     }
-    setExecuting(false);
   }
 
   function identifyCmd(cmdStr: string): TerminalHistory {
@@ -79,7 +72,7 @@ const TerminalModePage: React.FC<Props> = ({ children, exitTerminalMode }) => {
         result = new cat(cmdStr, currentDir.pwd, currentDir);
         break;
       case "clear":
-        setHistory([introHistory]);
+        setHistory([]);
         result = new IgnoreCommand(currentDir.pwd);
         break;
       case "help":
@@ -118,23 +111,8 @@ const TerminalModePage: React.FC<Props> = ({ children, exitTerminalMode }) => {
     return result;
   }
 
-  function handleKeydown(e: KeyboardEvent) {
-    switch (e.key.toLowerCase()) {
-      case "tab":
-        e.preventDefault();
-        break;
-    }
-  }
-
-  useEffect(() => {
-    document.addEventListener("keydown", handleKeydown);
-    return () => document.removeEventListener("keydown", handleKeydown);
-  }, []);
-
   return (
-    <terminalModeContext.Provider
-      value={{ history, runCommand, executing, currentDir }}
-    >
+    <terminalModeContext.Provider value={{ history, runCommand, currentDir }}>
       {children}
     </terminalModeContext.Provider>
   );

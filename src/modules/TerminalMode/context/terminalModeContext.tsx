@@ -4,9 +4,8 @@ import { rootDirectory } from "../directories";
 
 export const terminalModeContext = createContext<TerminalModeContext>({
   history: [],
-  executing: false,
   currentDir: rootDirectory,
-  async runCommand() {},
+  runCommand() {},
 });
 
 export function useTerminalMode() {
