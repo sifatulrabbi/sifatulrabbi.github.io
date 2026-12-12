@@ -103,6 +103,24 @@ test("links to the terminal", async ({ page }) => {
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
+  for (const [width, sheet, header] of [
+    [320, ".main-sheet", ".sheet-head"],
+    [1200, "#case-a", ".case-head"],
+  ] as const) {
+    test(`keeps the ${sheet} stamp below the header at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const paper = page.locator(sheet);
+      await paper.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const rule = await paper.locator(header).boundingBox();
+      const stamp = await paper.locator(".stamp").boundingBox();
+      expect(stamp!.y).toBeGreaterThan(rule!.y + rule!.height);
+    });
+  }
+
   test("shows everything without reveal animations", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).not.toHaveClass(/reveal/);

@@ -67,11 +67,11 @@ const DossierPage: React.FC = () => {
   return (
     <LetterDialog>
       <nav className="dividers" aria-label="Sections of the file" ref={strip}>
-        {dividers.map((d, i) => (
+        {dividers.map((d) => (
           <a
             key={d.id}
             href={`#${d.id}`}
-            className={`divider d${i + 1}${d.id === active ? " is-active" : ""}`}
+            className={`divider${d.id === active ? " is-active" : ""}`}
             data-target={d.id}
           >
             {d.label}
