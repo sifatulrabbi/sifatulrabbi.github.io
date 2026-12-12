@@ -24,3 +24,29 @@ test("/blogs loads", async ({ page }) => {
   await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
   await expect(page.getByRole("link", { name: "Portfolio" })).toBeVisible();
 });
+
+test("a direct article link renders the requested post", async ({ page }) => {
+  await page.route("**/api/v1/blogs/articles/single/example", (route) =>
+    route.fulfill({
+      json: { data: { title: "Example post", tags: [], body: [] } },
+    }),
+  );
+  await page.goto("/blogs/read/example");
+  await expect(
+    page.getByRole("heading", { name: "Example post" }),
+  ).toBeVisible();
+});
+
+test("the HTML viewer renders pasted HTML on direct entry", async ({
+  page,
+}) => {
+  await page.goto("/live-apps/html-viewer");
+  await page.getByRole("textbox").fill("<strong>Preview</strong>");
+  await expect(page.getByText("Preview", { exact: true })).toBeVisible();
+});
+
+test("the Markdown converter works on direct entry", async ({ page }) => {
+  await page.goto("/live-apps/html-to-markdown");
+  await page.getByRole("textbox").fill("<strong>Preview</strong>");
+  await expect(page.getByText("**Preview**", { exact: true })).toBeVisible();
+});

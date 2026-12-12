@@ -1,21 +1,19 @@
 import { type RouteObject } from "react-router";
-import LiveAppsMain from "./index";
-import HTMLViewer from "./HTMLViewer";
-import HTMLToMarkdown from "./HTMLToMarkdown";
+import { lazyRoute } from "@/lazyRoute";
 
-const personalFinanceRoutes: RouteObject[] = [
+const liveAppsRoutes: RouteObject[] = [
   {
     index: true,
-    element: <LiveAppsMain />,
+    lazy: lazyRoute(() => import("./index")),
   },
   {
     path: "/live-apps/html-viewer",
-    element: <HTMLViewer />,
+    lazy: lazyRoute(() => import("./HTMLViewer")),
   },
   {
     path: "/live-apps/html-to-markdown",
-    element: <HTMLToMarkdown />,
+    lazy: lazyRoute(() => import("./HTMLToMarkdown")),
   },
 ];
 
-export default personalFinanceRoutes;
+export default liveAppsRoutes;
