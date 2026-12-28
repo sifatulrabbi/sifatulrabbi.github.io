@@ -37,7 +37,7 @@
     {
       id: "xbooker", x: 330, label: "below",
       name: "X-Booker", board: "X-BOOKER", role: "Full-Stack Developer & Project Lead", dates: "Apr 2022 – Feb 2024", place: "UK (remote, contract)",
-      blurb: "Lead management, booking, and property project-management SaaS.",
+      blurb: "Lead management, booking, and project-management SaaS for surveyors.",
       lines: ["B", "F", "I"],
       rows: [
         ["B", "Worked directly with the founder; designed and built about 90% of the product single-handedly."],
@@ -56,7 +56,7 @@
       rows: [
         ["A", "Agent with multi-step planning, sub-agents, agent-rendered UIs, and deep research on GPT-3/3.5, before native tool calling existed."],
         ["B", "Scaled the agent backend with Redis pub/sub and async Python; held 5,000+ concurrent users in load tests."],
-        ["B", "Led the v2 rebuild with a five-developer team: architecture, code review, product alignment."],
+        ["B", "Led a team of four developers through the v2 rebuild: architecture, code review, product alignment."],
         ["F", "Collaborative user-and-agent document editing from scratch with Tiptap."],
         ["F", "Cut frontend memory on data-heavy screens from 2 GB to about 300 MB."],
         ["B", "Migrated 2,000+ users’ data through three schema reshapes with zero loss or corruption."],
@@ -99,6 +99,7 @@
       blurb: "Brought in to finalize a news portal system.",
       lines: ["A", "B", "I"],
       rows: [
+        ["A", "Cut AI assessment costs from cents to fractions of a cent."],
         ["B", "Fixed caching gaps in the Laravel backend."],
         ["I", "Introduced Docker for local development and deployment."],
         ["A", "Advised on the design of the portal’s AI agent."],
@@ -315,8 +316,8 @@
     }));
     if (s.contact) {
       const li = h("li", "board-contact");
-      const a = h("a", "", "Email sifatulrabbii@gmail.com");
-      a.href = "mailto:sifatulrabbii@gmail.com";
+      const a = h("a", "", "Email hello@sifatulrabbi.com");
+      a.href = "mailto:hello@sifatulrabbi.com";
       li.append(a);
       rows.append(li);
     }

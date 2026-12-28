@@ -87,7 +87,7 @@ export const roles = [
     what: "Brought in to finalize a news portal system.",
     lead: "Fixed caching gaps in the Laravel backend",
     layers: [2, 3, 5],
-    items: ["Fixed caching gaps in the Laravel backend.", "Introduced Docker for local development and deployment.", "Advised on the design of the portal's AI agent."],
+    items: ["Cut AI assessment costs from cents to fractions of a cent.", "Fixed caching gaps in the Laravel backend.", "Introduced Docker for local development and deployment.", "Advised on the design of the portal's AI agent."],
   },
   {
     rev: "E",
@@ -120,7 +120,7 @@ export const roles = [
     what: "AI writing and research SaaS, a thinking partner for writers and researchers.",
     lead: "Agents on GPT-3/3.5 before native tool calling; 5,000+ concurrent users in load tests",
     layers: [1, 2, 3, 4],
-    items: ["Built an agent with multi-step planning, sub-agents, agent-rendered UIs, and deep research on GPT-3/3.5, before native tool calling existed, using chain-of-thought prompting and strict JSON tool schemas.", "Scaled the agent backend with Redis pub/sub and async Python; it held 5,000+ concurrent users in load tests without breaking.", "Led the v2 rebuild with a five-developer team: architecture, code review, product alignment.", "Built collaborative user-and-agent document editing from scratch with Tiptap.", "Cut frontend memory use on data-heavy screens from 2 GB to about 300 MB.", "Migrated 2,000+ users' data through three schema reshapes without losing or corrupting any of it.", "Rebuilt authentication on Auth0 with MFA; built pay-as-you-go billing with subscriptions (Stripe, Togai).", "Built a buffered logger sending incident alerts to Slack, speeding up the team's response.", "Learned Vue in about a week to take on the frontend."],
+    items: ["Built an agent with multi-step planning, sub-agents, agent-rendered UIs, and deep research on GPT-3/3.5, before native tool calling existed, using chain-of-thought prompting and strict JSON tool schemas.", "Scaled the agent backend with Redis pub/sub and async Python; it held 5,000+ concurrent users in load tests without breaking.", "Led a team of four developers through the v2 rebuild: architecture, code review, product alignment.", "Built collaborative user-and-agent document editing from scratch with Tiptap.", "Cut frontend memory use on data-heavy screens from 2 GB to about 300 MB.", "Migrated 2,000+ users' data through three schema reshapes without losing or corrupting any of it.", "Rebuilt authentication on Auth0 with MFA; built pay-as-you-go billing with subscriptions (Stripe, Togai).", "Built a buffered logger sending incident alerts to Slack, speeding up the team's response.", "Learned Vue in about a week to take on the frontend."],
   },
   {
     rev: "B",
@@ -128,7 +128,7 @@ export const roles = [
     role: "Full-Stack Developer & Project Lead",
     period: "Apr 2022 – Feb 2024",
     where: "UK, remote contract",
-    what: "Lead management, booking, and property project-management SaaS.",
+    what: "Lead management, booking, and project-management SaaS for surveyors.",
     lead: "Designed and built about 90% of the product single-handedly",
     layers: [1, 2, 3, 4, 5],
     items: ["Worked directly with the founder; designed and built about 90% of the product single-handedly.", "Built a lead-automation pipeline turning incoming leads into calendar entries, kanban items, and map pins.", "Built an AI assistant that could list tasks and calendar events, draft and send email, update lead status, and report.", "Built in-app calling with automatic call recording.", "Deployed on Kubernetes (GKE) with container CI.", "Onboarded and mentored a junior developer."],

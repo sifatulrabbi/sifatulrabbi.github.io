@@ -10,7 +10,7 @@ This is the only content source for the redesigns. Everything here has been scre
 - Location: Dhaka, Bangladesh. Remote. Works EU or US business hours (worked Belgian business hours from Bangladesh for two years).
 - Experience: 5 years building full-stack and agentic AI products for startups.
 - Availability: Open to full-stack and AI roles. Remote.
-- Email: sifatulrabbii@gmail.com
+- Email: hello@sifatulrabbi.com
 - GitHub: https://github.com/sifatulrabbi
 - LinkedIn: https://www.linkedin.com/in/sifatulrabbi/
 - X: https://x.com/temujin_h
@@ -74,6 +74,7 @@ B2B AI-powered RFX response and agentic productivity SaaS.
 
 Brought in to finalize a news portal system.
 
+- Cut AI assessment costs from cents to fractions of a cent.
 - Fixed caching gaps in the Laravel backend.
 - Introduced Docker for local development and deployment.
 - Advised on the design of the portal's AI agent.
@@ -93,7 +94,7 @@ AI writing and research SaaS, a thinking partner for writers and researchers.
 
 - Built an agent with multi-step planning, sub-agents, agent-rendered UIs, and deep research on GPT-3/3.5, before native tool calling existed, using chain-of-thought prompting and strict JSON tool schemas.
 - Scaled the agent backend with Redis pub/sub and async Python; it held 5,000+ concurrent users in load tests without breaking.
-- Led the v2 rebuild with a five-developer team: architecture, code review, product alignment.
+- Led a team of four developers through the v2 rebuild: architecture, code review, product alignment.
 - Built collaborative user-and-agent document editing from scratch with Tiptap.
 - Cut frontend memory use on data-heavy screens from 2 GB to about 300 MB.
 - Migrated 2,000+ users' data through three schema reshapes without losing or corrupting any of it.
@@ -103,7 +104,7 @@ AI writing and research SaaS, a thinking partner for writers and researchers.
 
 ### X-Booker — Full-Stack Developer & Project Lead. Apr 2022 – Feb 2024. UK (remote, contract).
 
-Lead management, booking, and property project-management SaaS.
+Lead management, booking, and project-management SaaS for surveyors.
 
 - Worked directly with the founder; designed and built about 90% of the product single-handedly.
 - Built a lead-automation pipeline turning incoming leads into calendar entries, kanban items, and map pins.
