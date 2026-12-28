@@ -176,7 +176,7 @@ In `public/` at the repo root: `me.jpg` (155×155), `me2.png` (450×450), `me-si
 
 ## Never display
 
-General: anything not in this file. No company's own metrics (users, revenue, costs, funding amounts) unless the company publishes them. No employer's internal architecture or vendor choices tied to that employer. No customers, deals, sales pipeline, product defects or customer complaints. No strategy changes. No descriptions of individuals beyond the recommenders' own titles. No recommenders' contact details or signatures. No configuration of his own servers.
+General: anything not in this file. No company's own metrics (users, revenue, costs, funding amounts) unless the company publishes them. No employer's internal architecture or vendor choices tied to that employer. No customers (except Barona, see decision 8), deals, sales pipeline, product defects or customer complaints. No strategy changes. No descriptions of individuals beyond the recommenders' own titles. No recommenders' contact details or signatures. No configuration of his own servers.
 
 Per company:
 
