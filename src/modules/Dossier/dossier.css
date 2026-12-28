@@ -717,7 +717,7 @@ html.dossier body {
 }
 .dossier .tag-fig small { font-family: var(--serif); font-size: .45em; font-weight: 500; letter-spacing: 0; margin-left: 4px; font-style: italic; }
 .dossier .tag-fig .arrow { font-family: var(--serif); font-size: .38em; font-weight: 500; font-style: italic; margin: 0 .3em; vertical-align: middle; }
-.dossier .t5 .tag-fig { font-size: 40px; white-space: nowrap; margin-top: 14px; }
+.dossier .t6 .tag-fig { font-size: 40px; white-space: nowrap; margin-top: 14px; }
 .dossier .tag-cap { font-size: 14.5px; line-height: 1.38; color: var(--tag-ink-mid); }
 
 .dossier .t1 { transform: rotate(-2deg); }
@@ -729,6 +729,7 @@ html.dossier body {
 .dossier .t7 { transform: rotate(-.6deg); }
 .dossier .t8 { transform: rotate(1.6deg) translateY(14px); }
 .dossier .t9 { transform: rotate(-1.4deg); }
+.dossier .t10 { transform: rotate(1.2deg); }
 
 .dossier .inventory-wrap {
   display: grid;
@@ -825,6 +826,8 @@ html.dossier body {
 .dossier .route-to { color: var(--ink-soft); font-size: 15px; }
 .dossier .route a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid transparent; }
 .dossier .route a:hover { border-bottom-color: var(--stamp-red); }
+.dossier :is(.case-text, .attach h4) a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--stamp-red); }
+.dossier :is(.case-text, .attach h4) a:hover { color: var(--stamp-red); }
 
 .dossier .btn-big { font-size: 18px; padding: 14px 22px; }
 
@@ -1054,7 +1057,7 @@ html.dossier body {
   .dossier .case { padding: 36px 36px 36px 58px; }
 
   .dossier .tags { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
-  .dossier .t5 .tag-fig { font-size: 34px; }
+  .dossier .t6 .tag-fig { font-size: 34px; }
 
   .dossier .inventory-wrap { grid-template-columns: minmax(0, 1fr); gap: 72px; max-width: 900px; }
   .dossier .attachments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -1133,7 +1136,7 @@ html.dossier body {
   .dossier .case-stack::after { transform: rotate(-.8deg) translate(3px, 4px); }
 
   .dossier .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
-  .dossier .t5 .tag-fig { font-size: 40px; }
+  .dossier .t6 .tag-fig { font-size: 40px; }
 
   .dossier .btn-ink, .dossier .btn-plain { display: inline-flex; align-items: center; min-height: 44px; }
   .dossier .route a { display: inline-block; padding: 8px 0; }
@@ -1236,7 +1239,7 @@ html.dossier body {
   .dossier .tag { min-height: 0; padding: 22px 22px 20px 60px; }
   .dossier .tag-ex { font-size: 14px; }
   .dossier .tag-fig { font-size: 48px; }
-  .dossier .t5 .tag-fig { font-size: clamp(28px, 9vw, 40px); white-space: normal; }
+  .dossier .t6 .tag-fig { font-size: clamp(28px, 9vw, 40px); white-space: normal; }
   .dossier .tag-cap { font-size: 16px; }
   .dossier .t2, .dossier .t5, .dossier .t8 { transform: rotate(1deg); }
 

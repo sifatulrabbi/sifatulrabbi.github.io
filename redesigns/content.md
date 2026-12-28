@@ -29,7 +29,7 @@ Site order:
 - Summary (file voice): Five years building full-stack and agentic AI products, remotely, for US and European startups. Most recently designed, built and owned the AI agent at the heart of a B2B SaaS, used across 50+ customer companies. Turns needs passed on by founders and leadership into scoped, shipped features.
 - Location: Dhaka, Bangladesh. Works US or European business hours (worked Belgian business hours from Bangladesh for two years).
 - Looking for: new teams and great engineers to build with and learn from. Remote.
-- Email: sifatulrabbii@gmail.com
+- Email: hello@sifatulrabbi.com
 - GitHub: https://github.com/sifatulrabbi
 - LinkedIn: https://www.linkedin.com/in/sifatulrabbi/
 - X: https://x.com/temujin_h
@@ -86,33 +86,33 @@ Each story: a title, the situation, what he did, why it mattered, one pull-quote
 
 - Situation: Sequesto's customers answer bids and tenders, and buyers want answers in their own Word and PowerPoint templates. The agent needed to produce and edit those files itself.
 - What he did: built agentic DOCX generation in about 3 weeks and PPTX in about 5, about 8 weeks for both. Defined quality standards with the CTO and automated evals of the agent's output against them. When edits turned out to be unreliable (some were missed, some broke the file), he tracked down why and designed a new editing approach.
-- Why it mattered: document editing went from unpredictable to near-100% reliable, in documents customers submit to buyers.
+- Why it mattered: document editing went from unpredictable to near-100% reliable, in documents customers submit to buyers. One of those customers, Barona, reported [50–70% savings](https://sequesto.com/resources/case-studies/barona) in proposal time and costs.
 - Pull-quote (Evrard): "When we needed the agent to generate proposals and presentations, Sifatul delivered both features within two months, work that took real research and experimentation."
 
 ### Story B: An agent that knows each customer (Sequesto)
 
 - Situation: James, the platform's customer-facing AI agent and the core of the product, had to help each company with bid after bid, working through large tender packs.
-- What he did: designed, built and owned James end to end, from planning and architecture to code review. Gave it long-term memory and automatic context compaction, so it keeps each company's context across bids and gets through long documents. Built retrieval so it drafts answers from the customer's own past bids, policies and CVs, and in-chat UI (file previews, clickable citations) so people can check every source without leaving the conversation. Brought it into Slack and Microsoft Teams, and made it available on EU-hosted models for customers who need EU data residency. Led feature planning and code review once a second AI developer joined.
+- What he did: designed, built and owned James end to end, from planning and architecture to code review. Gave it long-term memory and automatic context compaction, so it keeps each company's context across bids and gets through long documents. Built retrieval so it drafts answers from the customer's own past bids, policies and CVs, and in-chat UI (file previews, clickable citations) so people can check every source without leaving the conversation. Brought it into Slack and Microsoft Teams, and made it available on EU-hosted models for customers who need EU data residency. Led feature planning and code review once a second AI developer joined. Made the agent catch made-up citations and retry the step. Then led James's rebuild for a new product with one other developer: v1 in one month, feature parity in two.
 - Why it mattered: used across 50+ customer companies; it played an important part in the company's funding round.
 - Pull-quote (Evrard): "He designed and built our AI agent, the core of our product, and it played an important part in our funding round."
 
 ### Story C: Agents before tool calling existed (HelloScribe)
 
 - Situation: HelloScribe was an AI writing and research product. When he started, the models had no native tool calling.
-- What he did: built a multi-step reasoning agent on GPT-4 and Gemini, writing his own tool calling for GPT-3.5 before OpenAI shipped it. Added deep research, sub-agents and research-based planning, and a document editor where the user and the agent edit the same document. Read customer feedback and chat logs to find where the agent failed, then fixed the prompts and the harness. Led a five-developer team through the v2 rebuild and, as co-founder, shaped pricing and product direction.
+- What he did: built a multi-step reasoning agent on GPT-4 and Gemini, writing his own tool calling for GPT-3.5 before OpenAI shipped it. Added deep research, sub-agents and research-based planning, and a document editor where the user and the agent edit the same document. Read customer feedback and chat logs to find where the agent failed, then fixed the prompts and the harness. Led a team of four developers through the v2 rebuild and, as co-founder, shaped pricing and product direction.
 - Why it mattered: it turned a set of single-prompt text tools into a thinking partner, and the backend held 5,000+ concurrent users in load tests.
 - Pull-quote (Paul): "His ability to oversee both front-end and back-end deliverables made him an indispensable asset to the team."
 
 ### Story D: Most of a SaaS, built with one founder (X-Booker)
 
-- Situation: a lead, booking and project-management SaaS for real-estate brokers and project teams. He was its only engineer, working directly with the founder, until a junior developer joined near the end.
+- Situation: a lead, booking and project-management SaaS for surveyors. He was its only engineer, working directly with the founder, until a junior developer joined near the end.
 - What he did: designed and built about 90% of the product. Automated lead intake so every new lead became a kanban card and a calendar event, was placed on a map, and notified the right team. Added an AI assistant that manages tasks, calendar, email, lead status and reports. Set up deployment to Kubernetes on Google Cloud. When the junior developer joined, onboarded and mentored them.
-- Why it mattered: one engineer took the product from the founder's ideas to production, from backend and AI to deployment.
+- Why it mattered: one engineer turned the founder's ideas into a working product, from backend and AI to deployment.
 
 ## 4. Where he's worked (one line each, newest first)
 
 - **SEQUESTO BV**, Full-Stack & AI Developer. Oct 2024 – Nov 2026. Melsele, Belgium, remote contract. Designed, built and owned James, the AI agent at the core of an agentic platform for bid and tender work. (Stories A and B.)
-- **Inkphase**, Senior Software Engineer, part-time. May 2026 – Jun 2026. Remote contract. Brought in to get a news portal ready for launch: fixed backend caching gaps, set up Docker, and helped shape its architecture, AI agent and releases.
+- **Inkphase**, Senior Software Engineer, part-time. May 2026 – Jun 2026. Remote contract. Brought in to get a news portal ready for launch: cut AI assessment costs from cents to fractions of a cent, fixed backend caching, set up Docker, and helped shape its architecture, AI agent and releases.
 - **Tambi**, Full-Stack & AI Developer. Aug 2024 – Oct 2024. New York, USA, remote contract. Customer-support automation with LLM agents and live human handover: cut the agent's prompt tokens by half, built a chat-insights pipeline and an embeddable chat widget.
 - **HelloScribe AI**, Co-Founder & Lead Full-Stack Developer (co-founder from Feb 2024). Nov 2022 – Jun 2024. Florida, USA, remote. AI writing and research product, a thinking partner for writers and researchers. (Story C.)
 - **X-Booker**, Full-Stack Developer & Project Lead. Apr 2022 – Feb 2024. UK, remote contract. (Story D.)
@@ -122,8 +122,8 @@ Each story: a title, the situation, what he did, why it mattered, one pull-quote
 
 ### Side projects
 
-- **iOS app with an integrated terminal and web browser.** A recent build with AI coding tools.
-- **Self-hosted CI.** His home server also runs his GitHub Actions, set up in one evening.
+- **[iOS Super App](https://github.com/sifatulrabbi/ios-super-app).** An iOS app with a terminal and a web browser that routes its traffic through a WireGuard VPN, backed by a Go API. In progress.
+- **[myrunner](https://github.com/sifatulrabbi/myrunner).** A Go service that runs each GitHub Actions job in a fresh virtual machine on his Mac. In progress.
 - **This site.** Self-hosted on his own Mac behind a Cloudflare Tunnel. (Never publish configuration, hostnames or ports.)
 - **Git-backed blog.** A blog in Go that uses a GitHub repository as its CMS and file store, with an in-memory cache.
 - **Directory watcher CLI.** A Go tool that watches a directory and runs a command on change, or serves it over HTTP.
@@ -136,6 +136,7 @@ Posts in his own voice. Possible first topics: setting up self-hosted CI in an e
 
 - 5 years building full-stack and AI products
 - 50+ customer companies using the agent he designed and built (Sequesto)
+- 50–70% proposal time and cost savings reported by Barona, a Sequesto customer
 - DOCX and PPTX generation in about 8 weeks (3 + 5)
 - Document editing from unpredictable to near-100% reliable
 - Prompt tokens cut by half (Tambi)
@@ -166,20 +167,21 @@ In `public/` at the repo root: `me.jpg` (155×155), `me2.png` (450×450), `me-si
 
 1. Title: Software Engineer (AI & Full-stack).
 2. About names Opus 4.5.
-3. Inkphase cost cut: not included.
+3. Inkphase cost cut: included, worded as in section 4, with no amounts.
 4. HelloScribe: no user count.
 5. Hindi: removed.
 6. Recommenders: fine with public quotes.
 7. Go rewrite at Sequesto: not included.
+8. Barona: named, with the 50–70% figure, because Sequesto publishes the case study.
 
 ## Never display
 
-General: anything not in this file. No company's own metrics (users, revenue, costs, funding amounts) unless the company publishes them. No employer's internal architecture or vendor choices tied to that employer. No customers, deals, sales pipeline, product defects or customer complaints. No strategy changes. No descriptions of individuals beyond the recommenders' own titles. No recommenders' contact details or signatures. No configuration of his own servers.
+General: anything not in this file. No company's own metrics (users, revenue, costs, funding amounts) unless the company publishes them. No employer's internal architecture or vendor choices tied to that employer. No customers (except Barona, see decision 8), deals, sales pipeline, product defects or customer complaints. No strategy changes. No descriptions of individuals beyond the recommenders' own titles. No recommenders' contact details or signatures. No configuration of his own servers.
 
 Per company:
 
 - **Sequesto:** weekly or monthly active users (only "50+ customer companies", which they publish); the funding amount; internal product codenames (the customer-facing name "James" is fine); infrastructure and pipeline details (queues, Lambda or Fargate, Elasticsearch pipelines, XML editing, Azure); "unblocked enterprise deals"; customer reports about broken edits; "new product direction"; reasons the engagement ended; team politics.
-- **Inkphase:** the client's name or identifying details; the AI editorial-check cost cut and any cost figures; fixes framed as security issues.
+- **Inkphase:** the client's name or identifying details; any cost figures beyond the AI assessment cost cut in section 4; fixes framed as security issues.
 - **Tambi:** their previous self-hosted model; the hosting provider; how the team used to watch logs.
 - **HelloScribe:** user counts.
 - **X-Booker:** descriptions of the founder (say "the founder" or "working directly with the founder", not "non-technical founder").

@@ -34,6 +34,7 @@ export const roles = [
     kind: 'contract',
     product: 'News portal and media startup',
     cleared: [
+      'Cut AI assessment costs from cents to fractions of a cent',
       'Oversaw the news portal architecture',
       'Improved caching across the backend',
       'Reviewed PRs across backend, frontend, and AI agent services',
@@ -69,7 +70,7 @@ export const roles = [
     figureLabel: 'concurrent users held in load tests',
     cleared: [
       'Agentic system on GPT-3/3.5, before native tool calling',
-      'Led the v2 rebuild with a five-developer team',
+      'Led a team of four developers through the v2 rebuild',
       'Frontend memory cut from 2 GB to ~300 MB',
       '2,000+ users migrated, zero data loss',
     ],

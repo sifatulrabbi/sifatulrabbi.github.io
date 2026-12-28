@@ -52,7 +52,7 @@ export const experiences: Experience[] = [
     terms: "Remote contract",
     period: "May 2026 – Jun 2026",
     summary:
-      "Brought in to get a news portal ready for launch: fixed backend caching gaps, set up Docker, and helped shape its architecture, AI agent and releases.",
+      "Brought in to get a news portal ready for launch: cut AI assessment costs from cents to fractions of a cent, fixed backend caching, set up Docker, and helped shape its architecture, AI agent and releases.",
     highlights: [],
     techStack: ["Docker"],
   },
@@ -97,7 +97,7 @@ export const experiences: Experience[] = [
       "Built a multi-step reasoning agent on GPT-4 and Gemini, writing my own tool calling for GPT-3.5 before native tool calling existed.",
       "Added deep research, sub-agents and research-based planning, and a document editor where the user and the agent edit the same document.",
       "Read customer feedback and chat logs to find where the agent failed, then fixed the prompts and the harness.",
-      "Led a five-developer team through the v2 rebuild and migrated every user's data with nothing lost.",
+      "Led a team of four developers through the v2 rebuild and migrated every user's data with nothing lost.",
       "Made the backend hold 5,000+ concurrent users in load tests, and cut the web app's memory use from 2 GB to 300 MB.",
       "As co-founder, shaped pricing and product direction.",
     ],
@@ -119,8 +119,7 @@ export const experiences: Experience[] = [
     location: "UK",
     terms: "Remote contract",
     period: "Apr 2022 – Feb 2024",
-    summary:
-      "A lead, booking and project-management SaaS for real-estate brokers and project teams.",
+    summary: "A lead, booking and project-management SaaS for surveyors.",
     highlights: [
       "The only engineer, working directly with the founder until a junior developer joined near the end; designed and built about 90% of the product.",
       "Automated lead intake so every new lead became a kanban card and a calendar event, was placed on a map, and notified the right team.",

@@ -2,7 +2,7 @@ import React from "react";
 import { stories, storyHeader, type Story } from "@/content/stories";
 import { LetterQuote } from "../LetterDialog";
 import { BandHead, Emphasized, type SectionProps } from "../parts";
-import { typographic } from "../text";
+import { splitEmphasis, typographic } from "../text";
 import { caseStep, panelId, tabId, type CaseTabs } from "../useCaseTabs";
 
 const CasePanel: React.FC<{
@@ -11,6 +11,10 @@ const CasePanel: React.FC<{
   hidden: boolean;
 }> = ({ story, entering, hidden }) => {
   const head = storyHeader(story);
+  const [whyBefore, linked, whyAfter] = splitEmphasis(
+    story.whyItMattered,
+    story.link?.text,
+  );
   return (
     <article
       className={`case sheet${entering ? " is-entering" : ""}`}
@@ -36,7 +40,13 @@ const CasePanel: React.FC<{
       </p>
       <h4 className="findings">Why it mattered</h4>
       <p className="case-text">
-        <Emphasized text={story.whyItMattered} emphasis={story.emphasis} />
+        <Emphasized text={whyBefore} emphasis={story.emphasis} />
+        {story.link && linked && (
+          <a href={story.link.url} target="_blank" rel="noopener">
+            {linked}
+          </a>
+        )}
+        <Emphasized text={whyAfter} emphasis={story.emphasis} />
       </p>
       {story.pullQuote && (
         <LetterQuote quote={story.pullQuote} className="quote-slip" pinned />

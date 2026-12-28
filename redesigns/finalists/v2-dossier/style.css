@@ -760,7 +760,7 @@ main { padding-right: 64px; }
 }
 .tag-fig small { font-size: .45em; font-weight: 500; letter-spacing: 0; margin-left: 4px; font-style: italic; }
 .tag-fig .arrow { font-size: .38em; font-weight: 500; font-style: italic; margin: 0 .3em; vertical-align: middle; }
-.t5 .tag-fig { font-size: 40px; white-space: nowrap; margin-top: 14px; }
+.t6 .tag-fig { font-size: 40px; white-space: nowrap; margin-top: 14px; }
 .tag-cap { font-size: 14.5px; line-height: 1.38; color: #2a2318; }
 
 .t1 { transform: rotate(-2deg); }
@@ -772,6 +772,7 @@ main { padding-right: 64px; }
 .t7 { transform: rotate(-.6deg); }
 .t8 { transform: rotate(1.6deg) translateY(14px); }
 .t9 { transform: rotate(-1.4deg); }
+.t10 { transform: rotate(1.2deg); }
 
 .inventory-wrap {
   display: grid;

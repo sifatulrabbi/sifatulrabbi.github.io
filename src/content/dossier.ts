@@ -41,6 +41,7 @@ export type Exhibit = {
 export type SideProject = {
   title: string;
   text: string;
+  url?: string;
 };
 
 export const dividers: { id: SectionId; label: string }[] = [
@@ -147,43 +148,49 @@ export const exhibits: Exhibit[] = [
   },
   {
     id: "B",
+    figure: "50–70%",
+    caption:
+      "proposal time and cost savings reported by Barona, a Sequesto customer",
+  },
+  {
+    id: "C",
     figure: "~8",
     unit: "wk",
     caption: "for agentic DOCX and PPTX generation: about 3 weeks, then 5",
   },
   {
-    id: "C",
+    id: "D",
     figure: "~100%",
     caption: "reliable document editing, up from unpredictable",
   },
   {
-    id: "D",
+    id: "E",
     figure: "½",
     caption: "the prompt tokens: he cut the agent's prompts by half at Tambi",
   },
   {
-    id: "E",
+    id: "F",
     figure: "2 GB",
     figureTo: "300 MB",
     caption: "frontend memory at HelloScribe",
   },
   {
-    id: "F",
+    id: "G",
     figure: "5,000+",
     caption: "concurrent users held in HelloScribe load tests",
   },
   {
-    id: "G",
+    id: "H",
     figure: "0",
     caption: "data lost when he migrated every HelloScribe user's data",
   },
   {
-    id: "H",
+    id: "I",
     figure: "~90%",
     caption: "of the X-Booker SaaS built himself",
   },
   {
-    id: "I",
+    id: "J",
     figure: "GPT-3.5",
     caption: "building agents since then, before native tool calling",
   },
@@ -191,12 +198,14 @@ export const exhibits: Exhibit[] = [
 
 export const sideProjects: SideProject[] = [
   {
-    title: "iOS terminal and browser",
-    text: "An iOS app with an integrated terminal and web browser. A recent build with AI coding tools.",
+    title: "iOS Super App",
+    text: "An iOS app with a terminal and a web browser that routes its traffic through a WireGuard VPN, backed by a Go API. In progress.",
+    url: "https://github.com/sifatulrabbi/ios-super-app",
   },
   {
-    title: "Self-hosted CI",
-    text: "His home server also runs his GitHub Actions. Set up in one evening.",
+    title: "myrunner",
+    text: "A Go service that runs each GitHub Actions job in a fresh virtual machine on his Mac. In progress.",
+    url: "https://github.com/sifatulrabbi/myrunner",
   },
   {
     title: "This site",

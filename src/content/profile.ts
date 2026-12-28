@@ -62,7 +62,7 @@ export const profile = {
   availability:
     "Open to new teams and great engineers to build with and learn from. Remote from Dhaka, working US or European business hours.",
   contact: {
-    email: "sifatulrabbii@gmail.com",
+    email: "hello@sifatulrabbi.com",
     socials: [
       {
         label: "GitHub",

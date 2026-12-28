@@ -784,7 +784,7 @@ main { padding-right: 64px; }
 }
 .tag-fig small { font-size: .45em; font-weight: 500; letter-spacing: 0; margin-left: 4px; font-style: italic; }
 .tag-fig .arrow { font-size: .38em; font-weight: 500; font-style: italic; margin: 0 .3em; vertical-align: middle; }
-.t5 .tag-fig { font-size: 40px; white-space: nowrap; margin-top: 14px; }
+.t6 .tag-fig { font-size: 40px; white-space: nowrap; margin-top: 14px; }
 .tag-cap { font-size: 14.5px; line-height: 1.38; color: var(--tag-ink-mid); }
 
 .t1 { transform: rotate(-2deg); }
@@ -796,6 +796,7 @@ main { padding-right: 64px; }
 .t7 { transform: rotate(-.6deg); }
 .t8 { transform: rotate(1.6deg) translateY(14px); }
 .t9 { transform: rotate(-1.4deg); }
+.t10 { transform: rotate(1.2deg); }
 
 .inventory-wrap {
   display: grid;
@@ -894,6 +895,8 @@ main { padding-right: 64px; }
 .route-to { color: var(--ink-soft); font-size: 15px; }
 .route a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid transparent; }
 .route a:hover { border-bottom-color: var(--stamp-red); }
+:is(.case-text, .attach h4) a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--stamp-red); }
+:is(.case-text, .attach h4) a:hover { color: var(--stamp-red); }
 
 .btn-big { font-size: 18px; padding: 14px 22px; }
 
@@ -1145,7 +1148,7 @@ html:not(.js) .case + .case { margin-top: 32px; }
   .case-org { font-size: 50px; }
 
   .tags { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
-  .t5 .tag-fig { font-size: 34px; }
+  .t6 .tag-fig { font-size: 34px; }
 
   .inventory-wrap { grid-template-columns: minmax(0, 1fr); gap: 72px; max-width: 900px; }
   .attachments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -1233,7 +1236,7 @@ html:not(.js) .case + .case { margin-top: 32px; }
   .case-stack::after { transform: rotate(-.8deg) translate(3px, 4px); }
 
   .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
-  .t5 .tag-fig { font-size: 40px; }
+  .t6 .tag-fig { font-size: 40px; }
 
   .btn-ink, .btn-plain { display: inline-flex; align-items: center; min-height: 44px; }
   .route a { display: inline-block; padding: 8px 0; }
@@ -1348,7 +1351,7 @@ html:not(.js) .case + .case { margin-top: 32px; }
   .tag { min-height: 0; padding: 22px 22px 20px 60px; }
   .tag-ex { font-size: 14px; }
   .tag-fig { font-size: 48px; }
-  .t5 .tag-fig { font-size: clamp(28px, 9vw, 40px); white-space: normal; }
+  .t6 .tag-fig { font-size: clamp(28px, 9vw, 40px); white-space: normal; }
   .tag-cap { font-size: 16px; }
   .t2, .t5, .t8 { transform: rotate(1deg); }
 

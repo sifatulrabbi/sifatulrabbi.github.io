@@ -280,7 +280,7 @@ export function badgeBack() {
   };
   block('Availability', ['Open to senior full-stack and AI-agent roles. Remote.'], 52, 800);
   block('Timezone overlap', ['4+ hours with EU/US teams. Two years on Belgian business hours from Dhaka.'], 40, 600);
-  block('Contact', ['sifatulrabbii@gmail.com', 'github.com/sifatulrabbi', 'linkedin.com/in/sifatulrabbi'], 40, 700);
+  block('Contact', ['hello@sifatulrabbi.com', 'github.com/sifatulrabbi', 'linkedin.com/in/sifatulrabbi'], 40, 700);
   block('Languages', ['English, Bengali, Hindi'], 36, 600);
 
   ctx.fillStyle = VISITOR;
