@@ -80,6 +80,20 @@ test("exhibits sit two to a row on a phone and stay inside it", async ({
   }
 });
 
+test("the last exhibit fills its row in the two-column layouts", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const width of [375, 767, 768, 1023]) {
+    await page.setViewportSize({ width, height: 900 });
+    const { grid, last } = await page.locator(".tags").evaluate((el) => ({
+      grid: el.clientWidth,
+      last: (el.lastElementChild as HTMLElement).offsetWidth,
+    }));
+    expect(last, `${width}px`).toBe(grid);
+  }
+});
+
 test("the resume can be requested from the top and the bottom", async ({
   page,
 }) => {
