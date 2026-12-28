@@ -49,6 +49,18 @@ test("the layout is centred on wide screens", async ({ page }) => {
   }
 });
 
+test("the layout keeps its left edges at 1440px", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  for (const [selector, left] of [
+    [".folder", 56],
+    [".cabinet", 96],
+  ] as const) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box!.x, selector).toBeCloseTo(left, 0);
+  }
+});
+
 test("exhibits sit two to a row on a phone and stay inside it", async ({
   page,
 }) => {
