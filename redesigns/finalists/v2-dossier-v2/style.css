@@ -893,8 +893,10 @@ main { padding-right: 64px; }
 .route li { display: grid; grid-template-columns: 40px 140px 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--route-line); font-size: 18px; counter-increment: r; }
 .route li::before { content: counter(r) "."; color: var(--ink-soft); font-size: 14px; }
 .route-to { color: var(--ink-soft); font-size: 15px; }
-:is(.route, .case-text, .attach h4) a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid transparent; }
-:is(.route, .case-text, .attach h4) a:hover { border-bottom-color: var(--stamp-red); }
+.route a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid transparent; }
+.route a:hover { border-bottom-color: var(--stamp-red); }
+:is(.case-text, .attach h4) a { font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--stamp-red); }
+:is(.case-text, .attach h4) a:hover { color: var(--stamp-red); }
 
 .btn-big { font-size: 18px; padding: 14px 22px; }
 
