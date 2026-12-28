@@ -10,7 +10,15 @@ const Now: React.FC<SectionProps> = ({ section }) => (
       <h3 className="attach-title">Attached: side projects</h3>
       {sideProjects.map((project, i) => (
         <article key={project.title} className={`index-card attach a${i + 1}`}>
-          <h4>{project.title}</h4>
+          <h4>
+            {project.url ? (
+              <a href={project.url} target="_blank" rel="noopener">
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
+          </h4>
           <p>{typographic(project.text)}</p>
         </article>
       ))}

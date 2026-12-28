@@ -1,20 +1,21 @@
 export const projectsData = [
   {
-    title: "iOS app with an integrated terminal and web browser",
-    summary: "A recent build with AI coding tools.",
+    title: "iOS Super App",
+    summary:
+      "An iOS app with a terminal and a web browser that routes its traffic through a WireGuard VPN, backed by a Go API. In progress.",
     projectType: "Personal",
-    githubLink: "",
+    githubLink: "https://github.com/sifatulrabbi/ios-super-app",
     liveLink: "",
-    techStack: ["iOS"],
+    techStack: ["iOS", "Go", "WireGuard"],
   },
   {
-    title: "Self-hosted CI",
+    title: "myrunner",
     summary:
-      "My home server also runs my GitHub Actions, set up in one evening.",
+      "A Go service that runs each GitHub Actions job in a fresh virtual machine on my Mac. In progress.",
     projectType: "Personal",
-    githubLink: "",
+    githubLink: "https://github.com/sifatulrabbi/myrunner",
     liveLink: "",
-    techStack: ["GitHub Actions"],
+    techStack: ["Go", "GitHub Actions"],
   },
   {
     title: "This site",

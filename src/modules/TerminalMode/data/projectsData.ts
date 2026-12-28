@@ -1,17 +1,17 @@
 export const projectsData = [
   {
     id: "1",
-    title: "iOS app with an integrated terminal and web browser",
-    text: `**iOS app with an integrated terminal and web browser**  
-- A recent build with AI coding tools
+    title: "iOS Super App",
+    text: `**iOS Super App**  
+- An iOS app with a terminal and a web browser that routes its traffic through a WireGuard VPN, backed by a Go API. In progress.
 
 `,
   },
   {
     id: "2",
-    title: "Self-hosted CI",
-    text: `**Self-hosted CI**  
-- My home server also runs my GitHub Actions, set up in one evening
+    title: "myrunner",
+    text: `**myrunner**  
+- A Go service that runs each GitHub Actions job in a fresh virtual machine on my Mac. In progress.
 
 `,
   },

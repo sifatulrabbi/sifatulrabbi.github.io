@@ -71,9 +71,14 @@ describe("never display", () => {
     expect(contentAbout("SEQUESTO BV")).not.toMatch(/elasticsearch|pipeline/i);
   });
 
-  test("no Inkphase cost or security framing", () => {
+  test("no Inkphase security framing, or costs beyond the approved line", () => {
+    const approved =
+      "cut AI assessment costs from cents to fractions of a cent";
     expect(contentAbout("Inkphase")).toMatch(/news portal/);
-    expect(contentAbout("Inkphase")).not.toMatch(/cost|saving|security/i);
+    expect(contentAbout("Inkphase")).toContain(approved);
+    expect(contentAbout("Inkphase").replaceAll(approved, "")).not.toMatch(
+      /cost|saving|security/i,
+    );
   });
 
   test("no Tambi hosting or log-watching details", () => {
@@ -179,6 +184,16 @@ describe("record", () => {
       expect(elsewhere).not.toContain(quote.text);
     }
   });
+});
+
+test("exhibits are lettered in order", () => {
+  expect(exhibits.map((e) => e.id).join("")).toBe("ABCDEFGHIJ");
+});
+
+test("a story's link is a part of why it mattered", () => {
+  for (const story of stories) {
+    if (story.link) expect(story.whyItMattered).toContain(story.link.text);
+  }
 });
 
 test("every exhibit has a figure and a caption", () => {
