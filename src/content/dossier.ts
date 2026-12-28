@@ -189,11 +189,6 @@ export const exhibits: Exhibit[] = [
     figure: "~90%",
     caption: "of the X-Booker SaaS built himself",
   },
-  {
-    id: "J",
-    figure: "GPT-3.5",
-    caption: "building agents since then, before native tool calling",
-  },
 ];
 
 export const sideProjects: SideProject[] = [
@@ -236,8 +231,9 @@ export const fieldNotes = {
 export const routingSlip = {
   title: "Routing slip",
   lede: "Done reviewing? Send the file back to the subject.",
-  request: {
-    label: "Request the full file",
-    subject: "Request for your full file",
-  },
+};
+
+export const resumeRequest = {
+  label: "Request resume",
+  subject: "Resume request",
 };

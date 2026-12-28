@@ -1,3 +1,4 @@
+import { resumeRequest } from "@/content/dossier";
 import { profile } from "@/content/profile";
 
 export function typographic(text: string): string {
@@ -65,3 +66,5 @@ export function social(label: string) {
 }
 
 export const mailto = `mailto:${profile.contact.email}`;
+
+export const resumeMailto = `${mailto}?subject=${encodeURIComponent(resumeRequest.subject)}`;

@@ -35,9 +35,11 @@ const CasePanel: React.FC<{
         <Emphasized text={story.situation} emphasis={story.emphasis} />
       </p>
       <h4 className="findings">What he did</h4>
-      <p className="case-text">
-        <Emphasized text={story.whatHeDid} emphasis={story.emphasis} />
-      </p>
+      {story.whatHeDid.map((paragraph) => (
+        <p key={paragraph} className="case-text">
+          <Emphasized text={paragraph} emphasis={story.emphasis} />
+        </p>
+      ))}
       <h4 className="findings">Why it mattered</h4>
       <p className="case-text">
         <Emphasized text={whyBefore} emphasis={story.emphasis} />
