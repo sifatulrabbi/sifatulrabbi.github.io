@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "react-router";
-import { routingSlip } from "@/content/dossier";
+import { resumeRequest, routingSlip } from "@/content/dossier";
 import { profile } from "@/content/profile";
 import { type SectionProps } from "../parts";
-import { mailto } from "../text";
+import { mailto, resumeMailto } from "../text";
 
 const Contact: React.FC<SectionProps> = ({ section }) => (
   <section id={section.id} className="band contact-band">
@@ -26,11 +26,8 @@ const Contact: React.FC<SectionProps> = ({ section }) => (
             </li>
           ))}
         </ol>
-        <a
-          className="btn-ink btn-big"
-          href={`${mailto}?subject=${encodeURIComponent(routingSlip.request.subject)}`}
-        >
-          {routingSlip.request.label}
+        <a className="btn-ink btn-big" href={resumeMailto}>
+          {resumeRequest.label}
         </a>
       </div>
       <div className="stamp stamp-red stamp-remote" aria-hidden="true">

@@ -5,7 +5,7 @@ This is the only content source for the site. It replaces v1 (kept at `archived/
 Do not add facts, numbers, client names or internal details from anywhere else. You may shorten, rephrase and reorder, but never invent achievements, metrics, testimonials or employers.
 ## The idea
 
-The site is not the resume. The resume is the complete record and stays a download. The site is for being remembered: who he is, what others say about him, a few things he built told as short stories, and what he builds now. Fewer facts, more meaning.
+The site is not the resume. The resume is the complete record and is sent on request. The site is for being remembered: who he is, what others say about him, a few things he built told as short stories, and what he builds now. Fewer facts, more meaning.
 
 Two voices, which suits the case-file design:
 

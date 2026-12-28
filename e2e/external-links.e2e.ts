@@ -4,7 +4,7 @@ import { stories } from "../src/content/stories";
 
 async function expectVisibleLink(link: Locator, url: string) {
   await expect(link).toHaveAttribute("href", url);
-  await expect(link).not.toHaveCSS("border-bottom-color", "rgba(0, 0, 0, 0)");
+  await expect(link).toHaveCSS("text-decoration-line", "underline");
 }
 
 test("a case links to its published source", async ({ page }) => {

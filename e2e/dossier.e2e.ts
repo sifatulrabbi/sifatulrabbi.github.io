@@ -39,6 +39,75 @@ test("sets the prototype's title and description", async ({ page }) => {
   );
 });
 
+test("the layout is centred on wide screens", async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.goto("/");
+  for (const selector of [".folder", ".cabinet", ".now-grid"]) {
+    const box = await page.locator(selector).boundingBox();
+    const centre = box!.x + box!.width / 2;
+    expect(Math.abs(centre - 960), selector).toBeLessThan(60);
+  }
+});
+
+test("the layout keeps its left edges at 1440px", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  for (const [selector, left] of [
+    [".folder", 56],
+    [".cabinet", 96],
+  ] as const) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box!.x, selector).toBeCloseTo(left, 0);
+  }
+});
+
+test("exhibits sit two to a row on a phone and stay inside it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const width of [320, 375, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    const tags = await page.locator(".tag").evaluateAll((els) =>
+      (els as HTMLElement[]).map((el) => ({
+        top: el.offsetTop,
+        fits: [el, ...el.children].every(
+          (e) => e.scrollWidth <= e.clientWidth + 1,
+        ),
+      })),
+    );
+    expect(tags[0].top).toBe(tags[1].top);
+    expect(tags.every((t) => t.fits)).toBe(true);
+  }
+});
+
+test("the last exhibit fills its row in the two-column layouts", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const width of [375, 767, 768, 1023]) {
+    await page.setViewportSize({ width, height: 900 });
+    const { grid, last } = await page.locator(".tags").evaluate((el) => ({
+      grid: el.clientWidth,
+      last: (el.lastElementChild as HTMLElement).offsetWidth,
+    }));
+    expect(last, `${width}px`).toBe(grid);
+  }
+});
+
+test("the resume can be requested from the top and the bottom", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const section of ["#subject", "#contact"]) {
+    await expect(
+      page.locator(section).getByRole("link", { name: "Request resume" }),
+    ).toHaveAttribute(
+      "href",
+      "mailto:hello@sifatulrabbi.com?subject=Resume%20request",
+    );
+  }
+});
+
 test("case tabs switch by click", async ({ page }) => {
   await page.goto("/");
   await expectOpenCase(page, "a");

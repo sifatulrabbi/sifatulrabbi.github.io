@@ -131,14 +131,14 @@ describe("stories", () => {
       for (const field of [
         story.title,
         story.situation,
-        story.whatHeDid,
+        ...story.whatHeDid,
         story.whyItMattered,
       ]) {
         expect(field.trim()).not.toHaveLength(0);
       }
       expect(experiences).toContain(story.experience);
       if (story.emphasis) {
-        expect(`${story.whatHeDid} ${story.whyItMattered}`).toContain(
+        expect([...story.whatHeDid, story.whyItMattered].join(" ")).toContain(
           story.emphasis,
         );
       }
@@ -187,7 +187,7 @@ describe("record", () => {
 });
 
 test("exhibits are lettered in order", () => {
-  expect(exhibits.map((e) => e.id).join("")).toBe("ABCDEFGHIJ");
+  expect(exhibits.map((e) => e.id).join("")).toBe("ABCDEFGHI");
 });
 
 test("a story's link is a part of why it mattered", () => {

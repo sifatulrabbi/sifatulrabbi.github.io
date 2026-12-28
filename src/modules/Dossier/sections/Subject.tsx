@@ -1,5 +1,5 @@
 import React from "react";
-import { featuredReference } from "@/content/dossier";
+import { featuredReference, resumeRequest } from "@/content/dossier";
 import { shortNotes } from "@/content/notes";
 import { profile } from "@/content/profile";
 import { attribution } from "@/content/references";
@@ -10,6 +10,7 @@ import {
   coverLabel,
   fileLabel,
   mailto,
+  resumeMailto,
   social,
   spokenLanguages,
   typographic,
@@ -56,6 +57,9 @@ const Subject: React.FC = () => {
           <div className="actions">
             <a className="btn-ink" href={mailto}>
               {profile.contact.email}
+            </a>
+            <a className="btn-plain" href={resumeMailto}>
+              {resumeRequest.label}
             </a>
             <a
               className="btn-plain"
