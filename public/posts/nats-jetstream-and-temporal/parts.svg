@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="880" height="400" rx="12" fill="#0f172a"/>
+  <g fill="#1e293b" stroke="#475569">
+    <rect x="24" y="24" width="190" height="150" rx="10"/>
+    <rect x="238" y="24" width="190" height="150" rx="10"/>
+    <rect x="452" y="24" width="190" height="150" rx="10"/>
+    <rect x="666" y="24" width="190" height="150" rx="10"/>
+  </g>
+  <g fill="#f1f5f9" font-size="19" font-weight="600">
+    <text x="42" y="56">Setup</text>
+    <text x="256" y="56">Discovery</text>
+    <text x="470" y="56">Analysis</text>
+    <text x="684" y="56">Engage</text>
+  </g>
+  <g fill="#cbd5e1" font-size="15">
+    <text x="42" y="80">What a customer sells</text>
+    <text x="256" y="80">Finds signals</text>
+    <text x="470" y="80">Turns them into leads</text>
+    <text x="684" y="80">Prepares outreach</text>
+  </g>
+  <g fill="#2e1065" stroke="#a78bfa">
+    <rect x="254" y="104" width="158" height="52" rx="8"/>
+    <rect x="682" y="104" width="158" height="52" rx="8"/>
+  </g>
+  <g fill="#ddd6fe" font-size="14" text-anchor="middle">
+    <text x="333" y="126">Temporal workflow</text>
+    <text x="333" y="145">collect page by page</text>
+    <text x="761" y="126">Temporal workflow</text>
+    <text x="761" y="145">contact, then draft</text>
+  </g>
+  <rect x="24" y="266" width="832" height="46" rx="10" fill="#082f49" stroke="#38bdf8"/>
+  <text x="440" y="295" fill="#e0f2fe" font-size="17" font-weight="600" text-anchor="middle">NATS JetStream: events between the parts</text>
+  <g stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M60 174V262"/>
+    <path d="M274 262V178"/>
+    <path d="M310 174V262"/>
+    <path d="M488 262V178"/>
+    <path d="M524 174V262"/>
+    <path d="M702 262V178"/>
+  </g>
+  <g fill="#cbd5e1" font-size="14">
+    <text x="70" y="224">profile.changed</text>
+    <text x="320" y="224">signal.collected</text>
+    <text x="534" y="224">lead.accepted</text>
+  </g>
+  <g fill="#cbd5e1" font-size="15" text-anchor="middle">
+    <text x="440" y="348">PostgreSQL holds the state of every part, one schema each.</text>
+    <text x="440" y="372">Events leave through an outbox table, in the transaction of the change.</text>
+  </g>
+</svg>
