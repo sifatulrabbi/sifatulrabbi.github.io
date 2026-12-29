@@ -173,6 +173,7 @@ In `public/` at the repo root: `me.jpg` (155×155), `me2.png` (450×450), `me-si
 6. Recommenders: fine with public quotes.
 7. Go rewrite at Sequesto: not included.
 8. Barona: named, with the 50–70% figure, because Sequesto publishes the case study.
+9. Toptal: his "Top 3% talent, vetted by Toptal" badge is shown beside the references, in Toptal's own artwork and wording, linked to his Toptal profile. Do not restyle or reword it.
 
 ## Never display
 

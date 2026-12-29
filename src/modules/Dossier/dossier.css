@@ -1439,7 +1439,7 @@ html.dossier { scrollbar-gutter: stable; }
 html.dossier:has(.letter-dialog[open]) { overflow: hidden; }
 
 .dossier .refs-band { padding-bottom: 0; }
-.dossier .refs-line { display: flex; flex-wrap: wrap; align-items: center; gap: 26px 44px; max-width: 1240px; }
+.dossier .refs-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 26px 44px; max-width: 1240px; }
 .dossier .refs-line .band-head { margin-bottom: 0; }
 .dossier .ref-envelopes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 18px 24px; }
 
@@ -1485,6 +1485,52 @@ html.dossier:has(.letter-dialog[open]) { overflow: hidden; }
 
 .dossier .env-name { position: relative; font-family: var(--serif); font-size: 19px; font-weight: 600; font-style: italic; line-height: 1.15; }
 .dossier .env-company { position: relative; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+
+.dossier .toptal-badge {
+  --hexagon: polygon(50% 0, 100% 24%, 100% 76%, 50% 100%, 0 76%, 0 24%);
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 212px;
+  padding: 6px;
+  scroll-margin-top: 140px;
+  background: #25a9ef;
+  clip-path: var(--hexagon);
+  font-family: proxima-nova, Arial, sans-serif;
+  -webkit-font-smoothing: auto;
+  line-height: normal;
+}
+
+.dossier .toptal-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0 40px;
+  color: #fff;
+  background: linear-gradient(153deg, #0667ff 18%, #204ecf 40%, #0f256e 80%);
+  clip-path: var(--hexagon);
+}
+
+.dossier .toptal-stars { width: 64px; }
+.dossier .toptal-claim { margin: 0; font-size: 19px; font-weight: 700; line-height: 1; }
+.dossier .toptal-rule { width: 120px; height: 1px; background: #25a9ef; }
+.dossier .toptal-by { margin-bottom: -6px; font-size: 16px; opacity: .8; }
+.dossier .toptal-logo { width: 100px; }
+.dossier .toptal-hire {
+  display: inline-flex;
+  padding: 4px 20px;
+  border-radius: 6px;
+  color: #fff;
+  background: #296bff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: .5px;
+  text-underline-offset: 2px;
+}
+.dossier .toptal-hire::after { content: ""; position: absolute; inset: 0; }
+.dossier .toptal-badge:hover .toptal-hire { text-decoration-thickness: 2px; }
 
 .dossier .letter-quote { position: relative; }
 .dossier .letter-quote figcaption { display: block; }
@@ -1574,8 +1620,18 @@ html.dossier:has(.letter-dialog[open]) { overflow: hidden; }
 .dossier .fold-bottom .flap-back { top: var(--t2); height: calc(var(--t3) - var(--t2)); background-image: linear-gradient(180deg, rgba(var(--desk-shadow), .2), transparent 35%), var(--grain); }
 .dossier .letter-note { margin: 16px 6px 6px; font-size: 17px; line-height: 1.3; color: var(--on-desk-note); }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dossier .refs-line { column-gap: 24px; }
+  .dossier .refs-line .band-head { grid-column: 1 / -1; }
+  .dossier .toptal-badge { grid-row: 2; }
+  .dossier .ref-envelopes { flex-wrap: nowrap; }
+  .dossier .ref-envelopes li { flex: 0 1 250px; }
+  .dossier .ref-envelope { width: 100%; }
+}
+
 @media (max-width: 767px) {
-  .dossier .refs-line { gap: 20px; }
+  .dossier .refs-line { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dossier .toptal-badge { grid-area: auto; margin: 12px 0 0 calc((min(100%, 320px) - 212px) / 2); scroll-margin-top: 90px; }
   .dossier .ref-envelopes { flex-direction: column; width: 100%; max-width: 320px; gap: 16px; }
   .dossier .ref-envelope { width: 100%; height: 118px; }
   .dossier .ref-envelope::before { height: 48px; }

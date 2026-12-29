@@ -3,6 +3,7 @@ import { references } from "@/content/references";
 import { LetterLink } from "../LetterDialog";
 import { BandHead, type SectionProps } from "../parts";
 import { typographic } from "../text";
+import ToptalBadge from "../ToptalBadge";
 
 const References: React.FC<SectionProps> = ({ section }) => (
   <section id={section.id} className="band refs-band">
@@ -23,6 +24,7 @@ const References: React.FC<SectionProps> = ({ section }) => (
           </li>
         ))}
       </ul>
+      <ToptalBadge />
     </div>
   </section>
 );
