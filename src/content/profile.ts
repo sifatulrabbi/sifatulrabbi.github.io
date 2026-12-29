@@ -84,3 +84,8 @@ export const profile = {
       "Feel free to reach out for collaborations, opportunities, or just to say hi!",
   },
 } as const;
+
+export const toptal = {
+  anchor: "toptal",
+  url: "https://www.toptal.com/developers/resume/md-sifatul-islam-rabbi#0R6zwg",
+};
