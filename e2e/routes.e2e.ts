@@ -25,16 +25,51 @@ test("/blogs loads", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Portfolio" })).toBeVisible();
 });
 
-test("a direct article link renders the requested post", async ({ page }) => {
-  await page.route("**/api/v1/blogs/articles/single/example", (route) =>
-    route.fulfill({
-      json: { data: { title: "Example post", tags: [], body: [] } },
-    }),
+test("a direct article link renders the post with its picture", async ({
+  page,
+}) => {
+  await page.goto("/blogs/read/nats-jetstream-and-temporal");
+  const title = "NATS JetStream between the parts, Temporal inside them";
+  await expect(page).toHaveTitle(`${title} · Sifatul Rabbi`);
+  await expect(page.getByRole("heading", { name: title })).toBeVisible();
+  await expect(page.getByRole("table")).toBeVisible();
+  const picture = page.getByRole("img", { name: /exchange events/ });
+  await expect
+    .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+});
+
+test("a post opens from the homepage and from the list of posts", async ({
+  page,
+}) => {
+  const heading = page.getByRole("heading", {
+    level: 2,
+    name: "NATS JetStream between the parts",
+  });
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .click();
+  await expect(heading).toBeVisible();
+  await page.getByRole("link", { name: "All blogs" }).click();
+  await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
+  await page.getByRole("link", { name: "Read" }).click();
+  await expect(heading).toBeVisible();
+});
+
+test("an unknown article says so", async ({ page }) => {
+  await page.goto("/blogs/read/no-such-post");
+  await expect(page.getByText("No article found!")).toBeVisible();
+});
+
+test("a post does not scroll sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/blogs/read/nats-jetstream-and-temporal");
+  await expect(page.getByRole("table")).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
   );
-  await page.goto("/blogs/read/example");
-  await expect(
-    page.getByRole("heading", { name: "Example post" }),
-  ).toBeVisible();
+  expect(overflow).toBeLessThanOrEqual(0);
 });
 
 test("the HTML viewer renders pasted HTML on direct entry", async ({

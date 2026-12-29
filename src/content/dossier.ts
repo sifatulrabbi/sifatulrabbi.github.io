@@ -218,14 +218,18 @@ export const sideProjects: SideProject[] = [
 
 export const fieldNotes = {
   title: "Field notes",
-  status: "No posts yet",
-  lede: "Posts in his own voice are on the way. Likely first topics:",
+  status: "First post is up",
+  latest: {
+    title: "NATS JetStream between the parts, Temporal inside them",
+    path: "/blogs/read/nats-jetstream-and-temporal",
+  },
+  lede: "More posts are on the way. Likely next topics:",
   topics: [
     "Setting up self-hosted CI in an evening",
     "Building an iOS terminal-and-browser app with AI tools",
     "Lessons on agent memory, evals, and making document editing reliable",
   ],
-  note: "First posts are coming.",
+  note: "More are coming.",
 };
 
 export const routingSlip = {
