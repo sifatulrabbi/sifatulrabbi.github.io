@@ -952,6 +952,7 @@ html.dossier body {
 
 .dossier .notes-sheet { padding: 26px 30px 30px; transform: rotate(1deg); }
 .dossier .notes-title { font-family: var(--type); font-size: 34px; font-weight: 700; line-height: 1; margin: 20px 0 10px; }
+.dossier .notes-latest { margin: 0 0 14px; font-size: 17px; font-weight: 600; }
 .dossier .notes-lede { margin: 0 0 10px; font-size: 15px; }
 .dossier .notes-list { margin-bottom: 14px; font-size: 15px; }
 .dossier .notes-pen { margin: 0; font-size: 22px; transform: rotate(-2deg); }

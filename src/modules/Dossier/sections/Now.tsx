@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 import { fieldNotes, sideProjects } from "@/content/dossier";
 import { BandHead, type SectionProps } from "../parts";
 import { typographic } from "../text";
@@ -31,6 +32,9 @@ const Now: React.FC<SectionProps> = ({ section }) => (
         <h3 className="notes-title" id="notes-title">
           {fieldNotes.title}
         </h3>
+        <p className="notes-latest">
+          <Link to={fieldNotes.latest.path}>{fieldNotes.latest.title}</Link>
+        </p>
         <p className="notes-lede">{fieldNotes.lede}</p>
         <ul className="case-list notes-list">
           {fieldNotes.topics.map((topic) => (
