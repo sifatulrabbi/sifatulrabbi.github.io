@@ -1,8 +1,6 @@
 /** @jest-environment jsdom */
-import {
-  htmlToMarkdown,
-  sanitizeForPreview,
-} from "../src/modules/LiveApps/pastedHtml";
+import { htmlToMarkdown } from "../src/modules/LiveApps/markdownFromHtml";
+import { sanitizeForPreview } from "../src/modules/LiveApps/pastedHtml";
 
 describe("sanitizeForPreview", () => {
   test("drops a script and keeps the text around it", () => {

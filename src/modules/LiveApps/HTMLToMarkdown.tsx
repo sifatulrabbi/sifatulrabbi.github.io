@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { htmlToMarkdown } from "./pastedHtml";
+import { htmlToMarkdown } from "./markdownFromHtml";
 import { useCopy } from "./useCopy";
 
 const HTMLToMarkdown: React.FC = () => {
