@@ -1,12 +1,13 @@
 import { memo, useEffect, useRef } from "react";
 import { FiCornerDownLeft } from "react-icons/fi";
 import DOMPurify from "dompurify";
+import { useStore } from "zustand";
 import { aboutMe, profile } from "@/content/profile";
 import type { TerminalHistory } from "@/types";
-import { useTerminalMode } from "../context/terminalModeContext";
 import { ASCII_ART, AVAILABLE_COMMANDS } from "../data/aboutMe";
 import { useCommandRecall } from "../hooks/useCommandRecall";
 import { useFollowLog } from "../hooks/useFollowLog";
+import type { TerminalSessionStore } from "../terminalSession";
 
 function Prompt({ pwd }: { pwd: string }) {
   return (
@@ -50,8 +51,12 @@ const Result = memo(function Result({ entry }: { entry: TerminalHistory }) {
   );
 });
 
-export default function TerminalBody() {
-  const { runCommand, history, currentDir } = useTerminalMode();
+type Props = {
+  session: TerminalSessionStore;
+};
+
+export default function TerminalBody({ session }: Props) {
+  const { runCommand, history, currentDir } = useStore(session);
   const input = useRef<HTMLInputElement>(null);
   const log = useFollowLog(history);
   const prompt = useCommandRecall(history);
@@ -81,7 +86,7 @@ export default function TerminalBody() {
           if (!prompt.command.trim()) return;
           prompt.edit("");
           input.current?.focus();
-          runCommand(prompt.command.trim());
+          runCommand(prompt.command);
         }}
       >
         <Prompt pwd={currentDir.pwd} />

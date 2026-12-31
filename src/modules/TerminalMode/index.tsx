@@ -3,6 +3,7 @@ import { FiArrowUpLeft, FiClock, FiTerminal } from "react-icons/fi";
 import TerminalBody from "./components/TerminalBodyNew";
 import { useDhakaClock } from "./hooks/useDhakaClock";
 import { useFitViewport } from "./hooks/useFitViewport";
+import type { TerminalSessionStore } from "./terminalSession";
 import "./terminal.css";
 
 function DhakaClock() {
@@ -16,7 +17,11 @@ function DhakaClock() {
   );
 }
 
-export default function TerminalModePage() {
+type Props = {
+  session: TerminalSessionStore;
+};
+
+export default function TerminalModePage({ session }: Props) {
   const terminal = useFitViewport<HTMLElement>();
 
   return (
@@ -33,7 +38,7 @@ export default function TerminalModePage() {
             Dossier
           </Link>
         </header>
-        <TerminalBody />
+        <TerminalBody session={session} />
       </div>
     </main>
   );

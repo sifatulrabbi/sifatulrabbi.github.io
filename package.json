@@ -29,7 +29,8 @@
     "react-icons": "^4.11.0",
     "react-router": "^8.5.3",
     "showdown": "^2.1.0",
-    "turndown": "^7.2.0"
+    "turndown": "^7.2.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.24.5",
