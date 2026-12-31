@@ -3,40 +3,6 @@ html.dossier { scroll-behavior: smooth; }
 .dossier main { max-width: 1440px; margin-inline: auto; padding-right: 64px; }
 .dossier .ledger, .dossier .routing { --focus: var(--pen); }
 
-.dossier .dividers {
-  position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  z-index: 50;
-}
-
-.dossier .divider {
-  display: block;
-  writing-mode: vertical-rl;
-  text-decoration: none;
-  font-family: var(--type);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: .02em;
-  padding: 16px 10px 16px 12px;
-  width: 44px;
-  border-radius: 8px 0 0 8px;
-  color: var(--ink);
-  background-color: var(--manila-edge);
-  box-shadow: -2px 2px 0 rgba(0,0,0,.18), -6px 8px 16px rgba(0,0,0,.2);
-  transform: translateX(6px);
-  transition: transform .2s ease;
-  background-image: var(--fiber);
-}
-
-.dossier .divider:hover, .dossier .divider.is-active { transform: translateX(0); }
-.dossier .divider.is-active { background-color: var(--tab-active); box-shadow: -2px 2px 0 rgba(0,0,0,.18), -10px 10px 22px rgba(0,0,0,.32); }
-.dossier .divider.is-active::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--stamp-red); margin-bottom: 8px; }
-
 .dossier .hero {
   position: relative;
   height: 100vh;
@@ -341,8 +307,6 @@ html.dossier { scroll-behavior: smooth; }
 }
 
 .dossier .band { padding: 120px 0 40px 96px; position: relative; }
-
-.dossier .band-head { display: flex; align-items: center; gap: 28px; margin-bottom: 56px; }
 
 .dossier .letter {
   position: relative;
@@ -880,42 +844,6 @@ html.dossier { scroll-behavior: smooth; }
 
   .dossier main { padding-right: 0; }
 
-  .dossier .dividers {
-    position: sticky;
-    top: 0;
-    right: auto;
-    transform: none;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 4px;
-    padding: 8px 16px 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    background: var(--desk-deep);
-    box-shadow: 0 6px 14px rgba(0,0,0,.35);
-  }
-
-  .dossier .dividers::-webkit-scrollbar { display: none; }
-
-  .dossier .divider {
-    writing-mode: horizontal-tb;
-    flex: 0 0 auto;
-    width: auto;
-    min-height: 44px;
-    padding: 12px 14px 10px;
-    margin-top: 6px;
-    white-space: nowrap;
-    border-radius: 8px 8px 0 0;
-    box-shadow: 0 -1px 0 rgba(0,0,0,.18), 2px -3px 8px rgba(0,0,0,.18);
-    transform: none;
-    transition: margin-top .2s ease, padding .2s ease;
-  }
-
-  .dossier .divider:hover, .dossier .divider.is-active { transform: none; margin-top: 0; padding-bottom: 16px; }
-  .dossier .divider.is-active { box-shadow: 0 -1px 0 rgba(0,0,0,.18), 3px -4px 12px rgba(0,0,0,.32); }
-  .dossier .divider.is-active::before { margin: 0 7px 0 0; vertical-align: 1px; }
-
   .dossier .hero { padding: 72px 32px 24px; }
 
   .dossier .stamp-verified, .dossier .stamp-verified-b { left: 38px; right: auto; }
@@ -949,9 +877,6 @@ html.dossier { scroll-behavior: smooth; }
   .dossier .now-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
 }
 @media (max-width: 767px) {
-  .dossier .dividers { padding: 6px 12px 0; gap: 3px; }
-  .dossier .divider { padding: 12px 12px 10px; }
-
   .dossier .hero { padding: 60px 16px 16px; }
 
   .dossier .folder { padding: 16px 8px 20px; }
@@ -984,7 +909,6 @@ html.dossier { scroll-behavior: smooth; }
   .dossier .cover-inside .coffee-ring { width: 170px; height: 170px; right: -30px; top: 120px; bottom: auto; }
 
   .dossier .band { padding: 68px 16px 28px; }
-  .dossier .band-head { flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
 
   .dossier .letter { padding: 30px 20px 34px; font-size: 16px; }
   .dossier .letterhead { flex-wrap: wrap; gap: 2px 12px; }
@@ -1097,7 +1021,6 @@ html.dossier { scroll-behavior: smooth; }
 }
 
 @media (max-width: 399px) {
-  .dossier .divider { padding: 12px 10px 10px; font-size: 13.5px; }
   .dossier .fields > div { grid-template-columns: 76px minmax(0, 1fr); }
   .dossier .stamp-open { font-size: 12px; right: 8px; }
 }
