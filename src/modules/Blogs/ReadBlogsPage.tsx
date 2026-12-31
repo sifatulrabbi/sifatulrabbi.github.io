@@ -2,7 +2,8 @@ import React, { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { marked } from "marked";
 import dayjs from "dayjs";
-import { posts, type Post } from "@/content/posts";
+import { postBody } from "@/content/postBodies";
+import { postPath, posts, readingMinutes, type Post } from "@/content/posts";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const NoPost: React.FC = () => {
@@ -28,6 +29,8 @@ const PostPage: React.FC<{ post: Post }> = ({ post }) => {
     description: post.summary,
   });
 
+  const body = postBody(post);
+
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [post.id]);
@@ -39,10 +42,7 @@ const PostPage: React.FC<{ post: Post }> = ({ post }) => {
           All blogs
         </Link>
         /
-        <Link
-          to={"/blogs/read/" + post.id}
-          className="text-primary-400 truncate"
-        >
+        <Link to={postPath(post)} className="text-primary-400 truncate">
           {post.title}
         </Link>
       </div>
@@ -51,7 +51,8 @@ const PostPage: React.FC<{ post: Post }> = ({ post }) => {
         <div className="display-content display-content-dark">
           <h2 style={{ marginTop: 0, marginBottom: "1rem" }}>{post.title}</h2>
           <p style={{ marginTop: 0 }} className="font-display">
-            Sifatul Rabbi | {dayjs(post.publishedOn).format("MMM DD, YYYY")}
+            Sifatul Rabbi | {dayjs(post.publishedOn).format("MMM DD, YYYY")} |{" "}
+            {readingMinutes(body)} min read
           </p>
           <div className="flex flex-row flex-wrap gap-2">
             {post.tags.map((tag) => (
@@ -67,7 +68,7 @@ const PostPage: React.FC<{ post: Post }> = ({ post }) => {
         <div
           className="display-content display-content-dark prose-table:block prose-table:overflow-x-auto"
           dangerouslySetInnerHTML={{
-            __html: marked(post.body, { async: false }) as string,
+            __html: marked(body, { async: false }) as string,
           }}
         />
       </article>

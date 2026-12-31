@@ -1,5 +1,3 @@
-import natsJetStreamAndTemporal from "./posts/nats-jetstream-and-temporal.md?raw";
-
 export type Post = {
   id: string;
   title: string;
@@ -7,10 +5,27 @@ export type Post = {
   category: string;
   tags: string[];
   publishedOn: string;
-  body: string;
 };
 
-export const posts: Post[] = [
+export function newestFirst(posts: readonly Post[]): Post[] {
+  return [...posts].sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
+}
+
+export function postPath(post: Post): string {
+  return `/blogs/read/${post.id}`;
+}
+
+const wordsPerMinute = 200;
+
+export function readingMinutes(markdown: string): number {
+  const words = markdown
+    .replace(/!\[[^\]]*\]/g, "")
+    .split(/\s+/)
+    .filter((word) => /[\p{L}\p{N}]/u.test(word));
+  return Math.max(1, Math.round(words.length / wordsPerMinute));
+}
+
+export const posts: Post[] = newestFirst([
   {
     id: "nats-jetstream-and-temporal",
     title: "NATS JetStream between the parts, Temporal inside them",
@@ -19,6 +34,5 @@ export const posts: Post[] = [
     category: "Case study",
     tags: ["NATS JetStream", "Temporal", "PostgreSQL", "Python"],
     publishedOn: "2026-12-30",
-    body: natsJetStreamAndTemporal,
   },
-];
+]);

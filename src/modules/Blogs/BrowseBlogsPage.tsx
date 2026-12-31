@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router";
 import { FaReadme } from "react-icons/fa6";
 import dayjs from "dayjs";
-import { posts } from "@/content/posts";
+import { postBody } from "@/content/postBodies";
+import { postPath, posts, readingMinutes } from "@/content/posts";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const BrowseBlogsPage: React.FC = () => {
@@ -16,11 +17,12 @@ const BrowseBlogsPage: React.FC = () => {
           className="w-full prose prose-invert max-w-full lg:max-w-4xl prose-slate prose-p:text-slate-200 prose-p:my-4"
         >
           <h3>{post.title}</h3>
-          <div className="flex gap-2 text-sm font-display text-slate-400">
+          <div className="flex flex-wrap gap-2 text-sm font-display text-slate-400">
             <span className="text-primary-400">{post.category}</span> |
             <span>
               Published At: {dayjs(post.publishedOn).format("MMM DD, YYYY")}
             </span>
+            |<span>{readingMinutes(postBody(post))} min read</span>
           </div>
           <p>{post.summary}</p>
           <div className="w-full flex flex-row items-start justify-start flex-wrap gap-2 mt-4">
@@ -35,7 +37,7 @@ const BrowseBlogsPage: React.FC = () => {
           </div>
           <div className="w-full flex flex-row items-center gap-2 mt-6">
             <Link
-              to={"/blogs/read/" + post.id}
+              to={postPath(post)}
               className="text-sm text-primary-400 lg:hover:text-primary-200 flex items-center gap-1 px-4 py-2 rounded-lg border border-primary-400 lg:hover:border-primary-200 no-underline transition-colors duration-300"
             >
               Read

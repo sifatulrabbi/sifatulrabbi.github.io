@@ -12,6 +12,7 @@ import { profile } from "../src/content/profile";
 import { references } from "../src/content/references";
 import { stories } from "../src/content/stories";
 import { exhibits, record } from "../src/content/dossier";
+import { posts, type Post } from "../src/content/posts";
 
 const brief = readFileSync(join(__dirname, "../redesigns/content.md"), "utf8");
 
@@ -201,4 +202,42 @@ test("every exhibit has a figure and a caption", () => {
     expect(exhibit.figure).not.toHaveLength(0);
     expect(exhibit.caption).not.toHaveLength(0);
   }
+});
+
+describe("the Field notes card", () => {
+  const first: Post = {
+    id: "nats-jetstream-and-temporal",
+    title: "NATS JetStream between the parts, Temporal inside them",
+    summary: "A case study.",
+    category: "Case study",
+    tags: [],
+    publishedOn: "2026-12-30",
+  };
+  const second: Post = {
+    ...first,
+    id: "a-second-post",
+    title: "A second post",
+    publishedOn: "2099-01-01",
+  };
+
+  test("reads as it did when the first post went up", () => {
+    expect(dossier.postsUp([first])).toEqual({
+      status: "First post is up",
+      latest: {
+        title: "NATS JetStream between the parts, Temporal inside them",
+        path: "/blogs/read/nats-jetstream-and-temporal",
+      },
+    });
+  });
+
+  test("moves on to the newest post when a second one is added", () => {
+    expect(dossier.postsUp([second, first])).toEqual({
+      status: "2 posts are up",
+      latest: { title: "A second post", path: "/blogs/read/a-second-post" },
+    });
+  });
+
+  test("shows the newest post on file", () => {
+    expect(dossier.fieldNotes.latest.title).toBe(posts[0].title);
+  });
 });
