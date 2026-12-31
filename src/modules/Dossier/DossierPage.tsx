@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { dividers, sections, type SectionId } from "@/content/dossier";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useStartAtTop } from "@/hooks/useStartAtTop";
 import { useDesk } from "@/modules/Desk/useDesk";
 import "./dossier.css";
 import type { SectionProps } from "./parts";
@@ -51,6 +52,7 @@ const DossierPage: React.FC = () => {
   const tabs = useCaseTabs();
 
   useDesk("dossier");
+  useStartAtTop();
   usePageMeta(pageMeta);
   useRevealOnScroll(main);
   useHashOnArrival();

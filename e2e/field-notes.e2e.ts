@@ -77,6 +77,35 @@ test("the list opens at the top, coming from far down a post", async ({
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test("the homepage opens at the top, coming from far down the list", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 500 });
+  await page.goto("/blogs");
+  await expect(sheets(page).first()).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.getByRole("link", { name: "Personal file" }).click();
+  await expect(page).toHaveTitle("Sifatul Rabbi, personal file");
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("focusing a post keeps its title clear of the sticky tabs", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 500 });
+  await page.goto("/blogs");
+  const link = sheets(page).first().getByRole("link");
+  await expect(link).toBeVisible();
+  await link.evaluate((el) =>
+    window.scrollBy(0, el.getBoundingClientRect().top - 5),
+  );
+  await link.focus();
+  const title = (await link.boundingBox())!;
+  const tabs = (await page.getByRole("navigation").boundingBox())!;
+  expect(title.y).toBeGreaterThanOrEqual(tabs.y + tabs.height);
+});
+
 test("a direct visit is on the desk before any script runs", async ({
   page,
 }) => {

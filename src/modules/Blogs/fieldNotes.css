@@ -120,6 +120,7 @@
 }
 
 @media (max-width: 1023px) {
+  html.field-notes { scroll-padding-top: 80px; }
   .field-notes main { padding: 72px 32px 88px; }
   .field-notes .notes-desk { grid-template-columns: minmax(0, 1fr); }
   .field-notes .upcoming { margin-top: 8px; max-width: 440px; }
