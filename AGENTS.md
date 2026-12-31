@@ -19,6 +19,7 @@ Personal portfolio at sifatulrabbi.com: a React + Vite + Tailwind SPA that simul
 
 - Profile, experiences, and skills: `src/content/` is the single source of truth; edit content there.
 - Blog posts: the list in `src/content/posts.ts`, with each body in `src/content/posts/<id>.md`. To publish one, add the Markdown file and one entry with the same `id`; the homepage's Field notes card, the order and the reading time follow from those. If the post covers one of the upcoming `topics` in `src/content/dossier.ts`, take that topic off. The page's contents card is built from the post's `##` and `###` headings, once there are three.
+- Share cards (the picture a shared link shows): after adding a post, or changing a title, a category, the name, the role or the photo, run `bun run share-cards` (needs Chrome and a connection) and commit `public/share-cards/`. Get a card's path from `src/content/shareCards.ts`.
 - Post bodies load through `src/content/postBodies.ts`, which only the blog's lazy routes import. The homepage reads `posts.ts` alone, so its bundle stays free of post text.
 - Projects: `src/modules/TerminalMode/data/projectsData.ts`.
 - Terminal commands: one class per command in `src/modules/TerminalMode/terminalService.ts`, chosen from the typed text in `src/modules/TerminalMode/identifyCommand.ts`, and listed in the `Help` command. A new command touches all three, plus a case in `tests/terminalSession.test.ts`.
