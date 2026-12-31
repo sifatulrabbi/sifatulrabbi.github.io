@@ -7,6 +7,7 @@
 }
 
 .field-notes .post {
+  grid-column: 1;
   --measure: 640px;
   padding: 48px 72px 72px 88px;
   background-image: var(--grain), linear-gradient(90deg, transparent 46px, var(--margin-rule-soft) 46px, var(--margin-rule-soft) 48px, transparent 48px);
@@ -21,6 +22,37 @@
   letter-spacing: -.02em;
   text-wrap: balance;
 }
+
+/* The contents: a card beside the sheet, or a fold above the text */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.field-notes:has(.post) { scroll-behavior: smooth; }
+}
+
+.field-notes .post-body :is(h2, h3, h4, h5, h6) { scroll-margin-top: 32px; }
+
+.field-notes .contents-card {
+  --focus: var(--pen);
+  position: sticky;
+  top: 40px;
+  grid-column: 2;
+  grid-row: 1;
+  max-height: calc(100vh - 144px);
+  margin-top: 40px;
+  padding: 7px 22px 19px;
+  overflow-y: auto;
+  line-height: 26px;
+  background-attachment: local;
+}
+.field-notes .contents-card > p { margin: 0 0 6px; font-weight: 700; font-size: 17px; line-height: 26px; }
+.field-notes .contents-card a { display: block; padding-left: 1em; text-indent: -1em; }
+
+.field-notes :is(.contents-card, .contents-fold) ol { margin: 0; padding: 0; list-style: none; }
+.field-notes :is(.contents-card, .contents-fold) a { text-decoration: none; text-wrap: pretty; }
+.field-notes :is(.contents-card, .contents-fold) a:hover { color: var(--stamp-red); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.field-notes :is(.contents-card, .contents-fold) .is-subsection { padding-left: 1.2em; }
+
+.field-notes .contents-fold { display: none; }
 
 /* The text of the post */
 
@@ -48,13 +80,13 @@
 .field-notes .post-body :is(h4, h5, h6) { font-size: 19.5px; }
 .field-notes .post-body :is(h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6) { margin-top: .8em; }
 
-.field-notes .post a {
+.field-notes :is(.post-body, .post-end) a {
   text-decoration: underline;
   text-decoration-color: var(--stamp-red);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
-.field-notes .post a:hover { color: var(--stamp-red); }
+.field-notes :is(.post-body, .post-end) a:hover { color: var(--stamp-red); }
 
 .field-notes .post-body :is(ul, ol) { padding-left: 1.4em; }
 .field-notes .post-body li { padding-left: .2em; }
@@ -117,8 +149,9 @@
   line-height: 1.4;
   overflow-wrap: normal;
 }
-.field-notes .post-body :is(th, td) { min-width: 9.5em; padding: 11px 20px 11px 0; text-align: left; vertical-align: top; }
+.field-notes .post-body :is(th, td) { min-width: 9.5em; padding: 11px 20px 11px 0; vertical-align: top; }
 .field-notes .post-body :is(th, td):last-child { padding-right: 0; }
+.field-notes .post-body th:not([align]) { text-align: left; }
 .field-notes .post-body th { padding-top: 0; font-weight: 700; border-bottom: 1.5px solid var(--ink); }
 .field-notes .post-body tbody tr { border-bottom: 1px dashed var(--dash); }
 .field-notes .post-body td:first-child { font-weight: 600; }
@@ -151,12 +184,28 @@
 
 @media (max-width: 1023px) {
   .field-notes .post-desk { grid-template-columns: minmax(0, 800px); justify-content: center; margin-top: -24px; }
+  .field-notes .post-body :is(h2, h3, h4, h5, h6) { scroll-margin-top: 8px; }
+
+  .field-notes .contents-card { display: none; }
+  .field-notes .contents-fold {
+    display: block;
+    margin-top: 32px;
+    font-size: 17px;
+    background: var(--card);
+    border: 1px solid var(--label-edge);
+    border-radius: 3px;
+  }
+  .field-notes .contents-fold summary { padding: 11px 16px; font-weight: 700; line-height: 24px; cursor: pointer; }
+  .field-notes .contents-fold summary::marker { color: var(--stamp-red); }
+  .field-notes .contents-fold ol { padding: 2px 16px 10px; }
+  .field-notes .contents-fold a { display: block; padding: 10px 0; line-height: 24px; border-top: 1px dashed var(--dash); }
 }
 
 @media (max-width: 767px) {
   .field-notes .post-desk { margin: -28px -8px 0; }
   .field-notes .post { padding: 22px 18px 40px; background-image: var(--grain); }
   .field-notes .post h1 { margin: 26px 0 20px; font-size: clamp(30px, 9vw, 42px); line-height: 1.1; }
+  .field-notes .contents-fold { margin-top: 24px; }
   .field-notes .post-body { margin-top: 34px; font-size: 18px; line-height: 1.62; }
   .field-notes .post-body h2 { font-size: 26px; }
   .field-notes .post-body h3 { font-size: 21px; }
@@ -174,7 +223,7 @@
 
 @media print {
   html.desk.field-notes body { background: none; color: #000; }
-  .field-notes .dividers, .field-notes .post-neighbours { display: none; }
+  .field-notes :is(.dividers, .contents-card, .contents-fold, .post-neighbours) { display: none; }
   .field-notes main { max-width: none; padding: 0; }
   .field-notes .post-desk { display: block; margin: 0; }
   .field-notes .post { --measure: none; padding: 0; background: none; box-shadow: none; }

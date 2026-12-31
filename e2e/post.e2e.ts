@@ -94,3 +94,80 @@ test("a post prints as dark text on a bare page", async ({ page }) => {
     "pre-wrap",
   );
 });
+
+const contents = (page: Page) =>
+  page.getByRole("navigation", { name: "Contents" });
+
+const headingTop = (page: Page, name: string) =>
+  page
+    .getByRole("heading", { name })
+    .evaluate((el) => el.getBoundingClientRect().top);
+
+for (const width of [375, 1440]) {
+  test(`a link to a section lands on it on a direct visit at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${natsPost}#how-it-is-tested`);
+    await page.waitForLoadState("networkidle");
+    const tabs = (await page
+      .getByRole("navigation", { name: "Parts of the file" })
+      .boundingBox())!;
+    const covered = width < 1024 ? tabs.y + tabs.height : 0;
+    const top = await headingTop(page, "How it is tested");
+    expect(top).toBeGreaterThan(covered);
+    expect(top).toBeLessThan(covered + 80);
+  });
+}
+
+test("an address with a broken section still opens the post", async ({
+  page,
+}) => {
+  await page.goto(`${natsPost}#%`);
+  await expect(page.getByRole("table")).toBeVisible();
+  expect(await scrollY(page)).toBe(0);
+});
+
+test("the contents card stays in view and jumps by keyboard", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto(natsPost);
+  const link = contents(page).getByRole("link", { name: "What it costs" });
+  await link.focus();
+  await expect(link).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#what-it-costs$/);
+  await expect(
+    page.getByRole("heading", { name: "What it costs" }),
+  ).toBeInViewport();
+  await expect(contents(page)).toBeInViewport({ ratio: 1 });
+});
+
+test("on a phone the contents are folded above the text", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(natsPost);
+  await expect(contents(page)).toHaveCount(1);
+  await expect(contents(page).getByRole("link")).toHaveCount(0);
+  await contents(page).getByText("Contents").focus();
+  await page.keyboard.press("Enter");
+  await contents(page).getByRole("link", { name: "The rule" }).click();
+  await expect(page).toHaveURL(/#the-rule$/);
+  await expect(
+    page.getByRole("heading", { name: "The rule" }),
+  ).toBeInViewport();
+});
+
+for (const [reducedMotion, behavior] of [
+  ["no-preference", "smooth"],
+  ["reduce", "auto"],
+] as const) {
+  test(`jumps are ${behavior} when motion is "${reducedMotion}"`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto(natsPost);
+    await expect(page.getByRole("table")).toBeVisible();
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", behavior);
+  });
+}
