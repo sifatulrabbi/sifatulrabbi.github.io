@@ -1,4 +1,5 @@
 import { experiences, periodRange, type Experience } from "./experiences";
+import { postPath, posts, type Post } from "./posts";
 import { evrard, paul, quoteOnFile, type QuoteOnFile } from "./references";
 import { stories, type Story } from "./stories";
 
@@ -216,13 +217,20 @@ export const sideProjects: SideProject[] = [
   },
 ];
 
+export function postsUp(newestFirst: readonly Post[]) {
+  const [latest] = newestFirst;
+  return {
+    status:
+      newestFirst.length === 1
+        ? "First post is up"
+        : `${newestFirst.length} posts are up`,
+    latest: { title: latest.title, path: postPath(latest) },
+  };
+}
+
 export const fieldNotes = {
   title: "Field notes",
-  status: "First post is up",
-  latest: {
-    title: "NATS JetStream between the parts, Temporal inside them",
-    path: "/blogs/read/nats-jetstream-and-temporal",
-  },
+  ...postsUp(posts),
   lede: "More posts are on the way. Likely next topics:",
   topics: [
     "Setting up self-hosted CI in an evening",
