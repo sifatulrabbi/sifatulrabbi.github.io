@@ -1,34 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
-import DOMPurify from "dompurify";
-import TurndownService from "turndown";
+import { htmlToMarkdown } from "./markdownFromHtml";
+import { useCopy } from "./useCopy";
 
 const HTMLToMarkdown: React.FC = () => {
   const [htmlContent, setHtmlContent] = useState("");
-  const [copied, setCopied] = useState(false);
-
-  const turndownService = new TurndownService({
-    headingStyle: "atx",
-    codeBlockStyle: "fenced",
-    bulletListMarker: "-",
-    emDelimiter: "*",
-    strongDelimiter: "**",
-    linkStyle: "inlined",
-    linkReferenceStyle: "full",
-  });
-
-  const sanitizedContent = DOMPurify.sanitize(htmlContent, {
-    FORBID_TAGS: ["script", "style", "link", "meta", "title", "head"],
-    FORBID_ATTR: ["onerror", "onload", "onclick", "onsubmit"],
-  });
-
-  const markdownContent = turndownService.turndown(sanitizedContent);
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(markdownContent);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const { copied, copy } = useCopy();
+  const markdownContent = htmlToMarkdown(htmlContent);
 
   useEffect(() => {
     document.body.setAttribute("data-theme", "light");
@@ -58,7 +36,7 @@ const HTMLToMarkdown: React.FC = () => {
             {markdownContent || "Converted markdown will appear here..."}
           </div>
           <button
-            onClick={handleCopy}
+            onClick={() => copy(markdownContent)}
             className="absolute top-2 right-2 px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
           >
             {copied ? "Copied!" : "Copy"}

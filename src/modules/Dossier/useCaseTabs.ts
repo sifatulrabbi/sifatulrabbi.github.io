@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { stories, type Story } from "@/content/stories";
+import { prefersReducedMotion } from "./reducedMotion";
 
 export type CaseId = Story["id"];
 
@@ -40,6 +41,18 @@ export function useCaseTabs() {
     if (focus) tabs.current.get(id)?.focus(focus);
   }, []);
 
+  /** Opens a case from elsewhere on the page: scrolls to it and puts it in the address. */
+  const goTo = useCallback(
+    (id: CaseId) => {
+      select(id, { preventScroll: true });
+      document.querySelector("#cases .band-head")?.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+      });
+      history.replaceState(history.state, "", `#${panelId(id)}`);
+    },
+    [select],
+  );
+
   const registerTab = useCallback(
     (id: CaseId) => (el: HTMLButtonElement | null) => {
       if (el) tabs.current.set(id, el);
@@ -48,5 +61,5 @@ export function useCaseTabs() {
     [],
   );
 
-  return { active, pulls, select, registerTab };
+  return { active, pulls, select, goTo, registerTab };
 }
