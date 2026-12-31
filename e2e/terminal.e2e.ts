@@ -86,3 +86,29 @@ test("exit returns a direct visitor to the dossier", async ({ page }) => {
   await expect(page).toHaveURL("/");
   await expect(page.locator("#subject")).toBeVisible();
 });
+
+test("coming back to the terminal starts a clean session", async ({ page }) => {
+  const prompt = page.getByRole("textbox", { name: "Terminal command" });
+  await prompt.fill("cd projects");
+  await prompt.press("Enter");
+  await expect(page.getByText("Moved to Projects")).toBeVisible();
+  await page.getByRole("link", { name: "Dossier" }).click();
+  await expect(page.locator("#subject")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".shell-input .shell-path")).toHaveText("~ $");
+  await expect(page.locator(".shell-entry")).toHaveCount(0);
+});
+
+test("reload loads the page again with a clean session", async ({ page }) => {
+  const prompt = page.getByRole("textbox", { name: "Terminal command" });
+  await prompt.fill("cd projects");
+  await prompt.press("Enter");
+  await expect(page.getByText("Moved to Projects")).toBeVisible();
+  const loaded = page.waitForEvent("load");
+  await prompt.fill("reload");
+  await prompt.press("Enter");
+  await loaded;
+  await expect(page).toHaveURL("/terminal");
+  await expect(page.locator(".shell-input .shell-path")).toHaveText("~ $");
+  await expect(page.locator(".shell-entry")).toHaveCount(0);
+});
