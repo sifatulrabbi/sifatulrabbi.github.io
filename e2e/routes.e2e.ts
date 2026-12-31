@@ -57,6 +57,26 @@ test("a post opens from the homepage and from the list of posts", async ({
   await expect(heading).toBeVisible();
 });
 
+test("post text downloads with the blog, not with the homepage", async ({
+  page,
+}) => {
+  const scripts: Promise<string>[] = [];
+  page.on("response", (response) => {
+    if (response.request().resourceType() === "script") {
+      scripts.push(response.text());
+    }
+  });
+  const postText = "the failures it is tested against";
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(scripts).not.toHaveLength(0);
+  expect((await Promise.all(scripts)).join()).not.toContain(postText);
+  await page
+    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .click();
+  await expect(page.getByText(postText)).toBeVisible();
+  expect((await Promise.all(scripts)).join()).toContain(postText);
+});
+
 test("an unknown article says so", async ({ page }) => {
   await page.goto("/blogs/read/no-such-post");
   await expect(page.getByText("No article found!")).toBeVisible();
