@@ -1,0 +1,118 @@
+/* Laid out at the card's real size. Chat apps show it about a quarter as wide,
+   so no text goes below 48px. Titles start large and shrink to fit. Colours and textures come from desk.css. */
+
+body { width: 1200px; height: 630px; overflow: hidden; }
+
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+.card p, .card h1, .card figure { margin: 0; }
+
+.tab {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 14px 14px 0 0;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1;
+  white-space: nowrap;
+  background-image: var(--fiber);
+}
+
+/* A post: a sheet of paper under a gold divider. */
+
+.post .tab {
+  left: 124px;
+  top: 34px;
+  height: 100px;
+  padding: 0 38px 16px 32px;
+  background-color: var(--tab-active);
+  box-shadow: 0 -1px 0 rgba(0,0,0,.18), 6px -6px 20px rgba(0,0,0,.32);
+}
+.post .tab::before { content: ""; width: 20px; height: 20px; margin-right: 20px; border-radius: 50%; background: var(--stamp-red); }
+
+.post .under, .post .sheet { position: absolute; left: 56px; top: 116px; width: 1088px; height: 620px; }
+.post .under { background: var(--stack-1); box-shadow: 0 8px 20px rgba(0,0,0,.25); transform: rotate(1deg) translate(8px, 6px); }
+
+.post .sheet {
+  padding: 40px 56px 0 124px;
+  background-image: var(--grain), linear-gradient(90deg, transparent 76px, var(--margin-rule-soft) 76px, var(--margin-rule-soft) 80px, transparent 80px);
+}
+
+.post .title {
+  height: 352px;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 190px;
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.post .author {
+  position: absolute;
+  right: 60px;
+  top: 412px;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+/* The homepage: his file, open on the desk. */
+
+.home .tab {
+  right: 96px;
+  top: 26px;
+  height: 84px;
+  padding: 0 40px 8px;
+  background-color: var(--manila);
+  box-shadow: 5px -3px 0 var(--manila-shade);
+}
+
+.home .folder {
+  position: absolute;
+  left: 44px;
+  top: 100px;
+  width: 1112px;
+  height: 620px;
+  border-radius: 10px;
+  background-color: var(--manila);
+  background-image: var(--fiber), linear-gradient(90deg, transparent 372px, rgba(0,0,0,.16) 398px, rgba(0,0,0,.05) 402px, transparent 440px);
+  box-shadow: 0 2px 0 var(--manila-edge) inset, 18px 30px 50px rgba(0,0,0,.45), 5px 4px 0 var(--manila-shade);
+}
+
+.home .sheet {
+  position: absolute;
+  left: 462px;
+  top: 128px;
+  width: 660px;
+  height: 620px;
+  padding: 38px 0 0 48px;
+  background-color: var(--paper-warm);
+  transform: rotate(.6deg);
+}
+
+.home .title {
+  width: 590px;
+  height: 312px;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 176px;
+  line-height: .9;
+  letter-spacing: -.025em;
+}
+
+.home .role { font-size: 60px; font-weight: 600; line-height: 1.08; color: var(--stamp-red); text-wrap: balance; }
+
+.home .polaroid {
+  position: absolute;
+  left: 76px;
+  top: 142px;
+  width: 356px;
+  padding: 20px 20px 76px;
+  background: var(--photo);
+  transform: rotate(-4deg);
+  box-shadow: 0 3px 5px rgba(0,0,0,.2), 0 20px 38px rgba(0,0,0,.3);
+}
+.home .polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(.82) contrast(1.04); }

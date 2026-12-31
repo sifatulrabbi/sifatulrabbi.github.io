@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "test": "bunx jest",
     "e2e": "playwright test",
+    "share-cards": "bun scripts/share-cards.tsx",
     "format-code": "prettier --write ./*"
   },
   "dependencies": {
