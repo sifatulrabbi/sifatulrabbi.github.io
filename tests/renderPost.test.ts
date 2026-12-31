@@ -92,4 +92,42 @@ describe("quotation marks", () => {
     const { html } = renderPost('Run `say "it\'s"`.\n\n```\nid="a\'b"\n```');
     expect(html).not.toMatch(/[“”’]/);
   });
+
+  const text = (markdown: string) =>
+    renderPost(markdown)
+      .html.replace(/<[^>]*>/g, "")
+      .trim();
+
+  test.each([
+    ['Say "**bold**" now.', "Say “bold” now."],
+    ['Say "`code`" now.', "Say “code” now."],
+    ['"[Link](/x)" and **"bold"**.', "“Link” and “bold”."],
+    [`He said "she said 'no'".`, "He said “she said ‘no’”."],
+    [`"'No' is fine"`, "“‘No’ is fine”"],
+    [
+      "The '90s, rock 'n' roll, the dogs' bowl",
+      "The ’90s, rock ’n’ roll, the dogs’ bowl",
+    ],
+    ['A pause—"like this"—and on', "A pause—“like this”—and on"],
+    ['"One"\n\n"Two"', "“One”\n“Two”"],
+    ['A 5" disk', "A 5” disk"],
+  ])("face the right way in %s", (markdown, expected) => {
+    expect(text(markdown)).toBe(expected);
+  });
+
+  test.each([
+    `<kbd>"</kbd> <code>a = "it's"</code>`,
+    `<pre>\na = <b>"it's"</b>\n</pre>`,
+    `<span title='a "b" > c' data-x="it's">x</span>`,
+    `<!-- "it's" -->`,
+  ])("leave raw HTML as typed: %s", (markdown) => {
+    expect(renderPost(markdown).html).toContain(markdown);
+  });
+
+  test("leave addresses as typed", () => {
+    const { html } = renderPost(
+      `https://x.com/it's [a](/it's "it's") ![it's](/it's.png)`,
+    );
+    expect(html).not.toMatch(/[“”‘’]/);
+  });
 });
