@@ -12,7 +12,7 @@ Follow-up choices made the same day:
 
 - Palette: **Blueprint** ships. The palette picker was a comparison tool and does not ship.
 - The terminal experience stays, on its own page at `/terminal`. The dossier takes `/`.
-- `/blogs` and `/live-apps` stay as they are.
+- `/blogs` and `/live-apps` stay as they are. (Replaced for `/blogs` by [0002](0002-the-blog-joins-the-dossier.md).)
 - The rebuild moves to the latest React and the latest Vite.
 
 ## Consequences
