@@ -38,6 +38,10 @@ describe("heading addresses", () => {
     ]);
   });
 
+  test("do not repeat the id of the app's own container", () => {
+    expect(ids("## Root")).toEqual(["root-2"]);
+  });
+
   test("exist for a heading with no letters in it", () => {
     expect(ids("## ???\n\n## !!!")).toEqual(["section", "section-2"]);
   });

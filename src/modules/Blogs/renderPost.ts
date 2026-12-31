@@ -78,7 +78,9 @@ class PostRenderer extends Renderer {
   private unusedId(text: string): string {
     const base = slug(text);
     let id = base;
-    for (let n = 2; this.headings.some((h) => h.id === id); n++) {
+    // "root" is the id of the app's own container in index.html.
+    const taken = new Set(["root", ...this.headings.map((h) => h.id)]);
+    for (let n = 2; taken.has(id); n++) {
       id = `${base}-${n}`;
     }
     return id;
