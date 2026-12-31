@@ -26,7 +26,6 @@ export class Entry implements FileEntry {
 
     let selectedChildName: string | undefined = undefined;
     for (const c of this.children.keys()) {
-      console.log(c);
       if (c.includes(p)) {
         selectedChildName = c;
         break;
