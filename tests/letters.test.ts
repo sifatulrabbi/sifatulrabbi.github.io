@@ -1,5 +1,9 @@
 import { evrard, paul, references } from "../src/content/references";
-import { letterFromHash, letterHash } from "../src/modules/Dossier/letters";
+import {
+  addressWithoutLetter,
+  letterFromHash,
+  letterHash,
+} from "../src/modules/Dossier/letters";
 
 describe("letter hashes", () => {
   test("each letter is addressed by its author's first name", () => {
@@ -23,4 +27,16 @@ describe("letter hashes", () => {
       expect(letterFromHash(hash)).toBeUndefined();
     },
   );
+});
+
+describe("addressWithoutLetter", () => {
+  test.each([
+    ["/", "", "#letter-paul", "/"],
+    ["/", "?from=mail", "#letter-evrard", "/?from=mail"],
+    ["/", "", "#case-c", "/#case-c"],
+    ["/", "?from=mail", "#letter-nobody", "/?from=mail#letter-nobody"],
+    ["/", "", "", "/"],
+  ])("%s%s%s goes back to %s", (pathname, search, hash, address) => {
+    expect(addressWithoutLetter({ pathname, search, hash })).toBe(address);
+  });
 });
