@@ -350,6 +350,32 @@ test.describe("dialog behaviour", () => {
     await expect(opener).toBeFocused();
   });
 
+  test("the Close button returns focus to the opener", async ({ page }) => {
+    await page.goto("/");
+    const opener = page.locator(".ref-slip");
+    await opener.click();
+    await settled(page);
+    await dialog(page).getByRole("button", { name: "Close" }).click();
+    await expectClosed(page);
+    await expect(opener).toBeFocused();
+  });
+
+  test("a second letter opens at its top, with its own text", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.goto("/");
+    await chip(page, "evrard").click();
+    await settled(page);
+    const scroll = dialog(page).locator(".letter-scroll");
+    await scroll.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    await page.keyboard.press("Escape");
+    await expectClosed(page);
+    await chip(page, "paul").click();
+    await expectLetter(page, "paul");
+    expect(await scroll.evaluate((el) => el.scrollTop)).toBe(0);
+  });
+
   test("page scroll is locked while open and released after", async ({
     page,
   }) => {
@@ -403,6 +429,18 @@ test.describe("deep links", () => {
     await page.keyboard.press("Escape");
     await expectClosed(page);
     await expect(page).toHaveURL(/#case-c$/);
+  });
+
+  test("closing keeps the query and adds nothing to the history", async ({
+    page,
+  }) => {
+    await page.goto("/?from=mail#letter-paul");
+    await expectLetter(page, "paul");
+    const entries = await page.evaluate(() => history.length);
+    await page.keyboard.press("Escape");
+    await expectClosed(page);
+    await expect(page).toHaveURL(/\/\?from=mail$/);
+    expect(await page.evaluate(() => history.length)).toBe(entries);
   });
 
   test("typing a letter hash opens it", async ({ page }) => {

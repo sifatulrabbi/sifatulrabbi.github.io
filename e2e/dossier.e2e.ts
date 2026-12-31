@@ -147,6 +147,8 @@ test("a record entry opens its case", async ({ page }) => {
   await page.getByRole("link", { name: "Read case D" }).click();
   await expectOpenCase(page, "d");
   await expect(page).toHaveURL(/#case-d$/);
+  await expect(tab(page, "d")).toBeFocused();
+  await expect(page.locator("#cases .band-head")).toBeInViewport();
 });
 
 test("loads without console errors", async ({ page }) => {

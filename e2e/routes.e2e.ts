@@ -155,3 +155,19 @@ test("the Markdown converter works on direct entry", async ({ page }) => {
   await page.getByRole("textbox").fill("<strong>Preview</strong>");
   await expect(page.getByText("**Preview**", { exact: true })).toBeVisible();
 });
+
+test("the Markdown converter copies its result and says so for a moment", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/live-apps/html-to-markdown");
+  await page.getByRole("textbox").fill("<h2>Title</h2><ul><li>One</li></ul>");
+  const copy = page.getByRole("button");
+  await copy.click();
+  await expect(copy).toHaveText("Copied!");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "## Title\n\n-   One",
+  );
+  await expect(copy).toHaveText("Copy");
+});
