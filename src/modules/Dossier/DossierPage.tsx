@@ -1,6 +1,7 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { dividers, sections, type SectionId } from "@/content/dossier";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useDesk } from "@/modules/Desk/useDesk";
 import "./dossier.css";
 import type { SectionProps } from "./parts";
 import About from "./sections/About";
@@ -36,14 +37,6 @@ const rendered: Record<
   contact: Contact,
 };
 
-function useDossierDocument() {
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("dossier");
-    return () => root.classList.remove("dossier");
-  }, []);
-}
-
 function useHashOnArrival() {
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -57,7 +50,7 @@ const DossierPage: React.FC = () => {
   const strip = useRef<HTMLElement>(null);
   const tabs = useCaseTabs();
 
-  useDossierDocument();
+  useDesk("dossier");
   usePageMeta(pageMeta);
   useRevealOnScroll(main);
   useHashOnArrival();
