@@ -1,20 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { FiArrowUpLeft, FiClock, FiTerminal } from "react-icons/fi";
 import TerminalBody from "./components/TerminalBodyNew";
+import { useDhakaClock } from "./hooks/useDhakaClock";
+import { useFitViewport } from "./hooks/useFitViewport";
 import "./terminal.css";
 
-const dhakaTime = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Dhaka",
-  timeStyle: "medium",
-});
-
 function DhakaClock() {
-  const [time, setTime] = useState(() => dhakaTime.format());
-  useEffect(() => {
-    const interval = setInterval(() => setTime(dhakaTime.format()), 1000);
-    return () => clearInterval(interval);
-  }, []);
+  const time = useDhakaClock();
 
   return (
     <span className="shell-clock">
@@ -25,27 +17,7 @@ function DhakaClock() {
 }
 
 export default function TerminalModePage() {
-  const terminal = useRef<HTMLElement>(null);
-
-  useLayoutEffect(() => {
-    const viewport = window.visualViewport;
-    const el = terminal.current;
-    if (!viewport || !el) return;
-
-    const fitViewport = () => {
-      if (viewport.scale !== 1) return;
-      el.style.height = `${viewport.height}px`;
-      el.style.top = `${viewport.offsetTop}px`;
-    };
-
-    fitViewport();
-    viewport.addEventListener("resize", fitViewport);
-    viewport.addEventListener("scroll", fitViewport);
-    return () => {
-      viewport.removeEventListener("resize", fitViewport);
-      viewport.removeEventListener("scroll", fitViewport);
-    };
-  }, []);
+  const terminal = useFitViewport<HTMLElement>();
 
   return (
     <main className="terminal" ref={terminal}>

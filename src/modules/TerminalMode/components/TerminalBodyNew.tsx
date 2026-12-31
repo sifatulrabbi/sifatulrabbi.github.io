@@ -1,10 +1,12 @@
-import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef } from "react";
 import { FiCornerDownLeft } from "react-icons/fi";
 import DOMPurify from "dompurify";
 import { aboutMe, profile } from "@/content/profile";
 import type { TerminalHistory } from "@/types";
 import { useTerminalMode } from "../context/terminalModeContext";
 import { ASCII_ART, AVAILABLE_COMMANDS } from "../data/aboutMe";
+import { useCommandRecall } from "../hooks/useCommandRecall";
+import { useFollowLog } from "../hooks/useFollowLog";
 
 function Prompt({ pwd }: { pwd: string }) {
   return (
@@ -51,43 +53,12 @@ const Result = memo(function Result({ entry }: { entry: TerminalHistory }) {
 export default function TerminalBody() {
   const { runCommand, history, currentDir } = useTerminalMode();
   const input = useRef<HTMLInputElement>(null);
-  const log = useRef<HTMLDivElement>(null);
-  const [draft, setDraft] = useState("");
-  const [recall, setRecall] = useState(0);
-  const command = history[history.length - recall]?.cmd ?? draft;
+  const log = useFollowLog(history);
+  const prompt = useCommandRecall(history);
 
   useEffect(() => {
     if (window.matchMedia("(pointer: fine)").matches) input.current?.focus();
   }, []);
-
-  useLayoutEffect(() => {
-    const pane = log.current;
-    if (!pane) return;
-    const latest = pane.lastElementChild;
-    if (!(latest instanceof HTMLElement)) return;
-    pane.scrollTop = latest.offsetTop;
-    if (!history.length) return;
-
-    let previousHeight = pane.clientHeight;
-    const observer = new ResizeObserver(() => {
-      const wasAtBottom =
-        pane.scrollTop + previousHeight >= pane.scrollHeight - 1;
-      if (wasAtBottom) pane.scrollTop = latest.offsetTop;
-      previousHeight = pane.clientHeight;
-    });
-    observer.observe(pane);
-    return () => observer.disconnect();
-  }, [history]);
-
-  function run(text: string, fromPrompt = false) {
-    if (!text.trim()) return;
-    if (fromPrompt) {
-      setDraft("");
-      input.current?.focus();
-    }
-    setRecall(0);
-    runCommand(text.trim());
-  }
 
   return (
     <>
@@ -107,7 +78,10 @@ export default function TerminalBody() {
         className="shell-input"
         onSubmit={(event) => {
           event.preventDefault();
-          run(command, true);
+          if (!prompt.command.trim()) return;
+          prompt.edit("");
+          input.current?.focus();
+          runCommand(prompt.command.trim());
         }}
       >
         <Prompt pwd={currentDir.pwd} />
@@ -115,17 +89,14 @@ export default function TerminalBody() {
           ref={input}
           id="terminal-command-input"
           aria-label="Terminal command"
-          value={command}
-          onChange={(event) => {
-            setRecall(0);
-            setDraft(event.currentTarget.value);
-          }}
+          value={prompt.command}
+          onChange={(event) => prompt.edit(event.currentTarget.value)}
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing) return;
             if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
             event.preventDefault();
-            const step = event.key === "ArrowUp" ? 1 : -1;
-            setRecall(Math.max(0, Math.min(history.length, recall + step)));
+            if (event.key === "ArrowUp") prompt.older();
+            else prompt.newer();
           }}
           maxLength={200}
           autoComplete="off"
@@ -147,7 +118,10 @@ export default function TerminalBody() {
             key={id}
             type="button"
             title={`${description} ($ ${command})`}
-            onClick={() => run(command)}
+            onClick={() => {
+              prompt.backToDraft();
+              runCommand(command);
+            }}
           >
             {icon}
             {label}
