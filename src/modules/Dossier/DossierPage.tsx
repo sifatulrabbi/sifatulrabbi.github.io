@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { dividers, sections, type SectionId } from "@/content/dossier";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStartAtTop } from "@/hooks/useStartAtTop";
@@ -38,12 +38,14 @@ const rendered: Record<
   contact: Contact,
 };
 
+/** Goes to the section in the address. Kept as state, so it scrolls only after `useCaseTabs` has opened the case. */
 function useHashOnArrival() {
+  const [id, setId] = useState("");
+  useLayoutEffect(() => setId(window.location.hash.slice(1)), []);
   useEffect(() => {
-    const id = window.location.hash.slice(1);
     if (id)
       document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-  }, []);
+  }, [id]);
 }
 
 const DossierPage: React.FC = () => {
