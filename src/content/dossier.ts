@@ -239,6 +239,12 @@ export const fieldNotes = {
     "Lessons on agent memory, evals, and making document editing reliable",
   ],
   note: "More are coming.",
+  contact: "Questions, or something I got wrong? Write to me.",
+  notOnFile: {
+    title: "Not on file",
+    text: "No field note is filed at this address. Check it for a typo, or pick one from the list.",
+    back: "See all field notes",
+  },
 };
 
 export const routingSlip = {

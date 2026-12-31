@@ -71,7 +71,7 @@ test("the list opens at the top, coming from far down a post", async ({
   await expect(page.getByRole("table")).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 3000));
   await page
-    .getByRole("link", { name: "All blogs" })
+    .getByRole("link", { name: "Field notes" })
     .evaluate((link: HTMLAnchorElement) => link.click());
   await expect(sheets(page).first()).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -106,17 +106,19 @@ test("focusing a post keeps its title clear of the sticky tabs", async ({
   expect(title.y).toBeGreaterThanOrEqual(tabs.y + tabs.height);
 });
 
-test("a direct visit is on the desk before any script runs", async ({
-  page,
-}) => {
-  await page.route("**/*.js", (route) => route.abort());
-  await page.goto("/blogs");
-  await expect(page.locator("#root")).toBeEmpty();
-  await expect(page.locator("body")).toHaveCSS(
-    "background-color",
-    "rgb(18, 59, 58)",
-  );
-});
+for (const path of ["/blogs", postPath(posts[0])]) {
+  test(`a direct visit to ${path} is on the desk before any script runs`, async ({
+    page,
+  }) => {
+    await page.route("**/*.js", (route) => route.abort());
+    await page.goto(path);
+    await expect(page.locator("#root")).toBeEmpty();
+    await expect(page.locator("body")).toHaveCSS(
+      "background-color",
+      "rgb(18, 59, 58)",
+    );
+  });
+}
 
 test("the list does not scroll sideways", async ({ page }) => {
   await page.goto("/blogs");

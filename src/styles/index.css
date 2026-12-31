@@ -41,26 +41,11 @@ h6 {
   @apply font-display;
 }
 
-.truncate {
-  width: 100%;
-  max-width: 100% !important;
-  max-height: 100%;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .display-content {
   @apply prose max-w-full prose-slate;
 
   &.display-content-large {
     @apply prose-lg;
-  }
-
-  &.display-content-dark {
-    @apply prose-invert prose-p:text-slate-200 prose-ul:text-slate-200 prose-strong:text-slate-200 prose-pre:bg-slate-900 prose-h2:text-slate-200;
   }
 }
 

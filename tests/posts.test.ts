@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   newestFirst,
+  postNeighbours,
   posts,
   readingMinutes,
   type Post,
@@ -30,6 +31,26 @@ describe("newestFirst", () => {
       "middle",
       "oldest",
     ]);
+  });
+});
+
+describe("postNeighbours", () => {
+  const newest = samplePost("newest", "2027-02-01");
+  const middle = samplePost("middle", "2026-12-30");
+  const oldest = samplePost("oldest", "2025-01-31");
+  const listed = [newest, middle, oldest];
+
+  test("previous is the post written before, next the one written after", () => {
+    expect(postNeighbours(listed, middle)).toEqual({
+      previous: oldest,
+      next: newest,
+    });
+  });
+
+  test("the first and last posts have one neighbour, an only post has none", () => {
+    expect(postNeighbours(listed, oldest)).toEqual({ next: middle });
+    expect(postNeighbours(listed, newest)).toEqual({ previous: middle });
+    expect(postNeighbours([middle], middle)).toEqual({});
   });
 });
 

@@ -78,12 +78,12 @@
   text-wrap: pretty;
 }
 
-.field-notes .post-foot {
+.field-notes .post-foot { margin-top: 22px; }
+.field-notes .post-facts {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 20px;
-  margin-top: 22px;
   font-size: 14.5px;
   color: var(--ink-soft);
 }

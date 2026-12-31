@@ -22,4 +22,4 @@ The blog is another part of the same case file. `/blogs` uses the homepage's des
 
 - `/live-apps` and `/terminal` keep their own looks, as ADR 0001 says.
 - A change to `src/modules/Desk/` changes the homepage and the blog, so check both.
-- The post page keeps the old theme until it is rebuilt on the same layout. The old layout, sidebar and theme code go with it.
+- The post page is rebuilt on the same layout. The old layout, sidebar and theme code are gone.

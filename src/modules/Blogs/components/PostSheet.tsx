@@ -4,6 +4,7 @@ import { postBody } from "@/content/postBodies";
 import { postPath, type Post } from "@/content/posts";
 import { typographic } from "@/modules/Dossier/text";
 import { postLabels } from "../postLabels";
+import PostFacts from "./PostFacts";
 
 const PostSheet: React.FC<{ post: Post }> = ({ post }) => {
   const { published, readingTime } = postLabels(post, postBody(post));
@@ -19,12 +20,7 @@ const PostSheet: React.FC<{ post: Post }> = ({ post }) => {
       </h2>
       <p className="post-summary">{typographic(post.summary)}</p>
       <footer className="post-foot">
-        <span>{readingTime}</span>
-        <ul className="post-tags" aria-label="Tags">
-          {post.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        <PostFacts readingTime={readingTime} tags={post.tags} />
       </footer>
     </article>
   );
