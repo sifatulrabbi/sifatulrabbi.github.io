@@ -1,12 +1,10 @@
 import React from "react";
 import { Outlet } from "react-router";
+import { useRouteTheme } from "./hooks/useRouteTheme";
 
 const App: React.FC = () => {
-  return (
-    <>
-      <Outlet />
-    </>
-  );
+  useRouteTheme();
+  return <Outlet />;
 };
 
 export default App;

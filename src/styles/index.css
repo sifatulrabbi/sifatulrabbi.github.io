@@ -22,14 +22,15 @@ body {
   font-size: 16px;
   line-height: 1.6;
   @apply max-w-full overflow-x-hidden;
+}
 
-  &[data-theme="light"] {
-    @apply font-body bg-slate-100 text-slate-700 max-w-full overflow-x-hidden;
-  }
+html.light body {
+  @apply font-body bg-slate-100 text-slate-700;
+}
 
-  &[data-theme="dark"] {
-    @apply font-body bg-gray-950 text-slate-400;
-  }
+html.dark body {
+  overflow: auto;
+  @apply font-body bg-gray-950 text-slate-400;
 }
 
 h1,

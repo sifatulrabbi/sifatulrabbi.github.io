@@ -185,6 +185,33 @@ test("loads terminal JavaScript on navigation from the dossier", async ({
   expect(scripts.size).toBeGreaterThan(initialScripts);
 });
 
+test("the terminal link takes a click while the envelope rises over it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const link = page.getByRole("link", { name: /open the terminal/i });
+  const envelope = page.locator(".envelope");
+  await link.scrollIntoViewIfNeeded();
+  await expect(envelope).toHaveClass(/is-in/);
+  await envelope.evaluate(async (el) => {
+    await Promise.all(document.getAnimations().map((a) => a.finished));
+    el.classList.remove("is-in");
+    void el.offsetTop;
+    el.classList.add("is-in");
+    for (const animation of el.getAnimations()) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+  });
+  await link.scrollIntoViewIfNeeded(); // The page may have grown since.
+  const box = (await link.boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  const over = (await envelope.boundingBox())!;
+  expect(over.y + over.height).toBeGreaterThan(y);
+  await page.mouse.click(x, y);
+  await expect(page).toHaveURL(/\/terminal$/);
+});
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 

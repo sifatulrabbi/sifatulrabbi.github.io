@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { stories, type Story } from "@/content/stories";
 import { prefersReducedMotion } from "./reducedMotion";
 
@@ -29,11 +29,12 @@ export function caseStep(from: CaseId, key: string): CaseId | undefined {
 export type CaseTabs = ReturnType<typeof useCaseTabs>;
 
 export function useCaseTabs() {
-  const [active, setActive] = useState<CaseId>(() =>
-    caseFromHash(window.location.hash),
-  );
+  const [active, setActive] = useState<CaseId>(stories[0].id);
   const [pulls, setPulls] = useState(0);
   const tabs = useRef(new Map<CaseId, HTMLButtonElement>());
+
+  // Rendering does not read the address, so the page can also be built ahead.
+  useLayoutEffect(() => setActive(caseFromHash(window.location.hash)), []);
 
   const select = useCallback((id: CaseId, focus?: FocusOptions) => {
     setActive(id);

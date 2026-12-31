@@ -12,7 +12,7 @@ module.exports = {
     rules: {
         "react-refresh/only-export-components": [
             "warn",
-            { allowConstantExport: true },
+            { allowConstantExport: true, allowExportNames: ["handle"] },
         ],
         "@typescript-eslint/no-explicit-any": ["off"],
     },
