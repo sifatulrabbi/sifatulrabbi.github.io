@@ -7,5 +7,10 @@ const files = import.meta.glob<string>("./posts/*.md", {
 });
 
 export function postBody(post: Post): string {
-  return files[`./posts/${post.id}.md`];
+  const path = `./posts/${post.id}.md`;
+  const body = files[path];
+  if (body === undefined) {
+    throw new Error(`Post "${post.id}" has no Markdown file at ${path}`);
+  }
+  return body;
 }
