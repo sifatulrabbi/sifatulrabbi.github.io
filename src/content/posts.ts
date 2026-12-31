@@ -15,6 +15,14 @@ export function postPath(post: Post): string {
   return `/blogs/read/${post.id}`;
 }
 
+export function postNeighbours(
+  newestFirst: readonly Post[],
+  post: Post,
+): { previous?: Post; next?: Post } {
+  const at = newestFirst.findIndex((p) => p.id === post.id);
+  return { previous: newestFirst[at + 1], next: newestFirst[at - 1] };
+}
+
 const wordsPerMinute = 200;
 
 export function readingMinutes(markdown: string): number {

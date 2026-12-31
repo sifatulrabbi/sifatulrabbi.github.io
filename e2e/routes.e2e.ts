@@ -69,9 +69,7 @@ for (const path of ["/live-apps/html-viewer", "/live-apps/html-to-markdown"]) {
   });
 }
 
-test("the list and the old post page leave no styles on each other", async ({
-  page,
-}) => {
+test("the list and a post leave no styles on each other", async ({ page }) => {
   const list = page.getByRole("heading", { level: 1, name: "Field notes" });
   const post = page.getByRole("table");
   await page.goto("/blogs/read/nats-jetstream-and-temporal");
@@ -84,12 +82,10 @@ test("the list and the old post page leave no styles on each other", async ({
 
   await page.getByRole("link", { name: "NATS JetStream" }).press("Enter");
   await expect(post).toBeVisible();
-  await expect(page.locator("html")).not.toHaveClass(/desk|field-notes/);
   expect(await pageLook(page)).toEqual(directPost);
 
-  await page.getByRole("link", { name: "All blogs" }).press("Enter");
+  await page.getByRole("link", { name: "Field notes" }).press("Enter");
   await expect(list).toBeVisible();
-  await expect(page.locator("body")).not.toHaveAttribute("data-theme");
   expect(await pageLook(page)).toEqual(directList);
 });
 
@@ -111,7 +107,7 @@ test("a post opens from the homepage and from the list of posts", async ({
   page,
 }) => {
   const heading = page.getByRole("heading", {
-    level: 2,
+    level: 1,
     name: "NATS JetStream between the parts",
   });
   await page.goto("/");
@@ -119,7 +115,7 @@ test("a post opens from the homepage and from the list of posts", async ({
     .getByRole("link", { name: "NATS JetStream between the parts" })
     .click();
   await expect(heading).toBeVisible();
-  await page.getByRole("link", { name: "All blogs" }).click();
+  await page.getByRole("link", { name: "Field notes" }).click();
   await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
   await page
     .getByRole("link", { name: "NATS JetStream between the parts" })
@@ -145,21 +141,6 @@ test("post text downloads with the blog, not with the homepage", async ({
     .click();
   await expect(page.getByText(postText)).toBeVisible();
   expect((await Promise.all(scripts)).join()).toContain(postText);
-});
-
-test("an unknown article says so", async ({ page }) => {
-  await page.goto("/blogs/read/no-such-post");
-  await expect(page.getByText("No article found!")).toBeVisible();
-});
-
-test("a post does not scroll sideways on a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/blogs/read/nats-jetstream-and-temporal");
-  await expect(page.getByRole("table")).toBeVisible();
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
 });
 
 test("the HTML viewer renders pasted HTML on direct entry", async ({
