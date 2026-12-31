@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { FiArrowUpLeft, FiClock, FiTerminal } from "react-icons/fi";
+import { ArrowUpLeft, Clock, Terminal } from "lucide-react";
 import TerminalBody from "./components/TerminalBodyNew";
 import { useDhakaClock } from "./hooks/useDhakaClock";
 import { useFitViewport } from "./hooks/useFitViewport";
@@ -11,7 +11,7 @@ function DhakaClock() {
 
   return (
     <span className="shell-clock">
-      <FiClock aria-hidden="true" />
+      <Clock size="1em" aria-hidden="true" />
       Dhaka <time>{time}</time>
     </span>
   );
@@ -29,12 +29,12 @@ export default function TerminalModePage({ session }: Props) {
       <div className="shell">
         <header className="shell-bar">
           <span className="shell-host">
-            <FiTerminal aria-hidden="true" />
+            <Terminal size="1em" aria-hidden="true" />
             sifatul@dhaka
           </span>
           <DhakaClock />
           <Link to="/">
-            <FiArrowUpLeft aria-hidden="true" />
+            <ArrowUpLeft size="1em" aria-hidden="true" />
             Dossier
           </Link>
         </header>

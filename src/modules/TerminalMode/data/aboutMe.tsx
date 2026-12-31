@@ -1,11 +1,11 @@
 import {
-  FiFolder,
-  FiFileText,
-  FiMail,
-  FiCode,
-  FiHelpCircle,
-  FiTrash2,
-} from "react-icons/fi";
+  CircleQuestionMark,
+  Code,
+  FileText,
+  Folder,
+  Mail,
+  Trash2,
+} from "lucide-react";
 
 export const ASCII_ART = `
 ███████╗ ██╗ ███████╗ █████╗ ████████╗██╗   ██╗ ██╗
@@ -36,42 +36,42 @@ export const AVAILABLE_COMMANDS: CommandButtonInfo[] = [
     id: "experiences",
     command: "print experiences",
     label: "Experiences",
-    icon: <FiFolder />,
+    icon: <Folder size="1em" />,
     description: "View my work experience",
   },
   {
     id: "projects",
     command: "print projects",
     label: "Projects",
-    icon: <FiCode />,
+    icon: <Code size="1em" />,
     description: "Browse my projects",
   },
   {
     id: "skills",
     command: "print skills",
     label: "Skills",
-    icon: <FiFileText />,
+    icon: <FileText size="1em" />,
     description: "See my technical skills",
   },
   {
     id: "contact",
     command: "print contact",
     label: "Contact",
-    icon: <FiMail />,
+    icon: <Mail size="1em" />,
     description: "Get in touch",
   },
   {
     id: "help",
     command: "help",
     label: "Help",
-    icon: <FiHelpCircle />,
+    icon: <CircleQuestionMark size="1em" />,
     description: "Show all commands",
   },
   {
     id: "clear",
     command: "clear",
     label: "Clear",
-    icon: <FiTrash2 />,
+    icon: <Trash2 size="1em" />,
     description: "Clear the terminal",
   },
 ];

@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef } from "react";
-import { FiCornerDownLeft } from "react-icons/fi";
 import DOMPurify from "dompurify";
+import { CornerDownLeft } from "lucide-react";
 import { useStore } from "zustand";
 import { aboutMe, profile } from "@/content/profile";
 import type { TerminalHistory } from "@/types";
@@ -114,7 +114,7 @@ export default function TerminalBody({ session }: Props) {
           }
         />
         <button type="submit" aria-label="Run command">
-          <FiCornerDownLeft aria-hidden="true" />
+          <CornerDownLeft size="1em" aria-hidden="true" />
         </button>
       </form>
       <nav className="shell-shortcuts" aria-label="Quick commands">
