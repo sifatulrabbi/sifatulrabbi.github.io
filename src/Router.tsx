@@ -19,12 +19,17 @@ const router = createBrowserRouter([
       },
       {
         path: "/blogs",
-        lazy: lazyRoute(() => import("@/layouts/BlogsLayout")),
+        lazy: lazyRoute(() => import("@/layouts/FieldNotesLayout")),
         children: [
           {
             path: "",
             lazy: lazyRoute(() => import("@/modules/Blogs/BrowseBlogsPage")),
           },
+        ],
+      },
+      {
+        lazy: lazyRoute(() => import("@/layouts/BlogsLayout")),
+        children: [
           {
             path: "/blogs/read/:articleid",
             lazy: lazyRoute(() => import("@/modules/Blogs/ReadBlogsPage")),

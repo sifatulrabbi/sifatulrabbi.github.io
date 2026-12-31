@@ -34,6 +34,12 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..800;1,8..60,400..600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // The blog loads as its own chunk. Without this, a direct visit shows a
+      // white page until it arrives. useDesk() takes over from there.
+      if (/^\/blogs\/?$/.test(location.pathname))
+        document.documentElement.classList.add("desk");
+    </script>
   </head>
   <body>
     <noscript>

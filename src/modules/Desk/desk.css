@@ -200,6 +200,42 @@ html.desk body {
   color: var(--on-desk);
 }
 
+.desk .band-head { display: flex; align-items: center; gap: 28px; margin-bottom: 56px; }
+
+.desk .dividers {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 50;
+}
+
+.desk .divider {
+  display: block;
+  writing-mode: vertical-rl;
+  text-decoration: none;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .02em;
+  padding: 16px 10px 16px 12px;
+  width: 44px;
+  border-radius: 8px 0 0 8px;
+  color: var(--ink);
+  background-color: var(--manila-edge);
+  box-shadow: -2px 2px 0 rgba(0,0,0,.18), -6px 8px 16px rgba(0,0,0,.2);
+  transform: translateX(6px);
+  transition: transform .2s ease;
+  background-image: var(--fiber);
+}
+
+.desk .divider:hover, .desk .divider.is-active { transform: translateX(0); }
+.desk .divider.is-active { background-color: var(--tab-active); box-shadow: -2px 2px 0 rgba(0,0,0,.18), -10px 10px 22px rgba(0,0,0,.32); }
+.desk .divider.is-active::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--stamp-red); margin-bottom: 8px; }
+
 .desk .btn-big { font-size: 18px; padding: 14px 22px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,6 +248,42 @@ html.desk body {
 
 @media (max-width: 1023px) {
   .desk .btn-ink, .desk .btn-plain { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .desk .dividers {
+    position: sticky;
+    top: 0;
+    right: auto;
+    transform: none;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 8px 16px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: var(--desk-deep);
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  }
+
+  .desk .dividers::-webkit-scrollbar { display: none; }
+
+  .desk .divider {
+    writing-mode: horizontal-tb;
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+    padding: 12px 14px 10px;
+    margin-top: 6px;
+    white-space: nowrap;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -1px 0 rgba(0,0,0,.18), 2px -3px 8px rgba(0,0,0,.18);
+    transform: none;
+    transition: margin-top .2s ease, padding .2s ease;
+  }
+
+  .desk .divider:hover, .desk .divider.is-active { transform: none; margin-top: 0; padding-bottom: 16px; }
+  .desk .divider.is-active { box-shadow: 0 -1px 0 rgba(0,0,0,.18), 3px -4px 12px rgba(0,0,0,.32); }
+  .desk .divider.is-active::before { margin: 0 7px 0 0; vertical-align: 1px; }
 }
 
 @media (max-width: 767px) {
@@ -220,4 +292,11 @@ html.desk body {
   .desk .dymo { font-size: 15px; }
   .desk .desk-title { font-size: clamp(28px, 8vw, 40px); }
   .desk .btn-big { display: flex; justify-content: center; text-align: center; font-size: 17px; }
+  .desk .band-head { flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+  .desk .dividers { padding: 6px 12px 0; gap: 3px; }
+  .desk .divider { padding: 12px 12px 10px; }
+}
+
+@media (max-width: 399px) {
+  .desk .divider { padding: 12px 10px 10px; font-size: 13.5px; }
 }
