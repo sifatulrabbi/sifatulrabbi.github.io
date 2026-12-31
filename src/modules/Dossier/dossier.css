@@ -597,7 +597,8 @@ html.dossier { scroll-behavior: smooth; }
 
 .dossier .stamp-remote { right: 70px; top: 470px; font-size: 30px; padding: 18px 22px; border-radius: 50%; transform: rotate(12deg); color: var(--stamp-red-deep); opacity: .85; }
 
-.dossier .terminal-door { margin: 34px 0 0 40px; font-size: 14px; }
+/* Positioned to stay above the envelope, which rises over it. The link's own opacity lifts it too, but not on hover. */
+.dossier .terminal-door { position: relative; margin: 34px 0 0 40px; font-size: 14px; }
 .dossier .terminal-door a { color: var(--on-desk); opacity: .72; text-decoration: underline; text-underline-offset: 4px; }
 .dossier .terminal-door a:hover { opacity: 1; }
 
