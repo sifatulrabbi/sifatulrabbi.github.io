@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("/terminal loads and help prints the command list", async ({ page }) => {
   await page.goto("/terminal");
@@ -10,14 +10,64 @@ test("/terminal loads and help prints the command list", async ({ page }) => {
   await expect(helpLines).toHaveCount(before + 1);
 });
 
-test("the terminal keeps its own styles", async ({ page }) => {
+const pageLook = (page: Page) =>
+  page.evaluate(() =>
+    [document.documentElement, ...document.querySelectorAll("body, body *")]
+      .filter((el) => !el.closest("svg, script, .shell-clock"))
+      .map((el) => {
+        const css = getComputedStyle(el);
+        return [
+          el.tagName,
+          css.color,
+          css.background,
+          css.font,
+          css.margin,
+          css.padding,
+          css.border,
+          css.scrollBehavior,
+        ].join(" | ");
+      }),
+  );
+
+test("the terminal keeps its own styles after the homepage", async ({
+  page,
+}) => {
+  const input = page.locator("#terminal-command-input");
   await page.goto("/terminal");
-  await expect(page.locator("html")).not.toHaveClass(/dossier/);
+  await expect(input).toBeVisible();
+  await expect(page.locator("html")).not.toHaveClass(/desk|dossier/);
   await expect(page.locator("body")).toHaveCSS(
     "background-color",
     "rgb(3, 7, 18)",
   );
+  const direct = await pageLook(page);
+
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/desk/);
+  await page.getByRole("link", { name: /open the terminal/i }).press("Enter");
+  await expect(input).toBeVisible();
+  await expect(page.locator("html")).not.toHaveClass(/desk|dossier/);
+  expect(await pageLook(page)).toEqual(direct);
 });
+
+for (const path of ["/live-apps/html-viewer", "/live-apps/html-to-markdown"]) {
+  test(`${path} keeps its own styles after the homepage`, async ({ page }) => {
+    const input = page.getByRole("textbox");
+    await page.goto(path);
+    await expect(input).toBeVisible();
+    const direct = await pageLook(page);
+
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/desk/);
+    await page.evaluate((to) => {
+      history.pushState(null, "", to);
+      dispatchEvent(new PopStateEvent("popstate"));
+    }, path);
+    await expect(input).toBeVisible();
+    await expect(page.locator("html")).not.toHaveClass(/desk|dossier/);
+    expect(await pageLook(page)).toEqual(direct);
+  });
+}
 
 test("/blogs loads", async ({ page }) => {
   await page.goto("/blogs");

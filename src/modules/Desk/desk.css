@@ -1,0 +1,223 @@
+html.desk {
+  --desk: #123b3a;
+  --desk-deep: #0b282a;
+  --desk-glow: #23534e;
+  --desk-pattern: repeating-linear-gradient(0deg, rgba(188, 223, 203, .065) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(188, 223, 203, .065) 0 1px, transparent 1px 28px);
+  --desk-shadow: 4, 23, 23;
+  --on-desk: #f4f4e8;
+  --on-desk-note: #f1d99e;
+  --manila: #cac7a9;
+  --manila-edge: #dedbc5;
+  --manila-shade: #979276;
+  --folder-ink: #373e31;
+  --paper: #f6f6ee;
+  --paper-warm: #faf9ef;
+  --card: #fdfdf7;
+  --ink: #152d2c;
+  --ink-soft: #465651;
+  --margin-rule: #bf7774;
+  --stamp-red: #992e36;
+  --stamp-violet: #374e83;
+  --hl: rgba(236, 177, 41, .48);
+  --pen: #254884;
+  --tab-active: #efbb50;
+  --focus: #ffce66;
+  --coffee: 105, 58, 18;
+  --label-edge: #babba9;
+  --label-edge-strong: #959681;
+  --dash: #9fa89b;
+  --photo: #fbfbf9;
+  --clip: #8e949b;
+  --clip-light: #a8adb3;
+  --card-line: rgba(72, 135, 146, .32);
+  --margin-rule-soft: rgba(191, 119, 116, .55);
+  --pin-hi: #f08a8a;
+  --pin: var(--stamp-red);
+  --pin-lo: #6d1016;
+  --dymo: #0a1b1a;
+  --dymo-ink: var(--on-desk);
+  --elide: #5c6860;
+  --ledger: #dcdfce;
+  --ledger-hover: #edf0e3;
+  --ledger-line: rgba(52, 82, 72, .22);
+  --stack-1: #d9dece;
+  --stack-2: #e6e8dc;
+  --tag: #d9bc85;
+  --tag-ring: #f3e2be;
+  --tag-ink: #28261c;
+  --tag-ink-mid: #352d1c;
+  --tag-ink-soft: #504126;
+  --inv-line: #c6ccbf;
+  --envelope: #b08a5c;
+  --envelope-flap: #a07c4f;
+  --route-line: var(--inv-line);
+  --stamp-red-deep: #77212a;
+  --type: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --fiber: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.004 .25' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .05  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --distress: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.15'/></filter><rect width='100%' height='100%' filter='url(%23d)'/></svg>");
+}
+
+.desk main :is(h1, h2, h3, h4, h5, h6, p, blockquote, figure, dl, dd, ol, ul, img, a, table, small) {
+  margin: revert;
+  padding: revert;
+  font-size: revert;
+  font-weight: revert;
+  font-family: revert;
+  list-style: revert;
+  text-decoration: revert;
+  display: revert;
+  max-width: revert;
+  height: revert;
+  vertical-align: revert;
+  text-indent: revert;
+  border-color: revert;
+}
+
+.desk main *, .desk main ::before, .desk main ::after { border: revert; }
+
+.desk *, .desk *::before, .desk *::after { box-sizing: border-box; }
+
+html.desk body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--type);
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--desk);
+  background-image:
+    var(--noise),
+    var(--desk-pattern),
+    radial-gradient(ellipse 120% 80% at 40% 20%, var(--desk-glow) 0%, var(--desk) 55%, var(--desk-deep) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desk a { color: inherit; }
+
+.desk :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.desk .sheet {
+  --focus: var(--pen);
+  position: relative;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  box-shadow: 0 1px 1px rgba(0,0,0,.12), 0 6px 14px rgba(var(--desk-shadow), .22), 0 24px 40px -18px rgba(var(--desk-shadow), .4);
+}
+
+.desk .sheet-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-soft);
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+.desk .btn-ink {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 11px 14px;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--stamp-red);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.desk .btn-ink:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--stamp-red); }
+
+.desk .btn-plain {
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--ink);
+  text-decoration: none;
+}
+
+.desk .btn-plain:hover { background: var(--ink); color: var(--paper); }
+
+.desk .stamp {
+  position: absolute;
+  font-family: var(--type);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  line-height: 1.05;
+  text-align: center;
+  padding: 8px 14px;
+  border: 4px double currentColor;
+  border-radius: 6px;
+  opacity: .82;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  -webkit-mask-image: var(--distress);
+  mask-image: var(--distress);
+  -webkit-mask-size: 300px;
+  mask-size: 300px;
+}
+
+.desk .stamp-red { color: var(--stamp-red); }
+.desk .stamp-violet { color: var(--stamp-violet); }
+
+.desk .index-card {
+  background-color: var(--card);
+  background-image: linear-gradient(transparent 33px, var(--margin-rule) 33px, var(--margin-rule) 35px, transparent 35px), repeating-linear-gradient(transparent 0 25px, var(--card-line) 25px 26px);
+  background-position: 0 0, 0 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 10px 20px rgba(0,0,0,.22);
+}
+
+.desk .pen { font-family: var(--serif); font-style: italic; color: var(--pen); }
+
+.desk .dymo {
+  display: inline-block;
+  font-family: var(--type);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dymo-ink);
+  background: var(--dymo);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.14), transparent 40%, rgba(0,0,0,.25));
+  padding: 7px 18px;
+  border-radius: 3px;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.25);
+  box-shadow: 0 3px 6px rgba(0,0,0,.4);
+  transform: rotate(-1.5deg);
+}
+
+.desk .desk-title {
+  font-family: var(--type);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--on-desk);
+}
+
+.desk .btn-big { font-size: 18px; padding: 14px 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .desk *, .desk *::before, .desk *::after { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 1199px) {
+  .desk .dymo { white-space: nowrap; }
+}
+
+@media (max-width: 1023px) {
+  .desk .btn-ink, .desk .btn-plain { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 767px) {
+  .desk .sheet-head { flex-wrap: wrap; gap: 2px 14px; font-size: 14px; }
+  .desk .btn-ink, .desk .btn-plain { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; }
+  .desk .dymo { font-size: 15px; }
+  .desk .desk-title { font-size: clamp(28px, 8vw, 40px); }
+  .desk .btn-big { display: flex; justify-content: center; text-align: center; font-size: 17px; }
+}
