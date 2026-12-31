@@ -36,7 +36,7 @@
     />
     <script>
       // The blog loads as its own chunk. Without this, a direct visit shows a
-      // white page until it arrives. useDesk() takes over from there.
+      // white page until it arrives. The route's own theme takes over from there.
       if (/^\/blogs(\/read\/[^/]+)?\/?$/.test(location.pathname))
         document.documentElement.classList.add("desk");
     </script>

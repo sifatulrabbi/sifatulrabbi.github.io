@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { usePageMeta } from "@/hooks/usePageMeta";
-
-import TerminalModePage from "./index";
+import TerminalBody from "./components/TerminalBodyNew";
 import { createTerminalSession } from "./terminalSession";
 
 const TerminalRoute: React.FC = () => {
@@ -15,12 +14,7 @@ const TerminalRoute: React.FC = () => {
   );
   usePageMeta({ title: "Terminal · Sifatul Rabbi" });
 
-  useEffect(() => {
-    document.body.setAttribute("data-theme", "dark");
-    document.body.style.overflow = "auto";
-  }, []);
-
-  return <TerminalModePage session={session} />;
+  return <TerminalBody session={session} />;
 };
 
 export default TerminalRoute;

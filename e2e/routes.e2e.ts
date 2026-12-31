@@ -11,8 +11,12 @@ test("/terminal loads and help prints the command list", async ({ page }) => {
 });
 
 const pageLook = (page: Page) =>
-  page.evaluate(() =>
-    [document.documentElement, ...document.querySelectorAll("body, body *")]
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    return [
+      document.documentElement,
+      ...document.querySelectorAll("body, body *"),
+    ]
       .filter((el) => !el.closest("svg, script, .shell-clock"))
       .map((el) => {
         const css = getComputedStyle(el);
@@ -26,8 +30,8 @@ const pageLook = (page: Page) =>
           css.border,
           css.scrollBehavior,
         ].join(" | ");
-      }),
-  );
+      });
+  });
 
 test("the terminal keeps its own styles after the homepage", async ({
   page,
@@ -50,24 +54,72 @@ test("the terminal keeps its own styles after the homepage", async ({
   expect(await pageLook(page)).toEqual(direct);
 });
 
-for (const path of ["/live-apps/html-viewer", "/live-apps/html-to-markdown"]) {
-  test(`${path} keeps its own styles after the homepage`, async ({ page }) => {
-    const input = page.getByRole("textbox");
-    await page.goto(path);
-    await expect(input).toBeVisible();
-    const direct = await pageLook(page);
+const landmarks: Record<string, string> = {
+  "/": "#subject",
+  "/blogs": ".post-sheet",
+  "/terminal": "#terminal-command-input",
+  "/live-apps/html-viewer": "textarea",
+};
 
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/desk/);
-    await page.evaluate((to) => {
-      history.pushState(null, "", to);
-      dispatchEvent(new PopStateEvent("popstate"));
-    }, path);
-    await expect(input).toBeVisible();
-    await expect(page.locator("html")).not.toHaveClass(/desk|dossier/);
-    expect(await pageLook(page)).toEqual(direct);
+const pageFrame = async (page: Page, path: string) => {
+  await expect(page.locator(landmarks[path]).first()).toBeVisible();
+  return {
+    root: await page.evaluate(() => [...document.documentElement.classList]),
+    body: await page.evaluate(() =>
+      Array.from(document.body.attributes, (a) => `${a.name}=${a.value}`),
+    ),
+    look: await pageLook(page),
+  };
+};
+
+test.describe("moving between routes", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("leaves nothing behind, whichever way it goes", async ({ page }) => {
+    await page.clock.setFixedTime("2027-01-01T06:00:00Z"); // The terminal's clock changes its width.
+    const [home, blog, terminal, tool] = Object.keys(landmarks);
+    const direct: Record<string, unknown> = {};
+    for (const path of [tool, terminal, blog, home]) {
+      await page.goto(path);
+      direct[path] = await pageFrame(page, path);
+    }
+
+    // Every page follows every other page once.
+    // prettier-ignore
+    const walk = [
+      blog, terminal, tool, home, terminal, blog,
+      tool, blog, home, tool, terminal, home,
+    ];
+    let from = home;
+    for (const to of walk) {
+      await page.evaluate((path) => {
+        history.pushState(null, "", path);
+        dispatchEvent(new PopStateEvent("popstate"));
+      }, to);
+      expect(await pageFrame(page, to), `${from} to ${to}`).toEqual(direct[to]);
+      from = to;
+    }
   });
-}
+});
+
+test("the live apps' index leads to each tool, and out again", async ({
+  page,
+}) => {
+  await page.goto("/live-apps");
+  await expect(page).toHaveTitle("Live apps · Sifatul Rabbi");
+  for (const [name, path] of [
+    ["HTML viewer", "/live-apps/html-viewer"],
+    ["HTML to Markdown", "/live-apps/html-to-markdown"],
+  ]) {
+    await page.getByRole("link", { name }).click();
+    await expect(page).toHaveURL(path);
+    await expect(page.getByRole("textbox")).toBeVisible();
+    await page.goBack();
+  }
+  await page.getByRole("link", { name: "Back" }).click();
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("#subject")).toBeVisible();
+});
 
 test("the list and a post leave no styles on each other", async ({ page }) => {
   const list = page.getByRole("heading", { level: 1, name: "Field notes" });

@@ -1,8 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { dividers, sections, type SectionId } from "@/content/dossier";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useStartAtTop } from "@/hooks/useStartAtTop";
-import { useDesk } from "@/modules/Desk/useDesk";
+import type { RouteHandle } from "@/routeTheme";
 import "./dossier.css";
 import type { SectionProps } from "./parts";
 import About from "./sections/About";
@@ -22,6 +21,8 @@ import {
   useScrollSpy,
   useStripFollows,
 } from "./useDeskMotion";
+
+export const handle: RouteHandle = { theme: "dossier" };
 
 const rendered: Record<
   SectionId,
@@ -53,8 +54,6 @@ const DossierPage: React.FC = () => {
   const strip = useRef<HTMLElement>(null);
   const tabs = useCaseTabs();
 
-  useDesk("dossier");
-  useStartAtTop();
   usePageMeta(pageMeta);
   useRevealOnScroll(main);
   useHashOnArrival();

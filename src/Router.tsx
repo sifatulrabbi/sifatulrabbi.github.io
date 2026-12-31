@@ -1,7 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import App from "./App";
 import { lazyRoute } from "./lazyRoute";
-import DossierPage from "@/modules/Dossier/DossierPage";
+import DeskLayout, { handle as desk } from "@/layouts/DeskLayout";
+import DossierPage, { handle as dossier } from "@/modules/Dossier/DossierPage";
 import liveAppsRoutes from "@/modules/LiveApps/router";
 
 const router = createBrowserRouter([
@@ -10,29 +11,45 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        path: "",
-        element: <DossierPage />,
-      },
-      {
-        path: "/terminal",
-        lazy: lazyRoute(() => import("@/modules/TerminalMode/route")),
-      },
-      {
-        path: "/blogs",
-        lazy: lazyRoute(() => import("@/layouts/FieldNotesLayout")),
+        element: <DeskLayout />,
+        handle: desk,
         children: [
           {
             path: "",
-            lazy: lazyRoute(() => import("@/modules/Blogs/BrowseBlogsPage")),
+            element: <DossierPage />,
+            handle: dossier,
           },
           {
-            path: "read/:articleid",
-            lazy: lazyRoute(() => import("@/modules/Blogs/ReadBlogsPage")),
+            path: "/blogs",
+            lazy: lazyRoute(() => import("@/layouts/FieldNotesLayout")),
+            children: [
+              {
+                path: "",
+                lazy: lazyRoute(
+                  () => import("@/modules/Blogs/BrowseBlogsPage"),
+                ),
+              },
+              {
+                path: "read/:articleid",
+                lazy: lazyRoute(() => import("@/modules/Blogs/ReadBlogsPage")),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: "/terminal",
+        lazy: lazyRoute(() => import("@/layouts/TerminalLayout")),
+        children: [
+          {
+            path: "",
+            lazy: lazyRoute(() => import("@/modules/TerminalMode/route")),
           },
         ],
       },
       {
         path: "/live-apps",
+        lazy: lazyRoute(() => import("@/layouts/ToolsLayout")),
         children: liveAppsRoutes,
       },
     ],

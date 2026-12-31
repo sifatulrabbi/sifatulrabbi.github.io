@@ -1,10 +1,11 @@
-import { Link } from "react-router";
+import { Link, Outlet } from "react-router";
 import { ArrowUpLeft, Clock, Terminal } from "lucide-react";
-import TerminalBody from "./components/TerminalBodyNew";
-import { useDhakaClock } from "./hooks/useDhakaClock";
-import { useFitViewport } from "./hooks/useFitViewport";
-import type { TerminalSessionStore } from "./terminalSession";
-import "./terminal.css";
+import { useDhakaClock } from "@/modules/TerminalMode/hooks/useDhakaClock";
+import { useFitViewport } from "@/modules/TerminalMode/hooks/useFitViewport";
+import type { RouteHandle } from "@/routeTheme";
+import "@/modules/TerminalMode/terminal.css";
+
+export const handle: RouteHandle = { theme: "dark" };
 
 function DhakaClock() {
   const time = useDhakaClock();
@@ -17,11 +18,7 @@ function DhakaClock() {
   );
 }
 
-type Props = {
-  session: TerminalSessionStore;
-};
-
-export default function TerminalModePage({ session }: Props) {
+export default function TerminalLayout() {
   const terminal = useFitViewport<HTMLElement>();
 
   return (
@@ -38,7 +35,7 @@ export default function TerminalModePage({ session }: Props) {
             Dossier
           </Link>
         </header>
-        <TerminalBody session={session} />
+        <Outlet />
       </div>
     </main>
   );

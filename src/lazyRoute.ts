@@ -1,5 +1,11 @@
 import type { ComponentType } from "react";
+import type { RouteHandle } from "./routeTheme";
 
-export function lazyRoute(load: () => Promise<{ default: ComponentType }>) {
-  return async () => ({ Component: (await load()).default });
+type RouteModule = { default: ComponentType; handle?: RouteHandle };
+
+export function lazyRoute(load: () => Promise<RouteModule>) {
+  return async () => {
+    const { default: Component, handle } = await load();
+    return { Component, handle };
+  };
 }
