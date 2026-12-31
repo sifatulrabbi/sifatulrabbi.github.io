@@ -230,6 +230,7 @@ export function postsUp(newestFirst: readonly Post[]) {
 
 export const fieldNotes = {
   title: "Field notes",
+  about: "Sifatul Rabbi writes down what he learns while building.",
   ...postsUp(posts),
   lede: "More posts are on the way. Likely next topics:",
   topics: [

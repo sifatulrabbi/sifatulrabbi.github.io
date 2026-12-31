@@ -69,10 +69,28 @@ for (const path of ["/live-apps/html-viewer", "/live-apps/html-to-markdown"]) {
   });
 }
 
-test("/blogs loads", async ({ page }) => {
+test("the list and the old post page leave no styles on each other", async ({
+  page,
+}) => {
+  const list = page.getByRole("heading", { level: 1, name: "Field notes" });
+  const post = page.getByRole("table");
+  await page.goto("/blogs/read/nats-jetstream-and-temporal");
+  await expect(post).toBeVisible();
+  const directPost = await pageLook(page);
+
   await page.goto("/blogs");
-  await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
-  await expect(page.getByRole("link", { name: "Portfolio" })).toBeVisible();
+  await expect(list).toBeVisible();
+  const directList = await pageLook(page);
+
+  await page.getByRole("link", { name: "NATS JetStream" }).press("Enter");
+  await expect(post).toBeVisible();
+  await expect(page.locator("html")).not.toHaveClass(/desk|field-notes/);
+  expect(await pageLook(page)).toEqual(directPost);
+
+  await page.getByRole("link", { name: "All blogs" }).press("Enter");
+  await expect(list).toBeVisible();
+  await expect(page.locator("body")).not.toHaveAttribute("data-theme");
+  expect(await pageLook(page)).toEqual(directList);
 });
 
 test("a direct article link renders the post with its picture", async ({
@@ -103,7 +121,9 @@ test("a post opens from the homepage and from the list of posts", async ({
   await expect(heading).toBeVisible();
   await page.getByRole("link", { name: "All blogs" }).click();
   await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
-  await page.getByRole("link", { name: "Read" }).click();
+  await page
+    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .click();
   await expect(heading).toBeVisible();
 });
 
