@@ -103,14 +103,19 @@ export class ListProjects implements TerminalHistory {
   }
 }
 
-export class IgnoreCommand implements TerminalHistory {
+export class Clear implements TerminalHistory {
+  // Commands with an empty name stay out of the history.
   cmd = "";
   output = "";
   exitCode: TerminalExitCode = 0;
 
-  constructor(public readonly pwd: string) {}
+  constructor(
+    public readonly pwd: string,
+    private callback: () => void,
+  ) {}
 
   exec(): TerminalExitCode {
+    this.callback();
     return 0;
   }
 }
@@ -315,21 +320,13 @@ export class Exit implements TerminalHistory {
   output = "Quitting terminal mode.";
   exitCode: TerminalExitCode = 0;
 
-  constructor(public readonly pwd: string) {}
+  constructor(
+    public readonly pwd: string,
+    private callback: () => void,
+  ) {}
 
   exec(): TerminalExitCode {
-    return 0;
-  }
-}
-
-export class Empty implements TerminalHistory {
-  cmd = " ";
-  output = " ";
-  exitCode: TerminalExitCode = 0;
-
-  constructor(public readonly pwd: string) {}
-
-  exec(): TerminalExitCode {
+    this.callback();
     return 0;
   }
 }

@@ -13,7 +13,7 @@ export interface StaticTerminalHistory {
   fromJson(cmd: string, output: string, exitCode: number): TerminalHistory;
 }
 
-export type TerminalModeContext = {
+export type TerminalSession = {
   history: TerminalHistory[];
   currentDir: FileEntry;
   runCommand: (cmd: string) => void;

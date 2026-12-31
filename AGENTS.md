@@ -21,6 +21,7 @@ Personal portfolio at sifatulrabbi.com: a React + Vite + Tailwind SPA that simul
 - Blog posts: the list in `src/content/posts.ts`, with each body in `src/content/posts/<id>.md`. To publish one, add the Markdown file and one entry with the same `id`; the homepage's Field notes card, the order and the reading time follow from those. If the post covers one of the upcoming `topics` in `src/content/dossier.ts`, take that topic off. The page's contents card is built from the post's `##` and `###` headings, once there are three.
 - Post bodies load through `src/content/postBodies.ts`, which only the blog's lazy routes import. The homepage reads `posts.ts` alone, so its bundle stays free of post text.
 - Projects: `src/modules/TerminalMode/data/projectsData.ts`.
-- Terminal commands: one class per command in `src/modules/TerminalMode/terminalService.ts`, dispatched from `src/modules/TerminalMode/context/TerminalModeProvider.tsx`, and listed in the `Help` command. A new command touches all three.
+- Terminal commands: one class per command in `src/modules/TerminalMode/terminalService.ts`, chosen from the typed text in `src/modules/TerminalMode/identifyCommand.ts`, and listed in the `Help` command. A new command touches all three, plus a case in `tests/terminalSession.test.ts`.
+- Terminal session: `src/modules/TerminalMode/terminalSession.ts` is a Zustand store for the history, the current folder and running a command. The route creates one per visit. A command that acts on the session or the page gets a callback, passed through `identifyCommand`.
 - Virtual file system: `src/modules/TerminalMode/directories.ts`; names are matched fuzzily (lowercased, spaces stripped, prefix match).
 - Command output is markdown or HTML, rendered with `marked`.
