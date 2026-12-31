@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
-import DOMPurify from "dompurify";
+import { sanitizeForPreview } from "./pastedHtml";
 
 const HTMLViewer: React.FC = () => {
   const [htmlContent, setHtmlContent] = useState("");
 
-  const sanitizedContent = DOMPurify.sanitize(htmlContent, {
-    FORBID_TAGS: ["script", "style"],
-    FORBID_ATTR: ["onerror", "onload", "onclick"],
-  });
+  const sanitizedContent = sanitizeForPreview(htmlContent);
 
   useEffect(() => {
     document.body.setAttribute("data-theme", "light");
