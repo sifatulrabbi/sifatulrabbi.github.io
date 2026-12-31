@@ -6,9 +6,6 @@ import { BandHead, type SectionProps } from "../parts";
 import { typographic } from "../text";
 import { panelId, tabId, type CaseTabs } from "../useCaseTabs";
 
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 const CaseLink: React.FC<{ story: Story; tabs: CaseTabs }> = ({
   story,
   tabs,
@@ -19,11 +16,7 @@ const CaseLink: React.FC<{ story: Story; tabs: CaseTabs }> = ({
     data-case={tabId(story.id)}
     onClick={(e) => {
       e.preventDefault();
-      tabs.select(story.id, { preventScroll: true });
-      document.querySelector("#cases .band-head")?.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-      });
-      history.replaceState(history.state, "", `#${panelId(story.id)}`);
+      tabs.goTo(story.id);
     }}
   >
     Read {story.label.charAt(0).toLowerCase() + story.label.slice(1)}

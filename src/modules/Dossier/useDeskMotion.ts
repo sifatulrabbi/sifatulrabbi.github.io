@@ -1,8 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
 import type { SectionId } from "@/content/dossier";
-
-const reducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+import { prefersReducedMotion } from "./reducedMotion";
 
 export function useScrollSpy(
   main: RefObject<HTMLElement | null>,
@@ -41,7 +39,7 @@ export function useStripFollows(
     const tab = el.querySelector<HTMLElement>(".divider.is-active");
     if (!tab) return;
     const left = tab.offsetLeft - (el.clientWidth - tab.offsetWidth) / 2;
-    el.scrollTo({ left, behavior: reducedMotion() ? "auto" : "smooth" });
+    el.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }, [strip, active]);
 }
 
@@ -73,7 +71,11 @@ const landingWait: [string, number][] = [
 
 export function useRevealOnScroll(main: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
-    if (!("IntersectionObserver" in window) || reducedMotion() || !main.current)
+    if (
+      !("IntersectionObserver" in window) ||
+      prefersReducedMotion() ||
+      !main.current
+    )
       return;
     const root = document.documentElement;
     const t0 = performance.now();
