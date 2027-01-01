@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { sanitizeForPreview } from "./pastedHtml";
 import ToolIntro from "./ToolIntro";
-import { htmlViewer } from "./tools";
+import { htmlViewer, toolMeta } from "./tools";
+
+export const meta = () => toolMeta(htmlViewer);
 
 /** Keeps the tool out of the page's HTML: a route with only a client loader renders in the browser. */
 export const clientLoader = () => null;

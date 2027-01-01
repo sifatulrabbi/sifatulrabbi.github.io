@@ -12,9 +12,7 @@ import ScrollPosition from "./ScrollPosition";
 const fonts =
   "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..800;1,8..60,400..600&display=swap";
 
-const { title, description } = dossierMeta;
-const portrait = "https://sifatulrabbi.com/me.jpg";
-
+/** Only an address with no page gets these tags, so they claim no address. */
 export const meta = () => pageMeta(dossierMeta);
 
 /**
@@ -39,18 +37,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="robots" content="index, follow" />
       <Meta />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={portrait} />
-      <meta property="og:url" content="https://sifatulrabbi.com" />
-      <meta property="og:type" content="website" />
-
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@temujin_h" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={portrait} />
-
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link
         rel="preconnect"

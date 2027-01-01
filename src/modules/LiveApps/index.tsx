@@ -1,8 +1,17 @@
 import React from "react";
 import { Link } from "react-router";
+import { pageMeta } from "@/pageMeta";
 import { about, htmlViewer, markdownConverter } from "./tools";
 
 const tools = [htmlViewer, markdownConverter];
+
+export const meta = () =>
+  pageMeta({
+    title: "Live apps · Sifatul Rabbi",
+    description:
+      "Two small tools by Sifatul Rabbi: one shows pasted HTML as a page, the other turns it into Markdown. Both run in the browser.",
+    path: "/live-apps",
+  });
 
 const LiveAppsPage: React.FC = () => (
   <>

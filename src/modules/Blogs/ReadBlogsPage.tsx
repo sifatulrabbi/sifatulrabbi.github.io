@@ -2,10 +2,11 @@ import React from "react";
 import { useParams, type MetaFunction } from "react-router";
 import { notOnFile } from "@/content/notOnFile";
 import { postBody } from "@/content/postBodies";
-import { posts, type Post } from "@/content/posts";
+import { postPath, posts, type Post } from "@/content/posts";
 import { typographic } from "@/modules/Dossier/text";
 import NotOnFile from "@/modules/NotOnFile/NotOnFile";
 import { pageMeta } from "@/pageMeta";
+import { blogPosting } from "@/structuredData";
 import { ContentsCard, FoldedContents } from "./components/Contents";
 import PostEnd from "./components/PostEnd";
 import PostFacts from "./components/PostFacts";
@@ -20,6 +21,9 @@ export const meta: MetaFunction = ({ params }) => {
   return pageMeta({
     title: `${post?.title ?? notOnFile.title} · Sifatul Rabbi`,
     description: post?.summary ?? notOnFile.text,
+    path: post && postPath(post),
+    post,
+    structuredData: post && blogPosting(post),
   });
 };
 

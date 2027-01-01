@@ -22,7 +22,10 @@ Personal portfolio at sifatulrabbi.com: a dossier homepage, a blog, a few small 
 
 ## Where things live
 
-- Routes: `src/routes.ts` lists them, and `src/root.tsx` is the document around every page. Each layout and page is a route module: it exports `handle` for its theme and `meta` for its title and description (through `src/pageMeta.ts`). A new static route gets its HTML by itself.
+- Routes: `src/routes.ts` lists them, and `src/root.tsx` is the document around every page. Each layout and page is a route module: it exports `handle` for its theme, and each page exports `meta`. A new static route gets its HTML by itself.
+- Page tags: a page's `meta` returns `pageMeta({ title, description, path })` from `src/pageMeta.ts`, which makes its title, canonical address and link preview. Each page has its own title and description, and an address with no page leaves `path` out. Take the full address of any page or file from `canonicalUrl` in `src/canonicalUrl.ts`. `e2e/page-tags.e2e.ts` checks every built page.
+- Structured data: `src/structuredData.ts` tells search engines who or what a page is about, built from `src/content/`. A page passes it to `pageMeta` as `structuredData`. It may state only what the site already shows.
+- Sitemap: the build writes `sitemap.xml` from the page list in `react-router.config.ts`, so a new route or post is in it by itself. Posts carry their publish date; no other page has a date.
 - Every page renders in Node during the build. Keep `window`, today's date and the like out of rendering; read them in an effect. A page that cannot do that, such as the terminal and the tools, exports a `clientLoader` and a `HydrateFallback`: its HTML is the fallback, and the page starts in the browser.
 - The HTML is on screen before any script runs. Nothing may hide or move what the reader already sees, and the text has to be there with JavaScript off. `e2e/static-html.e2e.ts` checks both.
 - Profile, experiences, and skills: `src/content/` is the single source of truth; edit content there.
