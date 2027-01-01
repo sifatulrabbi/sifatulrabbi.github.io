@@ -1,4 +1,10 @@
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { stories, type Story } from "@/content/stories";
 import { prefersReducedMotion } from "./reducedMotion";
 
@@ -26,16 +32,27 @@ export function caseStep(from: CaseId, key: string): CaseId | undefined {
   return undefined;
 }
 
+/** True while the scripts take over the built HTML, which the first render has to match. */
+const useHydrating = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => false,
+    () => true,
+  );
+
 export type CaseTabs = ReturnType<typeof useCaseTabs>;
 
 export function useCaseTabs() {
-  const [active, setActive] = useState<CaseId>(stories[0].id);
+  const hydrating = useHydrating();
+  const [active, setActive] = useState<CaseId>(() =>
+    hydrating ? stories[0].id : caseFromHash(window.location.hash),
+  );
   const [pulls, setPulls] = useState(0);
   const [asked, setAsked] = useState<CaseId>();
   const tabs = useRef(new Map<CaseId, HTMLButtonElement>());
 
-  // The built HTML has the first case open. The browser cannot go to a case
-  // that is still closed, so the page opens it, then goes there.
+  // The built HTML has the first case open. Until this opens the case in the
+  // address, dossier.css shows it, so the browser can go there by itself.
   useLayoutEffect(() => {
     const id = caseFromHash(window.location.hash);
     if (id === stories[0].id) return;
@@ -43,7 +60,8 @@ export function useCaseTabs() {
     setAsked(id);
   }, []);
   useLayoutEffect(() => {
-    if (!asked) return;
+    // Already there, or back where the reader was: after Back, or a reload.
+    if (!asked || window.scrollY > 0) return;
     const panel = document.getElementById(panelId(asked));
     panel?.scrollIntoView({ behavior: "instant" });
   }, [asked]);

@@ -75,3 +75,17 @@ test("Back returns to the same place, even from a page shorter than that", async
   await expect(page.locator("#subject")).toBeAttached();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(4000);
 });
+
+test("Back to a case's address returns to where the reader was, not to the case", async ({
+  page,
+}) => {
+  await page.goto("/#case-b", { waitUntil: "networkidle" });
+  await expect(page.locator("#case-b")).toBeInViewport();
+  await scrollTo(page, 4000);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(4000);
+  await follow(page, post);
+  await expect(page).toHaveURL(post);
+  await page.goBack();
+  await expect(page.locator("#case-b")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(4000);
+});
