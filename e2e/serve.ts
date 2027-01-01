@@ -1,31 +1,55 @@
-// Serves a build the way nginx will: the file, then `index.html` in the matching
-// folder, then a 404 with the fallback page. Usage: bun e2e/serve.ts <folder> <port>
+// Serves a build with the site's own nginx config, in an nginx of its own. Only
+// the ports and the folder differ from live. Needs nginx to be installed.
+// Usage: bun e2e/serve.ts <folder> <port> [<port of a stand-in for the API>]
+import { spawn, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-const [folder, port] = process.argv.slice(2);
-const root = resolve(folder);
+const [folder, port, apiPort = "9876"] = process.argv.slice(2);
 
-async function find(pathname: string) {
-  for (const path of [pathname, join(pathname, "index.html")]) {
-    const file = Bun.file(join(root, path));
-    if (await file.exists()) return file;
-  }
+const live = readFileSync(
+  join(import.meta.dirname, "../nginx/sifatulrabbi.com.conf"),
+  "utf8",
+);
+// Live listens on 80 and 443 alike, so one port stands in for both.
+const site = live
+  .replace(/^ *listen .*\b80;\n/gm, "")
+  .replace(/\b443;/g, `${port};`)
+  .replace(/^( *root +).*;/m, `$1"${resolve(folder)}";`)
+  .replace("localhost:9876", `localhost:${apiPort}`);
+
+const { stderr } = spawnSync("nginx", ["-V"], { encoding: "utf8" });
+const installed = /--conf-path=(\S+)\/nginx\.conf/.exec(stderr ?? "")?.[1];
+if (!installed) throw new Error("This needs nginx. Run: brew install nginx");
+
+// Everything nginx writes goes here, and not where the live nginx has its files.
+const prefix = mkdtempSync(join(tmpdir(), "portfolio-nginx-"));
+const temporary = ["client_body", "proxy", "fastcgi", "uwsgi", "scgi"];
+writeFileSync(
+  join(prefix, "nginx.conf"),
+  `daemon off;
+pid nginx.pid;
+error_log stderr;
+events {}
+http {
+  include ${installed}/mime.types;
+  default_type application/octet-stream;
+  access_log off;
+${temporary.map((name) => `  ${name}_temp_path ${name};`).join("\n")}
+${site}
 }
+`,
+);
 
-Bun.serve({
-  port: Number(port),
-  async fetch(request) {
-    const file = await find(decodeURIComponent(new URL(request.url).pathname));
-    if (!file)
-      return new Response(Bun.file(join(root, "__spa-fallback.html")), {
-        status: 404,
-      });
-
-    // Without this a browser downloads each stylesheet twice, which nginx never causes.
-    const changed = new Date(file.lastModified).toUTCString();
-    const headers = { "Last-Modified": changed };
-    if (request.headers.get("If-Modified-Since") === changed)
-      return new Response(null, { status: 304, headers });
-    return new Response(file, { headers });
-  },
+const nginx = spawn(
+  "nginx",
+  ["-p", prefix, "-c", join(prefix, "nginx.conf"), "-e", "stderr"],
+  { stdio: "inherit" },
+);
+for (const signal of ["SIGINT", "SIGTERM"] as const)
+  process.on(signal, () => nginx.kill("SIGTERM"));
+nginx.on("exit", (code) => {
+  rmSync(prefix, { recursive: true, force: true });
+  process.exit(code ?? 0);
 });
