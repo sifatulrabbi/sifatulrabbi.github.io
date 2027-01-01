@@ -55,6 +55,9 @@ for (const [from, to] of [
   ["/blogs//", "/blogs"],
   ["/index.html", "/"],
   ["/blogs/index.html", "/blogs"],
+  ["//blogs", "/blogs"],
+  ["//?from=//feed", "/?from=//feed"],
+  ["//example.com", "/example.com"],
   ["//example.com/", "/example.com"],
 ])
   test(`${from} moves once, to ${to}`, async ({ request, baseURL }) => {
