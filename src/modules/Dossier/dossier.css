@@ -407,6 +407,11 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
 }
 
 .dossier .case[hidden] { display: none; }
+/* Until the scripts open the case in the address, this does, so the page does not jump to it later. */
+@media (scripting: enabled) {
+  html.dossier:not([data-settled]) .case-stack:has(> .case:target) > .case:not(:target) { display: none; }
+  html.dossier:not([data-settled]) .case-stack > .case:target { display: block; }
+}
 .dossier .case.is-entering { animation: pull .45s cubic-bezier(.2,.8,.2,1); }
 
 @keyframes pull {

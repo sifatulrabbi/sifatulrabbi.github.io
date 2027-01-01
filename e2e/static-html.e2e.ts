@@ -183,6 +183,23 @@ for (const [path, width] of [
   });
 }
 
+test("a case in the address is open and in view before scripts arrive", async ({
+  page,
+}) => {
+  const { release } = await openWithoutScripts(page, "/#case-b");
+  const top = () =>
+    page
+      .locator("#case-b")
+      .evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  await expect(page.locator("#case-b")).toBeInViewport();
+  await expect(page.locator("#case-a")).toBeHidden();
+  const before = await top();
+  release();
+  await expect(page.locator("html")).toHaveAttribute("data-settled");
+  await expect(page.locator("#tab-b")).toHaveAttribute("aria-selected", "true");
+  expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
+});
+
 for (const [width, selector] of [
   [375, ".polaroid"],
   [1440, ".envelope"],
