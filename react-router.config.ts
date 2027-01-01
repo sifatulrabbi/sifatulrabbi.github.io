@@ -3,7 +3,8 @@ import { postPath, posts } from "./src/content/posts";
 
 export default {
   appDirectory: "src",
-  // The build empties this folder first. Never point it at `dist/`, which nginx serves live.
+  // The build empties this folder first, and nginx serves `build/` live, so
+  // `bun run deploy` builds elsewhere and moves the result in.
   buildDirectory: process.env.BUILD_DIRECTORY ?? "build",
   ssr: false,
   prerender: ({ getStaticPaths }) => [

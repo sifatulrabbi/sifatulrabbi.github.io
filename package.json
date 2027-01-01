@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "react-router dev --host",
     "build": "tsc && react-router build",
+    "deploy": "scripts/deploy.sh",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "bun e2e/serve.ts build/client 4173",
     "test": "bunx jest",

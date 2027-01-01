@@ -6,7 +6,7 @@ module.exports = {
         "plugin:@typescript-eslint/recommended",
         "plugin:react-hooks/recommended",
     ],
-    ignorePatterns: ["dist", "build", ".react-router", ".e2e", "*.cjs"],
+    ignorePatterns: ["dist", "build", ".deploy", ".react-router", ".e2e", "*.cjs"],
     parser: "@typescript-eslint/parser",
     plugins: ["react-refresh"],
     rules: {
