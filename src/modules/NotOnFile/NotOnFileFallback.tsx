@@ -13,12 +13,12 @@ export const fallbackTheme = "desk field-notes";
  */
 const NotOnFileFallback: React.FC = () => (
   <>
-    <nav className="dividers" aria-label="Parts of the file">
+    <nav className="dividers" aria-label="Site">
       <Link to="/" className="divider">
-        Personal file
+        Portfolio
       </Link>
       <Link to="/blogs" className="divider">
-        Field notes
+        Blog
       </Link>
     </nav>
     <main>

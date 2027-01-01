@@ -232,6 +232,7 @@ export const fieldNotes = {
   title: "Field notes",
   about: "Sifatul Rabbi writes down what he learns while building.",
   ...postsUp(posts),
+  latestLabel: "Latest from the blog",
   lede: "More posts are on the way. Likely next topics:",
   topics: [
     "Setting up self-hosted CI in an evening",

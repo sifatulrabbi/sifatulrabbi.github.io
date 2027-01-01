@@ -13,6 +13,9 @@ test("/terminal loads and help prints the command list", async ({ page }) => {
 const pageLook = (page: Page) =>
   page.evaluate(async () => {
     await document.fonts.ready;
+    // Smooth scrolling comes on a frame after the page does.
+    while (!("settled" in document.documentElement.dataset))
+      await new Promise(requestAnimationFrame);
     return [
       document.documentElement,
       ...document.querySelectorAll("body, body *"),
@@ -136,7 +139,7 @@ test("the list and a post leave no styles on each other", async ({ page }) => {
   await expect(post).toBeVisible();
   expect(await pageLook(page)).toEqual(directPost);
 
-  await page.getByRole("link", { name: "Field notes" }).press("Enter");
+  await page.getByRole("link", { name: "Blog" }).press("Enter");
   await expect(list).toBeVisible();
   expect(await pageLook(page)).toEqual(directList);
 });
@@ -164,10 +167,10 @@ test("a post opens from the homepage and from the list of posts", async ({
   });
   await page.goto("/");
   await page
-    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .getByRole("link", { name: /^Latest from the blog NATS JetStream/ })
     .click();
   await expect(heading).toBeVisible();
-  await page.getByRole("link", { name: "Field notes" }).click();
+  await page.getByRole("link", { name: "Blog" }).click();
   await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
   await page
     .getByRole("link", { name: "NATS JetStream between the parts" })
@@ -189,7 +192,7 @@ test("post text downloads with the blog, not with the homepage", async ({
   expect(scripts).not.toHaveLength(0);
   expect((await Promise.all(scripts)).join()).not.toContain(postText);
   await page
-    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .getByRole("link", { name: /^Latest from the blog NATS JetStream/ })
     .click();
   await expect(page.getByText(postText)).toBeVisible();
   expect((await Promise.all(scripts)).join()).toContain(postText);

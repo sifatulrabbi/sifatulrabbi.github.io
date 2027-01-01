@@ -11,12 +11,12 @@ const divider = ({ isActive }: { isActive: boolean }) =>
 const FieldNotesLayout: React.FC = () => {
   return (
     <>
-      <nav className="dividers" aria-label="Parts of the file">
+      <nav className="dividers" aria-label="Site">
         <NavLink to="/" end className={divider}>
-          Personal file
+          Portfolio
         </NavLink>
         <NavLink to="/blogs" className={divider}>
-          Field notes
+          Blog
         </NavLink>
       </nav>
       <main>

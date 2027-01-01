@@ -3,6 +3,10 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
 .dossier main { max-width: 1440px; margin-inline: auto; padding-right: 64px; }
 .dossier .ledger, .dossier .routing { --focus: var(--pen); }
 
+/* The one tab that leaves the page, so it does not look like the rest. */
+.dossier .dividers .divider-blog { margin-bottom: 20px; color: var(--stamp-red); background-color: var(--paper); }
+.dossier .divider-strip { display: contents; }
+
 .dossier .hero {
   position: relative;
   height: 100vh;
@@ -298,6 +302,24 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
 .dossier .slip-more { display: inline-block; margin-top: 12px; font-size: 14px; border-bottom: 1.5px solid currentColor; }
 
 .dossier .stamp-rec { right: 26px; top: 22px; font-size: 18px; transform: rotate(7deg); }
+
+.dossier .latest-slip {
+  position: absolute;
+  left: 44px;
+  bottom: 14px;
+  width: 512px;
+  padding: 9px 18px 10px;
+  text-decoration: none;
+  background-color: var(--card);
+  border-left: 4px solid var(--stamp-red);
+  transform: rotate(-.5deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 16px rgba(0,0,0,.24);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.dossier .latest-slip:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 14px 22px rgba(0,0,0,.3); }
+.dossier .latest-label { display: block; font-size: 14px; color: var(--ink-soft); }
+.dossier .latest-title { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--stamp-red); text-underline-offset: 3px; }
 
 .dossier .hl {
   color: inherit;
@@ -734,6 +756,7 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
 }
 
 @media (min-width: 1200px) {
+  .dossier .latest-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .dossier .actions { flex-wrap: nowrap; gap: 8px; margin-right: -20px; white-space: nowrap; }
 }
 
@@ -806,6 +829,8 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
     box-shadow: 0 18px 40px rgba(0,0,0,.4), 0 4px 0 var(--manila-shade);
   }
 
+  .dossier .latest-slip { position: relative; left: auto; bottom: auto; width: auto; grid-column: 1 / -1; margin-bottom: 14px; padding: 12px 18px 13px; }
+
   .dossier .polaroid { position: relative; left: auto; top: auto; width: auto; }
 
   .dossier .profile-card { position: relative; left: auto; top: auto; width: auto; margin-top: 18px; }
@@ -845,8 +870,21 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
   .dossier .now-grid { max-width: 900px; }
   .dossier .stamp-remote { right: 40px; top: auto; bottom: 46px; }
 }
+/* A short window has no room for eight tabs at full height. */
+@media (min-width: 1024px) and (max-height: 740px) {
+  .dossier .dividers { gap: 4px; }
+  .dossier .dividers .divider { padding-top: 10px; padding-bottom: 10px; }
+  .dossier .dividers .divider-blog { margin-bottom: 12px; }
+}
+
 @media (max-width: 1023px) {
   html.dossier { scroll-padding-top: 64px; }
+
+  /* The sections scroll beside it, so it is always there and covers none of them. */
+  .dossier .dividers { padding-inline: 0; overflow: visible; }
+  .dossier .divider-strip { padding-left: 16px; position: relative; display: flex; flex: 1; align-items: flex-end; gap: inherit; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .dossier .divider-strip::-webkit-scrollbar { display: none; }
+  .dossier .dividers .divider-blog { order: 1; z-index: 1; margin: 6px 0 0; border-top-right-radius: 0; box-shadow: -8px 0 10px -2px rgba(0,0,0,.45); }
 
   .dossier main { padding-right: 0; }
 
@@ -901,6 +939,8 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
 
   .dossier .cover { margin: 22px -8px -20px; }
   .dossier .cover-inside { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 40px 16px 30px; }
+  .dossier .latest-slip { margin-bottom: 46px; }
+  .dossier .divider-strip { padding-left: 12px; }
   .dossier .polaroid { width: min(230px, 70%); padding: 12px 12px 46px; margin-left: 6px; z-index: 2; }
   .dossier .profile-card { margin: -4px 0 0 12px; font-size: 16px; transform: rotate(1.6deg); z-index: 3; }
   .dossier .profile-card dl { grid-template-columns: 78px minmax(0, 1fr); }

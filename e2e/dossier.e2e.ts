@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { sections } from "../src/content/dossier";
+import { postPath, posts } from "../src/content/posts";
 
 const tab = (page: Page, id: string) => page.locator(`#tab-${id}`);
 const panel = (page: Page, id: string) => page.locator(`#case-${id}`);
@@ -20,6 +21,7 @@ test("renders every section in the prototype's order", async ({ page }) => {
     await expect(page.locator(`#${section.id}`)).not.toBeEmpty();
   }
   await expect(page.locator(".dividers .divider")).toHaveText([
+    "Blog",
     "Subject",
     "References",
     "Cases",
@@ -29,6 +31,63 @@ test("renders every section in the prototype's order", async ({ page }) => {
     "Contact",
   ]);
 });
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 844],
+  [1023, 800],
+  [1024, 620],
+  [1440, 900],
+] as const) {
+  test(`the blog is one click away anywhere on the page at ${width}x${height}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const tabs = page.getByRole("navigation", { name: "Sections of the file" });
+    const blog = tabs.getByRole("link", { name: "Blog" });
+    for (const section of ["#subject", "#record", "#contact"]) {
+      await page.locator(section).scrollIntoViewIfNeeded();
+      await expect(blog).toBeInViewport({ ratio: 0.85 });
+    }
+    const a = (await blog.boundingBox())!;
+    for (const tab of await tabs.locator("[data-target]").all()) {
+      await tab.evaluate((el) =>
+        el.scrollIntoView({ block: "nearest", behavior: "instant" }),
+      );
+      await expect(tab).toBeInViewport({ ratio: 0.85 });
+      const b = (await tab.boundingBox())!;
+      const apart = b.x + b.width <= a.x + 1 || b.y >= a.y + a.height;
+      expect(apart, `${await tab.textContent()} is clear of Blog`).toBe(true);
+    }
+    await blog.click();
+    await expect(page).toHaveURL(/\/blogs$/);
+  });
+}
+
+for (const width of [320, 390, 768, 1100, 1200, 1440]) {
+  test(`the newest post has a slip that covers nothing at ${width}px`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const slip = page.locator("#subject .latest-slip");
+    await expect(slip).toHaveAttribute("href", postPath(posts[0]));
+    const a = (await slip.boundingBox())!;
+    for (const other of [".actions", ".clip", ".polaroid", ".ref-slip"]) {
+      const b = (await page.locator(`#subject ${other}`).boundingBox())!;
+      const apart =
+        a.x + a.width <= b.x ||
+        b.x + b.width <= a.x ||
+        a.y + a.height <= b.y ||
+        b.y + b.height <= a.y;
+      expect(apart, other).toBe(true);
+    }
+  });
+}
 
 test("sets the prototype's title and description", async ({ page }) => {
   await page.goto("/");
