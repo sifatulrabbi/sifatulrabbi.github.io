@@ -1,6 +1,8 @@
 import React from "react";
 import { references } from "@/content/references";
+import { Letter } from "../Letter";
 import { LetterLink } from "../LetterDialog";
+import { letterHash } from "../letters";
 import { BandHead, type SectionProps } from "../parts";
 import { typographic } from "../text";
 import ToptalBadge from "../ToptalBadge";
@@ -26,6 +28,15 @@ const References: React.FC<SectionProps> = ({ section }) => (
       </ul>
       <ToptalBadge />
     </div>
+    <noscript>
+      <div className="open-letters">
+        {references.map((reference) => (
+          <div key={reference.name} id={letterHash(reference).slice(1)}>
+            <Letter reference={reference} />
+          </div>
+        ))}
+      </div>
+    </noscript>
   </section>
 );
 

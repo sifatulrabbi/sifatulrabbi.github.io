@@ -1089,18 +1089,13 @@ html.dossier[data-settled] { scroll-behavior: smooth; }
   .dossier .main-sheet > .summary { animation-delay: .72s; }
   .dossier .main-sheet > .fields { animation-delay: .78s; }
   .dossier .main-sheet > .actions { animation-delay: .9s; }
-  .dossier.reveal .cover.rv:not(.is-in),
-  .dossier.reveal .polaroid.rv:not(.is-in),
-  .dossier.reveal .profile-card.rv:not(.is-in),
-  .dossier.reveal .ref-slip.rv:not(.is-in) { opacity: 0; }
-  .dossier.reveal .cover.rv.is-in {
-    transform-origin: 50% 0;
-    animation: rv-unfold .75s cubic-bezier(.25,.7,.25,1) var(--rv-delay, 0ms) backwards;
-  }
-  .dossier.reveal .polaroid.rv.is-in { animation-name: rv-deal; animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.8,.25,1); --rv-rot: -7deg; }
-  .dossier.reveal .profile-card.rv.is-in { animation-name: rv-deal; animation-duration: .55s; animation-timing-function: cubic-bezier(.2,.8,.25,1); --rv-rot: 6deg; }
-  .dossier.reveal .ref-slip.rv.is-in { animation-name: rv-rise-far; animation-duration: .6s; animation-timing-function: cubic-bezier(.2,.8,.25,1); }
-  .dossier.reveal .ref-slip.rv.is-in .stamp { --rv-extra: .5s; animation-name: rv-stamp; animation-duration: .4s; animation-timing-function: cubic-bezier(.3,1.4,.5,1); }
+  /* These play when the page opens, or again on scroll for a reader who had not reached them. */
+  .dossier .cover { transform-origin: 50% 0; animation: rv-unfold .75s cubic-bezier(.25,.7,.25,1) var(--rv-delay, .48s) backwards; }
+  .dossier .polaroid { animation: rv-deal .55s cubic-bezier(.2,.8,.25,1) var(--rv-delay, .88s) backwards; --rv-rot: -7deg; }
+  .dossier .profile-card { animation: rv-deal .55s cubic-bezier(.2,.8,.25,1) var(--rv-delay, 1.02s) backwards; --rv-rot: 6deg; }
+  .dossier .ref-slip { animation: rv-rise-far .6s cubic-bezier(.2,.8,.25,1) var(--rv-delay, 1.16s) backwards; }
+  .dossier .ref-slip .stamp { --rv-extra: .5s; animation: rv-stamp .4s cubic-bezier(.3,1.4,.5,1) calc(var(--rv-delay, 1.16s) + var(--rv-extra)) backwards; }
+  .dossier.reveal :is(.cover, .polaroid, .profile-card, .ref-slip).rv:not(.is-in) { opacity: 0; animation: none; }
   .dossier .main-sheet .stamp-open { animation-delay: 1.5s; }
 }
 
@@ -1412,4 +1407,16 @@ html.dossier:has(.letter-dialog[open]) { overflow: hidden; }
 @keyframes refold-bottom {
   0% { visibility: visible; transform: rotateX(0deg); animation-timing-function: cubic-bezier(.5,0,.6,1); }
   35%, 100% { visibility: visible; transform: rotateX(180deg); }
+}
+
+/* Without scripts no tab opens a case and no link opens a letter, so both lie open. */
+.dossier .open-letters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 40px; max-width: 1240px; margin-top: 56px; }
+@media (scripting: none) {
+  .dossier .case[hidden] { display: block; }
+  .dossier .case + .case { margin-top: 40px; }
+  .dossier .case-stack::before, .dossier .case-stack::after, .dossier .ledger-hint { display: none; }
+  .dossier .ledger { pointer-events: none; }
+}
+@media (max-width: 1023px) {
+  .dossier .open-letters { grid-template-columns: minmax(0, 1fr); }
 }
