@@ -8,9 +8,10 @@ import {
 export default [
   layout("layouts/DeskLayout.tsx", [
     index("modules/Dossier/DossierPage.tsx"),
-    route("blogs", "layouts/FieldNotesLayout.tsx", [
-      index("modules/Blogs/BrowseBlogsPage.tsx"),
-      route("read/:articleid", "modules/Blogs/ReadBlogsPage.tsx"),
+    layout("layouts/FieldNotesLayout.tsx", [
+      route("blogs", "modules/Blogs/BrowseBlogsPage.tsx"),
+      route("blogs/read/:articleid", "modules/Blogs/ReadBlogsPage.tsx"),
+      route("*", "modules/NotOnFile/route.tsx"),
     ]),
   ]),
   route("terminal", "layouts/TerminalLayout.tsx", [

@@ -170,12 +170,6 @@
 .field-notes .post-neighbours span { display: block; margin-bottom: 4px; font-size: 14.5px; color: var(--ink-soft); }
 .field-notes .post-neighbours a { font-weight: 700; font-size: 18px; line-height: 1.35; }
 
-/* An address with no post behind it */
-
-.field-notes .not-on-file { max-width: 620px; padding: 48px 56px 56px; }
-.field-notes .not-on-file h1 { margin: 0 0 14px; font-family: var(--type); font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; }
-.field-notes .not-on-file p { margin: 0 0 28px; font-family: var(--serif); font-size: 19px; line-height: 1.5; text-wrap: pretty; }
-
 @media (max-width: 1199px) {
   .field-notes .post-desk { grid-template-columns: minmax(0, 1fr) 232px; gap: 32px; }
   .field-notes .post { padding: 44px 44px 64px 64px; background-image: var(--grain), linear-gradient(90deg, transparent 32px, var(--margin-rule-soft) 32px, var(--margin-rule-soft) 34px, transparent 34px); }
@@ -216,9 +210,6 @@
   .field-notes .post-end .pen { font-size: 22px; }
   .field-notes .post-neighbours { grid-template-columns: 1fr; margin-top: 36px; }
   .field-notes .post-neighbours p:last-child:not(:first-child) { text-align: left; }
-  .field-notes .not-on-file { padding: 28px 22px 32px; }
-  .field-notes .not-on-file h1 { font-size: 34px; }
-  .field-notes .not-on-file p { font-size: 18px; }
 }
 
 @media print {

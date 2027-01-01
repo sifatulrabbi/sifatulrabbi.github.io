@@ -13,10 +13,11 @@ export default defineConfig({
     channel: "chrome",
   },
   webServer: {
-    command: `bunx react-router build && bun e2e/serve.ts .e2e/build/client ${port}`,
+    command: `bunx react-router build && bun e2e/serve.ts .e2e/build/client ${port} ${port + 1}`,
     env: { BUILD_DIRECTORY: ".e2e/build" },
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     timeout: 120_000,
+    gracefulShutdown: { signal: "SIGTERM", timeout: 5_000 },
   },
 });

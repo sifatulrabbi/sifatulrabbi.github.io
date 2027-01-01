@@ -36,6 +36,7 @@ export function pageMeta({
   return [
     { title },
     { name: "description", content: description },
+    { name: "robots", content: url ? "index, follow" : "noindex" },
     ...(url
       ? [
           { tagName: "link", rel: "canonical", href: url },
