@@ -2,8 +2,8 @@
 export const notOnFile = {
   title: "Not on file",
   text: "Nothing is filed at this address. Check it for a typo, or start again from one of these.",
-  toPersonalFile: "Open the personal file",
-  toFieldNotes: "See all field notes",
+  toPortfolio: "Open the portfolio",
+  toBlog: "See all posts",
 };
 
 /** The browser title and description of that address. */

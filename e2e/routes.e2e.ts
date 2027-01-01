@@ -139,7 +139,7 @@ test("the list and a post leave no styles on each other", async ({ page }) => {
   await expect(post).toBeVisible();
   expect(await pageLook(page)).toEqual(directPost);
 
-  await page.getByRole("link", { name: "Field notes" }).press("Enter");
+  await page.getByRole("link", { name: "Blog" }).press("Enter");
   await expect(list).toBeVisible();
   expect(await pageLook(page)).toEqual(directList);
 });
@@ -170,7 +170,7 @@ test("a post opens from the homepage and from the list of posts", async ({
     .getByRole("link", { name: "NATS JetStream between the parts" })
     .click();
   await expect(heading).toBeVisible();
-  await page.getByRole("link", { name: "Field notes" }).click();
+  await page.getByRole("link", { name: "Blog" }).click();
   await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
   await page
     .getByRole("link", { name: "NATS JetStream between the parts" })

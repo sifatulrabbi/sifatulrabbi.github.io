@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { notOnFile } from "@/content/notOnFile";
 import "./notOnFile.css";
 
-const { title, text, toPersonalFile, toFieldNotes } = notOnFile;
+const { title, text, toPortfolio, toBlog } = notOnFile;
 
 const NotOnFile: React.FC = () => {
   return (
@@ -12,10 +12,10 @@ const NotOnFile: React.FC = () => {
       <p>{text}</p>
       <div className="ways-back">
         <Link to="/" className="btn-ink">
-          {toPersonalFile}
+          {toPortfolio}
         </Link>
         <Link to="/blogs" className="btn-plain">
-          {toFieldNotes}
+          {toBlog}
         </Link>
       </div>
     </section>

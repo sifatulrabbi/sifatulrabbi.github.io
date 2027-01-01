@@ -21,10 +21,10 @@ test.describe("with JavaScript off", () => {
         "background-color",
         "rgb(18, 59, 58)",
       );
-      await page.getByRole("link", { name: "See all field notes" }).click();
+      await page.getByRole("link", { name: "See all posts" }).click();
       await expect(page).toHaveURL("/blogs");
       await page.goBack();
-      await page.getByRole("link", { name: "Open the personal file" }).click();
+      await page.getByRole("link", { name: "Open the portfolio" }).click();
       await expect(page).toHaveURL("/");
     });
 });
@@ -77,7 +77,7 @@ for (const address of addresses)
       expect(await look()).toEqual(before);
       expect(problems).toEqual([]);
 
-      await page.getByRole("link", { name: "Open the personal file" }).click();
+      await page.getByRole("link", { name: "Open the portfolio" }).click();
       await expect(page).toHaveTitle("Sifatul Rabbi, personal file");
       await expect(page.locator("html")).toHaveClass(/dossier/);
     });

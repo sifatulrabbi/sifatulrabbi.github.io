@@ -3,7 +3,7 @@ import { postPath, posts } from "../src/content/posts";
 
 const sheets = (page: Page) => page.locator(".post-sheet");
 
-test("the list is titled Field notes and leads back to the personal file", async ({
+test("the list is titled Field notes and leads back to the portfolio", async ({
   page,
 }) => {
   await page.goto("/blogs");
@@ -11,7 +11,7 @@ test("the list is titled Field notes and leads back to the personal file", async
   await expect(
     page.getByRole("heading", { level: 1, name: "Field notes" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Personal file" }).click();
+  await page.getByRole("link", { name: "Portfolio" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page).toHaveTitle("Sifatul Rabbi, personal file");
   await expect(page.locator("html")).toHaveClass("desk dossier reveal");
@@ -71,7 +71,7 @@ test("the list opens at the top, coming from far down a post", async ({
   await expect(page.getByRole("table")).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 3000));
   await page
-    .getByRole("link", { name: "Field notes" })
+    .getByRole("link", { name: "Blog" })
     .evaluate((link: HTMLAnchorElement) => link.click());
   await expect(sheets(page).first()).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -85,7 +85,7 @@ test("the homepage opens at the top, coming from far down the list", async ({
   await expect(sheets(page).first()).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 400));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await page.getByRole("link", { name: "Personal file" }).click();
+  await page.getByRole("link", { name: "Portfolio" }).click();
   await expect(page).toHaveTitle("Sifatul Rabbi, personal file");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });

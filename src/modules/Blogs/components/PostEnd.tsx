@@ -25,7 +25,7 @@ const PostEnd: React.FC<{ post: Post }> = ({ post }) => {
         {profile.name}, <a href={mailto}>{profile.contact.email}</a>
       </p>
       {(previous || next) && (
-        <nav className="post-neighbours" aria-label="More field notes">
+        <nav className="post-neighbours" aria-label="More posts">
           {previous && <Neighbour label="Previous post" post={previous} />}
           {next && <Neighbour label="Next post" post={next} />}
         </nav>
