@@ -1,8 +1,8 @@
 import {
+  dossierMeta,
   fileLabel,
   coverLabel,
   figureSpacing,
-  pageMeta,
   sentenceList,
   spokenLanguages,
   splitEmphasis,
@@ -84,7 +84,7 @@ test("a figure's number and unit are held together by a thin space", () => {
 });
 
 test("the page title and description match the prototype", () => {
-  expect(pageMeta).toEqual({
+  expect(dossierMeta).toEqual({
     title: "Sifatul Rabbi, personal file",
     description:
       "Sifatul Rabbi, Software Engineer (AI & Full-stack). Builds AI agents and the products around them, end to end, for startups people actually use.",

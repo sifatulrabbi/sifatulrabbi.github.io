@@ -75,6 +75,7 @@
 }
 .shell-clock time {
   color: var(--text);
+  min-width: 8ch; /* The time arrives after the page. */
 }
 .shell-bar a {
   color: var(--violet);

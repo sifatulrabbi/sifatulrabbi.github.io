@@ -60,7 +60,7 @@ test("the page source carries the Toptal link without JavaScript", async ({
   const page = await context.newPage();
   await page.goto(baseURL!);
   await expect(
-    page.getByRole("link", { name: /vetted by Toptal/ }),
+    page.getByRole("link", { name: "Hire me through Toptal" }),
   ).toBeVisible();
   await context.close();
 });

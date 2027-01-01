@@ -26,7 +26,7 @@
 /* The contents: a card beside the sheet, or a fold above the text */
 
 @media (prefers-reduced-motion: no-preference) {
-  html.field-notes:has(.post) { scroll-behavior: smooth; }
+  html.field-notes[data-settled]:has(.post) { scroll-behavior: smooth; }
 }
 
 .field-notes .post-body :is(h2, h3, h4, h5, h6) { scroll-margin-top: 32px; }

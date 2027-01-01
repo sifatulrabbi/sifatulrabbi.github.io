@@ -6,13 +6,16 @@ module.exports = {
         "plugin:@typescript-eslint/recommended",
         "plugin:react-hooks/recommended",
     ],
-    ignorePatterns: ["dist", "*.cjs"],
+    ignorePatterns: ["dist", "build", ".react-router", ".e2e", "*.cjs"],
     parser: "@typescript-eslint/parser",
     plugins: ["react-refresh"],
     rules: {
         "react-refresh/only-export-components": [
             "warn",
-            { allowConstantExport: true, allowExportNames: ["handle"] },
+            {
+                allowConstantExport: true,
+                allowExportNames: ["handle", "meta", "clientLoader"],
+            },
         ],
         "@typescript-eslint/no-explicit-any": ["off"],
     },
