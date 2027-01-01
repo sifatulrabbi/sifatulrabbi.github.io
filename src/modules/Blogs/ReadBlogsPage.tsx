@@ -1,12 +1,12 @@
 import React from "react";
 import { useParams, type MetaFunction } from "react-router";
-import { fieldNotes } from "@/content/dossier";
+import { notOnFile } from "@/content/notOnFile";
 import { postBody } from "@/content/postBodies";
 import { posts, type Post } from "@/content/posts";
 import { typographic } from "@/modules/Dossier/text";
+import NotOnFile from "@/modules/NotOnFile/NotOnFile";
 import { pageMeta } from "@/pageMeta";
 import { ContentsCard, FoldedContents } from "./components/Contents";
-import NotOnFile from "./components/NotOnFile";
 import PostEnd from "./components/PostEnd";
 import PostFacts from "./components/PostFacts";
 import { postLabels } from "./postLabels";
@@ -17,10 +17,9 @@ const findPost = (id?: string) => posts.find((post) => post.id === id);
 
 export const meta: MetaFunction = ({ params }) => {
   const post = findPost(params.articleid);
-  const { title, text } = fieldNotes.notOnFile;
   return pageMeta({
-    title: `${post?.title ?? title} · Sifatul Rabbi`,
-    description: post?.summary ?? text,
+    title: `${post?.title ?? notOnFile.title} · Sifatul Rabbi`,
+    description: post?.summary ?? notOnFile.text,
   });
 };
 
