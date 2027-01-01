@@ -31,10 +31,22 @@ export type CaseTabs = ReturnType<typeof useCaseTabs>;
 export function useCaseTabs() {
   const [active, setActive] = useState<CaseId>(stories[0].id);
   const [pulls, setPulls] = useState(0);
+  const [asked, setAsked] = useState<CaseId>();
   const tabs = useRef(new Map<CaseId, HTMLButtonElement>());
 
-  // Rendering does not read the address, so the page can also be built ahead.
-  useLayoutEffect(() => setActive(caseFromHash(window.location.hash)), []);
+  // The built HTML has the first case open. The browser cannot go to a case
+  // that is still closed, so the page opens it, then goes there.
+  useLayoutEffect(() => {
+    const id = caseFromHash(window.location.hash);
+    if (id === stories[0].id) return;
+    setActive(id);
+    setAsked(id);
+  }, []);
+  useLayoutEffect(() => {
+    if (!asked) return;
+    const panel = document.getElementById(panelId(asked));
+    panel?.scrollIntoView({ behavior: "instant" });
+  }, [asked]);
 
   const select = useCallback((id: CaseId, focus?: FocusOptions) => {
     setActive(id);

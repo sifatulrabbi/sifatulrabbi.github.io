@@ -26,6 +26,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["src", "scripts"],
+  "include": ["src", "scripts", "react-router.config.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

@@ -1,6 +1,15 @@
 import React, { useState } from "react";
 import { htmlToMarkdown } from "./markdownFromHtml";
+import ToolIntro from "./ToolIntro";
+import { markdownConverter } from "./tools";
 import { useCopy } from "./useCopy";
+
+/** Keeps the tool out of the page's HTML: a route with only a client loader renders in the browser. */
+export const clientLoader = () => null;
+
+export const HydrateFallback: React.FC = () => (
+  <ToolIntro tool={markdownConverter} />
+);
 
 const HTMLToMarkdown: React.FC = () => {
   const [htmlContent, setHtmlContent] = useState("");
@@ -9,6 +18,7 @@ const HTMLToMarkdown: React.FC = () => {
 
   return (
     <>
+      <ToolIntro tool={markdownConverter} />
       <textarea
         value={htmlContent}
         onChange={(e) => setHtmlContent(e.target.value)}

@@ -106,20 +106,6 @@ test("focusing a post keeps its title clear of the sticky tabs", async ({
   expect(title.y).toBeGreaterThanOrEqual(tabs.y + tabs.height);
 });
 
-for (const path of ["/blogs", postPath(posts[0])]) {
-  test(`a direct visit to ${path} is on the desk before any script runs`, async ({
-    page,
-  }) => {
-    await page.route("**/*.js", (route) => route.abort());
-    await page.goto(path);
-    await expect(page.locator("#root")).toBeEmpty();
-    await expect(page.locator("body")).toHaveCSS(
-      "background-color",
-      "rgb(18, 59, 58)",
-    );
-  });
-}
-
 test("the list does not scroll sideways", async ({ page }) => {
   await page.goto("/blogs");
   await expect(sheets(page).first()).toBeVisible();

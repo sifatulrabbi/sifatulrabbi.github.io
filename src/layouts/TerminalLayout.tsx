@@ -13,7 +13,7 @@ function DhakaClock() {
   return (
     <span className="shell-clock">
       <Clock size="1em" aria-hidden="true" />
-      Dhaka <time>{time}</time>
+      Dhaka <time>{time || "\u00a0"}</time>
     </span>
   );
 }

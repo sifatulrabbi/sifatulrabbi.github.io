@@ -54,7 +54,7 @@ export function figureSpacing(figure: string): string {
   return figure.replace(/(\d) ([A-Za-z])/g, "$1 $2");
 }
 
-export const pageMeta = {
+export const dossierMeta = {
   title: `${profile.name}, personal file`,
   description: `${profile.name}, ${profile.hero.title}. ${profile.oneLiner}`,
 };

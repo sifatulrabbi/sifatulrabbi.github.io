@@ -2,36 +2,19 @@ import { memo, useEffect, useRef } from "react";
 import DOMPurify from "dompurify";
 import { CornerDownLeft } from "lucide-react";
 import { useStore } from "zustand";
-import { aboutMe, profile } from "@/content/profile";
+import { aboutMe } from "@/content/profile";
 import type { TerminalHistory } from "@/types";
-import { ASCII_ART, AVAILABLE_COMMANDS } from "../data/aboutMe";
+import { AVAILABLE_COMMANDS } from "../data/aboutMe";
 import { useCommandRecall } from "../hooks/useCommandRecall";
 import { useFollowLog } from "../hooks/useFollowLog";
 import type { TerminalSessionStore } from "../terminalSession";
+import Welcome from "./Welcome";
 
 function Prompt({ pwd }: { pwd: string }) {
   return (
     <span className="shell-path">
       {pwd.slice(pwd.indexOf("~"))} <b>$</b>
     </span>
-  );
-}
-
-function Welcome() {
-  return (
-    <div className="shell-welcome">
-      <h1 aria-label={profile.name}>
-        <span aria-hidden="true">{ASCII_ART}</span>
-      </h1>
-      <div className="shell-intro">
-        <p className="shell-role">
-          <strong>{profile.hero.title}</strong>
-          <span>{profile.hero.focus}</span>
-        </p>
-        <p>{aboutMe(new Date())}</p>
-        <p className="shell-availability">{profile.availability}</p>
-      </div>
-    </div>
   );
 }
 
@@ -74,7 +57,7 @@ export default function TerminalBody({ session }: Props) {
         aria-label="Terminal history"
         tabIndex={0}
       >
-        <Welcome />
+        <Welcome about={aboutMe(new Date())} />
         {history.map((entry, i) => (
           <Result key={i} entry={entry} />
         ))}

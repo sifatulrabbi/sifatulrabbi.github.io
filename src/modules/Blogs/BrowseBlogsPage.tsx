@@ -1,16 +1,14 @@
 import React from "react";
 import { fieldNotes } from "@/content/dossier";
 import { posts } from "@/content/posts";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageMeta } from "@/pageMeta";
 import PostSheet from "./components/PostSheet";
 import UpcomingCard from "./components/UpcomingCard";
 
-const BrowseBlogsPage: React.FC = () => {
-  usePageMeta({
-    title: "Blog · Sifatul Rabbi",
-    description: fieldNotes.about,
-  });
+export const meta = () =>
+  pageMeta({ title: "Blog · Sifatul Rabbi", description: fieldNotes.about });
 
+const BrowseBlogsPage: React.FC = () => {
   return (
     <>
       <header className="notes-head">

@@ -1,5 +1,12 @@
 import React, { useState } from "react";
 import { sanitizeForPreview } from "./pastedHtml";
+import ToolIntro from "./ToolIntro";
+import { htmlViewer } from "./tools";
+
+/** Keeps the tool out of the page's HTML: a route with only a client loader renders in the browser. */
+export const clientLoader = () => null;
+
+export const HydrateFallback: React.FC = () => <ToolIntro tool={htmlViewer} />;
 
 const HTMLViewer: React.FC = () => {
   const [htmlContent, setHtmlContent] = useState("");
@@ -8,6 +15,7 @@ const HTMLViewer: React.FC = () => {
 
   return (
     <>
+      <ToolIntro tool={htmlViewer} />
       <textarea
         value={htmlContent}
         onChange={(e) => setHtmlContent(e.target.value)}

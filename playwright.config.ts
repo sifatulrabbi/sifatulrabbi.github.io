@@ -13,7 +13,8 @@ export default defineConfig({
     channel: "chrome",
   },
   webServer: {
-    command: `bunx vite build --outDir .e2e/build --emptyOutDir && bunx vite preview --outDir .e2e/build --port ${port} --strictPort`,
+    command: `bunx react-router build && bun e2e/serve.ts .e2e/build/client ${port}`,
+    env: { BUILD_DIRECTORY: ".e2e/build" },
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     timeout: 120_000,

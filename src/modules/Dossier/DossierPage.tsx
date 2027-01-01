@@ -1,6 +1,6 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import { dividers, sections, type SectionId } from "@/content/dossier";
-import { usePageMeta } from "@/hooks/usePageMeta";
+import { pageMeta } from "@/pageMeta";
 import type { RouteHandle } from "@/routeTheme";
 import "./dossier.css";
 import type { SectionProps } from "./parts";
@@ -14,7 +14,7 @@ import References from "./sections/References";
 import Skills from "./sections/Skills";
 import Subject from "./sections/Subject";
 import { LetterDialog } from "./LetterDialog";
-import { pageMeta } from "./text";
+import { dossierMeta } from "./text";
 import { useCaseTabs, type CaseTabs } from "./useCaseTabs";
 import {
   useRevealOnScroll,
@@ -23,6 +23,8 @@ import {
 } from "./useDeskMotion";
 
 export const handle: RouteHandle = { theme: "dossier" };
+
+export const meta = () => pageMeta(dossierMeta);
 
 const rendered: Record<
   SectionId,
@@ -39,24 +41,12 @@ const rendered: Record<
   contact: Contact,
 };
 
-/** Goes to the section in the address. Kept as state, so it scrolls only after `useCaseTabs` has opened the case. */
-function useHashOnArrival() {
-  const [id, setId] = useState("");
-  useLayoutEffect(() => setId(window.location.hash.slice(1)), []);
-  useEffect(() => {
-    if (id)
-      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
-  }, [id]);
-}
-
 const DossierPage: React.FC = () => {
   const main = useRef<HTMLElement>(null);
   const strip = useRef<HTMLElement>(null);
   const tabs = useCaseTabs();
 
-  usePageMeta(pageMeta);
   useRevealOnScroll(main);
-  useHashOnArrival();
   const active = useScrollSpy(main, dividers[0].id);
   useStripFollows(strip, active);
 
