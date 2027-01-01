@@ -109,6 +109,17 @@ test("only files with a hash in their name are cached for a year", async ({
   expect(await cached("/logo.png")).toBeUndefined();
 });
 
+for (const [path, type] of [
+  ["/sitemap.xml", "text/xml"],
+  ["/robots.txt", "text/plain"],
+])
+  test(`${path} is ${type}, and is not kept for long`, async ({ request }) => {
+    const response = await ask(request, path);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toBe(type);
+    expect(response.headers()).not.toHaveProperty("cache-control");
+  });
+
 test("/.well-known/ serves its files", async ({ request }) => {
   const response = await ask(request, "/.well-known/discord");
   expect(response.status()).toBe(200);
