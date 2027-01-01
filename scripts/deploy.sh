@@ -11,6 +11,8 @@ bun run test
 rm -rf "$next"
 BUILD_DIRECTORY="$next" bun run build
 
+# Stopping between the two moves would leave the site with no files at all.
+trap '' HUP INT TERM
 rm -rf "$previous"
 if [ -d build ]; then mv build "$previous"; fi
 if ! mv "$next" build; then
