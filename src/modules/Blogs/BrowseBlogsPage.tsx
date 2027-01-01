@@ -6,7 +6,11 @@ import PostSheet from "./components/PostSheet";
 import UpcomingCard from "./components/UpcomingCard";
 
 export const meta = () =>
-  pageMeta({ title: "Blog · Sifatul Rabbi", description: fieldNotes.about });
+  pageMeta({
+    title: "Blog · Sifatul Rabbi",
+    description: fieldNotes.about,
+    path: "/blogs",
+  });
 
 const BrowseBlogsPage: React.FC = () => {
   return (

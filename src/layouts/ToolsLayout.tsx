@@ -1,13 +1,8 @@
 import React from "react";
 import { Link, Outlet } from "react-router";
-import { about } from "@/modules/LiveApps/tools";
-import { pageMeta } from "@/pageMeta";
 import type { RouteHandle } from "@/routeTheme";
 
 export const handle: RouteHandle = { theme: "light" };
-
-export const meta = () =>
-  pageMeta({ title: "Live apps · Sifatul Rabbi", description: about });
 
 const ToolsLayout: React.FC = () => {
   return (

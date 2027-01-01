@@ -24,7 +24,7 @@ import {
 
 export const handle: RouteHandle = { theme: "dossier" };
 
-export const meta = () => pageMeta(dossierMeta);
+export const meta = () => pageMeta({ ...dossierMeta, path: "/" });
 
 const rendered: Record<
   SectionId,
