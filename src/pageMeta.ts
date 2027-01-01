@@ -14,6 +14,8 @@ export type PageMeta = {
   path?: string;
   /** Marks the page as this post's article, with its own share card. */
   post?: Post;
+  /** Who or what the page is about, from `structuredData.ts`. */
+  structuredData?: object;
 };
 
 /**
@@ -25,6 +27,7 @@ export function pageMeta({
   description,
   path,
   post,
+  structuredData,
 }: PageMeta): MetaDescriptor[] {
   const url = path && canonicalUrl(path);
   const image = canonicalUrl(shareCardPath(post));
@@ -59,5 +62,7 @@ export function pageMeta({
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
     { name: "twitter:image:alt", content: imageAlt },
+
+    ...(structuredData ? [{ "script:ld+json": structuredData }] : []),
   ];
 }

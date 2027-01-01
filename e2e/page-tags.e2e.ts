@@ -7,13 +7,14 @@ const pageTags = (page: Page) =>
   page.evaluate(() =>
     [
       ...document.querySelectorAll(
-        "title, meta[name]:not([name=viewport]), meta[property], link[rel=canonical]",
+        "title, meta[name]:not([name=viewport]), meta[property], link[rel=canonical], script[type='application/ld+json']",
       ),
     ]
       .map((el) => [
         el.getAttribute("name") ??
           el.getAttribute("property") ??
           el.getAttribute("rel") ??
+          el.getAttribute("type") ??
           "title",
         el.getAttribute("content") ?? el.getAttribute("href") ?? el.textContent,
       ])
