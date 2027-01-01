@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { htmlToMarkdown } from "./markdownFromHtml";
 import ToolIntro from "./ToolIntro";
-import { markdownConverter } from "./tools";
+import { markdownConverter, toolMeta } from "./tools";
 import { useCopy } from "./useCopy";
+
+export const meta = () => toolMeta(markdownConverter);
 
 /** Keeps the tool out of the page's HTML: a route with only a client loader renders in the browser. */
 export const clientLoader = () => null;

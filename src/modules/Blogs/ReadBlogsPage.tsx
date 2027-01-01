@@ -2,7 +2,7 @@ import React from "react";
 import { useParams, type MetaFunction } from "react-router";
 import { fieldNotes } from "@/content/dossier";
 import { postBody } from "@/content/postBodies";
-import { posts, type Post } from "@/content/posts";
+import { postPath, posts, type Post } from "@/content/posts";
 import { typographic } from "@/modules/Dossier/text";
 import { pageMeta } from "@/pageMeta";
 import { ContentsCard, FoldedContents } from "./components/Contents";
@@ -21,6 +21,8 @@ export const meta: MetaFunction = ({ params }) => {
   return pageMeta({
     title: `${post?.title ?? title} · Sifatul Rabbi`,
     description: post?.summary ?? text,
+    path: post && postPath(post),
+    post,
   });
 };
 
