@@ -139,6 +139,9 @@ test.describe("the page flow", () => {
 });
 
 test.describe("every entry point opens the right letter", () => {
+  // A click can land on the folder's cover while it is still opening.
+  test.use({ reducedMotion: "reduce" });
+
   const entries: [string, Author, (page: Page) => Promise<unknown>][] = [
     ["Evrard's envelope", "evrard", (page) => chip(page, "evrard").click()],
     ["Paul's envelope", "paul", (page) => chip(page, "paul").click()],
