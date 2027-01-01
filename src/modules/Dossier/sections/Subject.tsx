@@ -1,5 +1,10 @@
 import React from "react";
-import { featuredReference, resumeRequest } from "@/content/dossier";
+import { Link } from "react-router";
+import {
+  featuredReference,
+  fieldNotes,
+  resumeRequest,
+} from "@/content/dossier";
 import { shortNotes } from "@/content/notes";
 import { profile } from "@/content/profile";
 import { attribution } from "@/content/references";
@@ -101,6 +106,12 @@ const Subject: React.FC = () => {
           </div>
           <div className="cover-face cover-inside">
             <div className="coffee-ring" aria-hidden="true"></div>
+            <Link to={fieldNotes.latest.path} className="latest-slip">
+              <span className="latest-label">{fieldNotes.latestLabel}</span>{" "}
+              <span className="latest-title">
+                {typographic(fieldNotes.latest.title)}
+              </span>
+            </Link>
             <figure className="polaroid">
               <div className="clip" aria-hidden="true"></div>
               <img

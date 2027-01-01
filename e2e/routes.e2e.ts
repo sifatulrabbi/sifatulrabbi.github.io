@@ -167,7 +167,7 @@ test("a post opens from the homepage and from the list of posts", async ({
   });
   await page.goto("/");
   await page
-    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .getByRole("link", { name: /^Latest from the blog NATS JetStream/ })
     .click();
   await expect(heading).toBeVisible();
   await page.getByRole("link", { name: "Blog" }).click();
@@ -192,7 +192,7 @@ test("post text downloads with the blog, not with the homepage", async ({
   expect(scripts).not.toHaveLength(0);
   expect((await Promise.all(scripts)).join()).not.toContain(postText);
   await page
-    .getByRole("link", { name: "NATS JetStream between the parts" })
+    .getByRole("link", { name: /^Latest from the blog NATS JetStream/ })
     .click();
   await expect(page.getByText(postText)).toBeVisible();
   expect((await Promise.all(scripts)).join()).toContain(postText);

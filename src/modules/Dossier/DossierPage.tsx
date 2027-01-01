@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { Link } from "react-router";
 import { dividers, sections, type SectionId } from "@/content/dossier";
 import { pageMeta } from "@/pageMeta";
 import { profilePage } from "@/structuredData";
@@ -45,7 +46,7 @@ const rendered: Record<
 
 const DossierPage: React.FC = () => {
   const main = useRef<HTMLElement>(null);
-  const strip = useRef<HTMLElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const tabs = useCaseTabs();
 
   useRevealOnScroll(main);
@@ -54,17 +55,22 @@ const DossierPage: React.FC = () => {
 
   return (
     <LetterDialog>
-      <nav className="dividers" aria-label="Sections of the file" ref={strip}>
-        {dividers.map((d) => (
-          <a
-            key={d.id}
-            href={`#${d.id}`}
-            className={`divider${d.id === active ? " is-active" : ""}`}
-            data-target={d.id}
-          >
-            {d.label}
-          </a>
-        ))}
+      <nav className="dividers" aria-label="Sections of the file">
+        <Link to="/blogs" className="divider divider-blog">
+          Blog
+        </Link>
+        <div className="divider-strip" ref={strip}>
+          {dividers.map((d) => (
+            <a
+              key={d.id}
+              href={`#${d.id}`}
+              className={`divider${d.id === active ? " is-active" : ""}`}
+              data-target={d.id}
+            >
+              {d.label}
+            </a>
+          ))}
+        </div>
       </nav>
       <main ref={main}>
         {sections.map((section) => {

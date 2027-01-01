@@ -36,6 +36,7 @@ test("a post opens at the top, coming from far down the homepage", async ({
 }) => {
   await page.goto("/");
   await page
+    .locator("#now")
     .getByRole("link", { name: "NATS JetStream between the parts" })
     .click();
   await expect(page).toHaveTitle(/^NATS JetStream/);
@@ -44,7 +45,7 @@ test("a post opens at the top, coming from far down the homepage", async ({
 
 test("the homepage gets its own look back after a post", async ({ page }) => {
   await page.goto(natsPost);
-  await page.getByRole("link", { name: "Personal file" }).click();
+  await page.getByRole("link", { name: "Portfolio" }).click();
   await expect(page).toHaveTitle("Sifatul Rabbi, personal file");
   await expect(page.locator("html")).toHaveClass("desk dossier reveal");
 });
@@ -57,7 +58,7 @@ test("an address with no post says so and leads back to the list", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Not on file" }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "See all field notes" }).click();
+  await page.getByRole("link", { name: "See all posts" }).click();
   await expect(page).toHaveURL(/\/blogs$/);
   await expect(page).toHaveTitle("Blog · Sifatul Rabbi");
 });
@@ -111,7 +112,7 @@ for (const width of [375, 1440]) {
     await page.goto(`${natsPost}#how-it-is-tested`);
     await page.waitForLoadState("networkidle");
     const tabs = (await page
-      .getByRole("navigation", { name: "Parts of the file" })
+      .getByRole("navigation", { name: "Site" })
       .boundingBox())!;
     const covered = width < 1024 ? tabs.y + tabs.height : 0;
     const top = await headingTop(page, "How it is tested");
