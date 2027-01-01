@@ -8,8 +8,16 @@ import { ScrollRestoration, useLocation } from "react-router";
  * This listens from the start, because it has to come before the router does.
  */
 if (!import.meta.env.SSR) {
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", () => (lastY = window.scrollY), {
+    passive: true,
+  });
   window.addEventListener("popstate", () => {
     if (history.state?.key) return;
+    // Safari has jumped by now if motion is reduced. The router is about to note
+    // where the reader was, for Back, and then jumps again itself.
+    if (window.scrollY !== lastY)
+      window.scrollTo({ top: lastY, behavior: "instant" });
     const key = Math.random().toString(36).slice(2);
     history.replaceState({ ...history.state, key }, "");
   });

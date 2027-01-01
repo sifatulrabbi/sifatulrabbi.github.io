@@ -23,5 +23,5 @@ The app uses React Router's framework mode with `ssr: false` and `prerender`. Th
 - Rendering runs in Node too, so it cannot read the window, the address or the clock.
 - Pages are written as `blogs/index.html`. The web server has to look for `index.html` in the matching folder, and serve `__spa-fallback.html` for an address with no page.
 - Content on screen at load must not be hidden and animated in again by a script. Entrance animations at the top of the homepage are CSS only. Scripts animate only what is still below the screen.
-- Scroll positions come from React Router's `ScrollRestoration`. `src/ScrollPosition.tsx` corrects two things about it: it broke links to sections of the same page, and it made new pages glide to the top.
+- Scroll positions come from React Router's `ScrollRestoration`. `src/ScrollPosition.tsx` corrects three things about it: it broke links to sections of the same page, it lost the place that Back returns to after such a link in Safari with reduced motion, and it made new pages glide to the top.
 - The root `index.html` is gone, and so is the empty copy of the site that GitHub Pages published from it. Pages shows the README instead.
