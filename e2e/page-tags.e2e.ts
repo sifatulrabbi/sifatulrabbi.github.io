@@ -1,28 +1,20 @@
-import { readdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { postPath, posts } from "../src/content/posts";
-
-const build = resolve(import.meta.dirname, "../.e2e/build/client");
-
-/** The address of every HTML page in the build, so a new page is checked too. */
-const builtPages = () =>
-  readdirSync(build, { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith("index.html"))
-    .map((file) => join("/", dirname(file)));
+import { builtPages } from "./builtPages";
 
 /** Every tag in the head that describes the page, as `[name, value]`, sorted. */
 const pageTags = (page: Page) =>
   page.evaluate(() =>
     [
       ...document.querySelectorAll(
-        "title, meta[name]:not([name=viewport]), meta[property], link[rel=canonical]",
+        "title, meta[name]:not([name=viewport]), meta[property], link[rel=canonical], script[type='application/ld+json']",
       ),
     ]
       .map((el) => [
         el.getAttribute("name") ??
           el.getAttribute("property") ??
           el.getAttribute("rel") ??
+          el.getAttribute("type") ??
           "title",
         el.getAttribute("content") ?? el.getAttribute("href") ?? el.textContent,
       ])

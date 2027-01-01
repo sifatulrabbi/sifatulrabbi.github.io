@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { dividers, sections, type SectionId } from "@/content/dossier";
 import { pageMeta } from "@/pageMeta";
+import { profilePage } from "@/structuredData";
 import type { RouteHandle } from "@/routeTheme";
 import "./dossier.css";
 import type { SectionProps } from "./parts";
@@ -24,7 +25,8 @@ import {
 
 export const handle: RouteHandle = { theme: "dossier" };
 
-export const meta = () => pageMeta({ ...dossierMeta, path: "/" });
+export const meta = () =>
+  pageMeta({ ...dossierMeta, path: "/", structuredData: profilePage });
 
 const rendered: Record<
   SectionId,

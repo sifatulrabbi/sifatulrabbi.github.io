@@ -5,6 +5,7 @@ import { postBody } from "@/content/postBodies";
 import { postPath, posts, type Post } from "@/content/posts";
 import { typographic } from "@/modules/Dossier/text";
 import { pageMeta } from "@/pageMeta";
+import { blogPosting } from "@/structuredData";
 import { ContentsCard, FoldedContents } from "./components/Contents";
 import NotOnFile from "./components/NotOnFile";
 import PostEnd from "./components/PostEnd";
@@ -23,6 +24,7 @@ export const meta: MetaFunction = ({ params }) => {
     description: post?.summary ?? text,
     path: post && postPath(post),
     post,
+    structuredData: post && blogPosting(post),
   });
 };
 
