@@ -26,14 +26,17 @@ test("the homepage is about the person, each post is a blog post by them, and no
 }) => {
   const expected: Record<string, object> = {
     "/": {
-      ...sifatul,
       "@context": "https://schema.org",
-      jobTitle: "Software Engineer (AI & Full-stack)",
-      sameAs: [
-        "https://github.com/sifatulrabbi",
-        "https://www.linkedin.com/in/sifatulrabbi/",
-        "https://x.com/temujin_h",
-      ],
+      "@type": "ProfilePage",
+      mainEntity: {
+        ...sifatul,
+        jobTitle: "Software Engineer (AI & Full-stack)",
+        sameAs: [
+          "https://github.com/sifatulrabbi",
+          "https://www.linkedin.com/in/sifatulrabbi/",
+          "https://x.com/temujin_h",
+        ],
+      },
     },
   };
   for (const post of posts)

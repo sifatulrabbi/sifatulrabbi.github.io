@@ -1,5 +1,5 @@
 import type { Post } from "../src/content/posts";
-import { blogPosting, person } from "../src/structuredData";
+import { blogPosting, profilePage } from "../src/structuredData";
 
 const tea: Post = {
   id: "tea",
@@ -10,19 +10,22 @@ const tea: Post = {
   publishedOn: "2026-12-30",
 };
 
-test("the person has a name, a job title and the profiles on file", () => {
-  expect(person).toEqual({
+test("the homepage is about a person with a name, a job title and the profiles on file", () => {
+  expect(profilePage).toEqual({
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://sifatulrabbi.com/#person",
-    name: "Sifatul Rabbi",
-    url: "https://sifatulrabbi.com/",
-    jobTitle: "Software Engineer (AI & Full-stack)",
-    sameAs: [
-      "https://github.com/sifatulrabbi",
-      "https://www.linkedin.com/in/sifatulrabbi/",
-      "https://x.com/temujin_h",
-    ],
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      "@id": "https://sifatulrabbi.com/#person",
+      name: "Sifatul Rabbi",
+      url: "https://sifatulrabbi.com/",
+      jobTitle: "Software Engineer (AI & Full-stack)",
+      sameAs: [
+        "https://github.com/sifatulrabbi",
+        "https://www.linkedin.com/in/sifatulrabbi/",
+        "https://x.com/temujin_h",
+      ],
+    },
   });
 });
 

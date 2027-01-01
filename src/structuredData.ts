@@ -15,11 +15,15 @@ const identity = {
   url: canonicalUrl("/"),
 };
 
-export const person = {
+/** The homepage, in the form Google documents for a page about one person. */
+export const profilePage = {
   ...context,
-  ...identity,
-  jobTitle: profile.hero.title,
-  sameAs: profile.contact.socials.map(({ url }) => url),
+  "@type": "ProfilePage",
+  mainEntity: {
+    ...identity,
+    jobTitle: profile.hero.title,
+    sameAs: profile.contact.socials.map(({ url }) => url),
+  },
 };
 
 export function blogPosting(post: Post) {
