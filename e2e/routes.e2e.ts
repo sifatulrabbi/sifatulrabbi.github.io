@@ -13,6 +13,9 @@ test("/terminal loads and help prints the command list", async ({ page }) => {
 const pageLook = (page: Page) =>
   page.evaluate(async () => {
     await document.fonts.ready;
+    // Smooth scrolling comes on a frame after the page does.
+    while (!("settled" in document.documentElement.dataset))
+      await new Promise(requestAnimationFrame);
     return [
       document.documentElement,
       ...document.querySelectorAll("body, body *"),
