@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { notOnFile } from "../src/content/notOnFile";
 import { postPath, posts } from "../src/content/posts";
 import { builtPages } from "./builtPages";
 
@@ -46,6 +47,7 @@ test.describe("in the built HTML", () => {
       const image = `https://sifatulrabbi.com/share-cards/${card}.jpg`;
       expect(tags, path).toMatchObject({
         canonical: url,
+        robots: "index, follow",
         "og:url": url,
         "og:type": post ? "article" : "website",
         "og:title": tags.title,
@@ -86,15 +88,32 @@ test.describe("in the built HTML", () => {
 
 const unknownPost = "/blogs/read/not-a-post";
 
-test("an unknown page or post claims no address", async ({ page }) => {
-  for (const path of ["/not-a-page", unknownPost]) {
-    await page.goto(path, { waitUntil: "networkidle" });
-    await expect(page.locator("title")).toHaveCount(1);
-    await expect(
-      page.locator("link[rel=canonical], meta[property='og:url']"),
-    ).toHaveCount(0);
-  }
-});
+for (const javaScriptEnabled of [true, false])
+  test.describe(`with JavaScript ${javaScriptEnabled ? "on" : "off"}`, () => {
+    test.use({ javaScriptEnabled });
+
+    test("an unknown page or post says so, and claims no address", async ({
+      page,
+    }) => {
+      for (const path of ["/not-a-page", unknownPost]) {
+        await page.goto(path, { waitUntil: "networkidle" });
+        const list = await pageTags(page);
+        const tags = Object.fromEntries(list);
+        expect(list, `${path} repeats a tag`).toHaveLength(
+          Object.keys(tags).length,
+        );
+        expect(tags, path).toMatchObject({
+          title: "Not on file · Sifatul Rabbi",
+          description: notOnFile.text,
+          robots: "noindex",
+          "og:title": tags.title,
+          "twitter:title": tags.title,
+        });
+        for (const name of ["canonical", "og:url", "application/ld+json"])
+          expect(tags, path).not.toHaveProperty([name]);
+      }
+    });
+  });
 
 test("the tags follow the reader from page to page", async ({ page }) => {
   const [post] = posts.map(postPath);

@@ -5,3 +5,9 @@ export const notOnFile = {
   toPersonalFile: "Open the personal file",
   toFieldNotes: "See all field notes",
 };
+
+/** The browser title and description of that address. */
+export const notOnFileMeta = {
+  title: `${notOnFile.title} · Sifatul Rabbi`,
+  description: notOnFile.text,
+};

@@ -20,6 +20,7 @@ test("a page carries its title, description and address to every reader", () => 
   for (const tag of [
     { title: page.title },
     { name: "description", content: page.description },
+    { name: "robots", content: "index, follow" },
     { tagName: "link", rel: "canonical", href: "https://sifatulrabbi.com/tea" },
     { property: "og:type", content: "website" },
     { property: "og:url", content: "https://sifatulrabbi.com/tea" },
@@ -71,8 +72,9 @@ test("only a post has a publish date", () => {
   );
 });
 
-test("an address with no page claims no address", () => {
+test("an address with no page claims no address and stays out of searches", () => {
   const tags = pageMeta(page);
   expect(tags).toContainEqual({ title: page.title });
+  expect(tags).toContainEqual({ name: "robots", content: "noindex" });
   expect(JSON.stringify(tags)).not.toMatch(/canonical|og:url/);
 });
